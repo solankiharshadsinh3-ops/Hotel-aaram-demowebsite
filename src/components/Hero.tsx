@@ -1,35 +1,49 @@
+import type { CSSProperties } from 'react';
 import { ArrowDown, ArrowRight } from 'lucide-react';
 import { motion, useScroll, useTransform } from 'motion/react';
 import { hotelConfig } from '../config/hotelConfig';
+import { useLanguage } from '../context/LanguageContext';
 import { ResilientImage } from './ResilientImage';
 
 export function Hero() {
   const { scrollY } = useScroll();
   const bgY = useTransform(scrollY, [0, 700], ['0%', '14%']);
+  const { t } = useLanguage();
 
   return (
     <section
       id="home"
       className="relative min-h-[100svh] flex items-center justify-center overflow-hidden bg-[#0B1628] text-[#FAF8F4]"
     >
-      {/* Parallax Background Photograph with Subtle Zoom */}
+      {/* Parallax Background Photograph with Subtle Zoom & Gentle Float */}
       <motion.div
         style={{ y: bgY }}
         className="absolute inset-0 -top-8 -bottom-8 will-change-transform"
       >
-        <ResilientImage
-          src={hotelConfig.heroImage}
-          alt="Warmly lit guest bedroom at Hotel Aaram Kalupur in Ahmedabad"
-          title={hotelConfig.hotelName}
-          loading="eager"
-          className="w-full h-full object-cover animate-hero-zoom"
-        />
+        <div
+          className="w-full h-full animate-float"
+          style={
+            {
+              '--float-distance': '-12px',
+              '--float-duration': '4.8s',
+              '--float-delay': '0s',
+            } as CSSProperties
+          }
+        >
+          <ResilientImage
+            src={hotelConfig.heroImage}
+            alt={t.hero.imageAlt}
+            title={hotelConfig.hotelName}
+            loading="eager"
+            className="w-full h-full object-cover animate-hero-zoom"
+          />
+        </div>
       </motion.div>
 
       {/* Measured Dark Navy Contrast Scrim */}
       <div
         aria-hidden="true"
-        className="absolute inset-0 bg-gradient-to-b from-[#0B1628]/75 via-[#0B1628]/55 to-[#0B1628]/90"
+        className="absolute inset-0 bg-gradient-to-b from-[#0B1628]/80 via-[#0B1628]/68 to-[#0B1628]/92"
       />
 
       {/* Subtle Architectural Corner Framing */}
@@ -39,12 +53,19 @@ export function Hero() {
       />
 
       {/* Floating Subtle Decorative Accent */}
-      <motion.div
+      <div
         aria-hidden="true"
-        animate={{ y: [0, -8, 0] }}
-        transition={{ duration: 7, repeat: Infinity, ease: 'easeInOut' }}
-        className="pointer-events-none hidden lg:block absolute right-16 top-28 w-24 h-24 border border-[#C6A464]/25 rotate-45"
-      />
+        className="pointer-events-none hidden lg:block absolute right-16 top-28 animate-float"
+        style={
+          {
+            '--float-distance': '-14px',
+            '--float-duration': '3.9s',
+            '--float-delay': '0.7s',
+          } as CSSProperties
+        }
+      >
+        <div className="w-24 h-24 border border-[#C6A464]/25 rotate-45" />
+      </div>
 
       {/* Hero Foreground Content */}
       <div className="relative z-10 max-w-4xl mx-auto px-5 sm:px-8 pt-24 pb-20 text-center">
@@ -54,7 +75,7 @@ export function Hero() {
           transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
           className="text-xs sm:text-sm tracking-[0.22em] text-[#D6BA82] font-medium mb-5"
         >
-          {hotelConfig.cityLine}
+          {t.hero.cityLine}
         </motion.p>
 
         <motion.h1
@@ -63,7 +84,7 @@ export function Hero() {
           transition={{ duration: 0.7, delay: 0.08, ease: [0.16, 1, 0.3, 1] }}
           className="font-serif text-4xl sm:text-5xl lg:text-[64px] font-semibold tracking-tight leading-[1.08] text-[#FAF8F4] [text-wrap:balance]"
         >
-          Hotel Aaram Kalupur
+          {hotelConfig.hotelName}
         </motion.h1>
 
         <motion.p
@@ -72,7 +93,7 @@ export function Hero() {
           transition={{ duration: 0.7, delay: 0.16, ease: [0.16, 1, 0.3, 1] }}
           className="mt-5 font-serif italic text-xl sm:text-2xl lg:text-[28px] text-[#E5D2A7] leading-snug [text-wrap:balance]"
         >
-          “{hotelConfig.tagline}”
+          “{t.hero.tagline}”
         </motion.p>
 
         <motion.div
@@ -88,7 +109,7 @@ export function Hero() {
           transition={{ duration: 0.7, delay: 0.28, ease: [0.16, 1, 0.3, 1] }}
           className="max-w-xl mx-auto text-sm sm:text-base text-[#FAF8F4]/90 leading-relaxed"
         >
-          {hotelConfig.heroSubtitle}
+          {t.hero.subtitle}
         </motion.p>
 
         <motion.div
@@ -99,16 +120,16 @@ export function Hero() {
         >
           <a
             href="#rooms"
-            className="w-full sm:w-auto min-h-[46px] inline-flex items-center justify-center gap-2.5 px-7 py-3 rounded-md bg-[#C6A464] hover:bg-[#D6BA82] text-[#0B1628] text-sm font-semibold transition-colors whitespace-nowrap shrink-0 shadow-lg shadow-black/25"
+            className="w-full sm:w-auto min-h-[46px] inline-flex items-center justify-center gap-2.5 px-7 py-3 rounded-md bg-[#C6A464] hover:bg-[#FAF8F4] text-[#0B1628] text-sm font-semibold transition-colors duration-200 whitespace-nowrap shrink-0 shadow-lg shadow-black/25"
           >
-            <span>Explore Our Rooms</span>
+            <span>{t.hero.exploreRooms}</span>
             <ArrowRight className="w-4 h-4" />
           </a>
           <a
             href="#contact"
-            className="w-full sm:w-auto min-h-[46px] inline-flex items-center justify-center gap-2.5 px-7 py-3 rounded-md border border-[#FAF8F4]/40 bg-[#0B1628]/45 hover:bg-[#FAF8F4]/12 text-[#FAF8F4] text-sm font-medium transition-colors whitespace-nowrap shrink-0 backdrop-blur-sm"
+            className="w-full sm:w-auto min-h-[46px] inline-flex items-center justify-center gap-2.5 px-7 py-3 rounded-md border border-[#FAF8F4]/45 bg-[#0B1628]/75 hover:bg-[#C6A464] hover:text-[#0B1628] hover:border-[#C6A464] text-[#FAF8F4] text-sm font-medium transition-colors duration-200 whitespace-nowrap shrink-0"
           >
-            <span>Contact &amp; Book</span>
+            <span>{t.hero.contactBook}</span>
           </a>
         </motion.div>
       </div>
@@ -116,10 +137,10 @@ export function Hero() {
       {/* Scroll cue */}
       <a
         href="#about"
-        aria-label="Scroll to About section"
+        aria-label={t.hero.scrollAria}
         className="absolute bottom-6 left-1/2 -translate-x-1/2 z-10 flex flex-col items-center gap-1.5 text-[#E5DDD0]/75 hover:text-[#D6BA82] transition-colors"
       >
-        <span className="text-[11px] tracking-[0.2em]">Scroll</span>
+        <span className="text-[11px] tracking-[0.2em]">{t.hero.scroll}</span>
         <motion.span
           animate={{ y: [0, 5, 0] }}
           transition={{ duration: 2, repeat: Infinity, ease: 'easeInOut' }}

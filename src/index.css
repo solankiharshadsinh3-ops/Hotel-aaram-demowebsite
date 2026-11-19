@@ -1,8 +1,9 @@
 @import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
 
 @theme {
-  --font-serif: "Cormorant Garamond", Georgia, serif;
-  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-serif: "Cormorant Garamond", "Noto Sans Gujarati", "Noto Sans Devanagari", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", "Noto Sans Gujarati", "Noto Sans Devanagari", system-ui, -apple-system, sans-serif;
 
   --color-navy-950: #070f1d;
   --color-navy-900: #0b1628;
@@ -25,13 +26,23 @@
   html {
     font-family: var(--font-sans);
     scroll-behavior: smooth;
-    overflow-x: hidden;
+    scroll-padding-top: 4.5rem;
+    background-color: #0b1628;
+    overflow-x: clip;
+  }
+
+  @supports not selector(::-webkit-scrollbar) {
+    html {
+      scrollbar-width: thin;
+      scrollbar-color: rgba(198, 164, 100, 0.48) transparent;
+    }
   }
 
   body {
-    overflow-x: hidden;
-    background-color: #faf8f4;
+    margin: 0;
+    background-color: #0b1628;
     color: #0b1628;
+    overflow: visible;
   }
 
   h1,
@@ -41,10 +52,53 @@
     font-family: var(--font-serif);
   }
 
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]),
+  a[href] {
+    cursor: pointer;
+  }
+
   :focus-visible {
     outline: 2px solid #c6a464;
     outline-offset: 2px;
   }
+}
+
+.dark input[type="date"] {
+  color-scheme: dark;
+}
+
+/* Subtle transparent navy-gold viewport scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track,
+::-webkit-scrollbar-track-piece,
+::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(
+    180deg,
+    rgba(198, 164, 100, 0.48) 0%,
+    rgba(168, 134, 71, 0.58) 100%
+  );
+  border-radius: 9999px;
+  border: 2px solid transparent;
+  background-clip: padding-box;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(
+    180deg,
+    rgba(214, 186, 130, 0.8) 0%,
+    rgba(198, 164, 100, 0.9) 100%
+  );
+  border: 2px solid transparent;
+  background-clip: padding-box;
 }
 
 @keyframes subtleZoom {
@@ -60,11 +114,32 @@
   animation: subtleZoom 18s ease-out forwards;
 }
 
+@keyframes gentleFloat {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, var(--float-distance, -12px), 0);
+  }
+}
+
+.animate-float {
+  animation-name: gentleFloat;
+  animation-duration: var(--float-duration, 4.2s);
+  animation-timing-function: ease-in-out;
+  animation-delay: var(--float-delay, 0s);
+  animation-iteration-count: infinite;
+  will-change: transform;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
-  .animate-hero-zoom {
+  .animate-hero-zoom,
+  .animate-float {
     animation: none;
+    will-change: auto;
   }
 }

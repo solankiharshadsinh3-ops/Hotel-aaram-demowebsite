@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { BedDouble } from 'lucide-react';
 
 interface ResilientImageProps {
@@ -17,6 +17,10 @@ export function ResilientImage({
   loading = 'lazy',
 }: ResilientImageProps) {
   const [hasError, setHasError] = useState(false);
+
+  useEffect(() => {
+    setHasError(false);
+  }, [src]);
 
   if (hasError) {
     return (

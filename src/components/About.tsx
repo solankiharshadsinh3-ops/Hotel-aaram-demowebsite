@@ -1,37 +1,23 @@
+import type { CSSProperties } from 'react';
 import { Compass, HeartHandshake, MapPin, TrainFront, Users } from 'lucide-react';
 import { motion } from 'motion/react';
 import { hotelConfig } from '../config/hotelConfig';
+import { useLanguage } from '../context/LanguageContext';
 import { ResilientImage } from './ResilientImage';
 
-const pillars = [
-  {
-    icon: HeartHandshake,
-    title: 'Warm, Friendly Hospitality',
-    text: 'Attentive 24-hour reception focused on making your arrival and stay effortless.',
-  },
-  {
-    icon: TrainFront,
-    title: 'Railway Station & City Access',
-    text: 'Conveniently situated near Kalupur & Relief Road for seamless transit and local sightseeing.',
-  },
-  {
-    icon: Users,
-    title: 'For Families, Solo Guests & Groups',
-    text: 'Versatile room options suited for family visits, business errands, and short stays.',
-  },
-  {
-    icon: Compass,
-    title: 'Peaceful Base in Old Ahmedabad',
-    text: 'Return to quiet, clean interiors after exploring vibrant local markets and heritage lanes.',
-  },
-];
+const pillarIcons = [HeartHandshake, TrainFront, Users, Compass];
 
 export function About() {
+  const { t } = useLanguage();
+
   return (
-    <section id="about" className="py-20 lg:py-28 bg-[#FAF8F4] text-[#0B1628]">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <section
+      id="about"
+      className="py-20 lg:py-28 bg-[#FAF8F4] dark:bg-[#070F1D] text-[#0B1628] dark:text-[#FAF8F4] transition-colors duration-300"
+    >
+      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-stretch">
-          {/* Left: Reception & Lobby Image */}
+          {/* Left: Building Exterior Image */}
           <motion.div
             initial={{ opacity: 0, y: 24 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -39,12 +25,21 @@ export function About() {
             transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
             className="lg:col-span-6 relative"
           >
-            <div className="relative h-full min-h-[320px] sm:min-h-[420px] rounded-xl overflow-hidden border border-[#E5DDD0] shadow-md">
+            <div
+              className="relative aspect-[3/4] sm:aspect-[4/4] lg:aspect-auto lg:h-full lg:min-h-[480px] rounded-xl overflow-hidden border border-[#E5DDD0] dark:border-[#C6A464]/30 shadow-md animate-float"
+              style={
+                {
+                  '--float-distance': '-12px',
+                  '--float-duration': '4.4s',
+                  '--float-delay': '1.2s',
+                } as CSSProperties
+              }
+            >
               <ResilientImage
                 src={hotelConfig.aboutImage}
-                alt="Reception desk and welcoming lounge at Hotel Aaram Kalupur, Ahmedabad"
-                title="Reception & Lounge"
-                className="w-full h-full lg:h-full object-cover transition-transform duration-700 hover:scale-[1.03]"
+                alt={t.about.imageAlt}
+                title={hotelConfig.hotelName}
+                className="w-full h-full lg:h-full object-cover object-[50%_26%] transition-transform duration-700 hover:scale-[1.03]"
               />
               <div
                 aria-hidden="true"
@@ -53,7 +48,7 @@ export function About() {
               <div className="absolute bottom-5 left-5 right-5 flex items-center gap-2.5 text-[#FAF8F4]">
                 <MapPin className="w-4 h-4 text-[#D6BA82] shrink-0" />
                 <span className="text-xs sm:text-sm font-medium tracking-wide">
-                  Kalupur &amp; Relief Road · Heart of Ahmedabad
+                  {t.about.imageCaption}
                 </span>
               </div>
             </div>
@@ -67,39 +62,35 @@ export function About() {
             transition={{ duration: 0.65, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
             className="lg:col-span-6 flex flex-col justify-center"
           >
-            <p className="text-xs font-semibold tracking-[0.2em] text-[#A88647] uppercase mb-3">
-              About Hotel Aaram
+            <p className="text-xs font-semibold tracking-[0.2em] text-[#A88647] dark:text-[#D6BA82] uppercase mb-3">
+              {t.about.kicker}
             </p>
 
-            <h2 className="font-serif text-3xl sm:text-4xl lg:text-[44px] font-semibold leading-[1.14] text-[#0B1628] [text-wrap:balance]">
-              Your Comfortable Stay in Ahmedabad
+            <h2 className="font-serif text-3xl sm:text-4xl lg:text-[44px] font-semibold leading-[1.18] text-[#0B1628] dark:text-[#FAF8F4] [text-wrap:balance]">
+              {t.about.heading}
             </h2>
 
-            <p className="mt-5 text-base text-[#13233C]/85 leading-relaxed max-w-xl">
-              Whether you are arriving by train for a family celebration, visiting Ahmedabad on
-              business, or stopping over between journeys, Hotel Aaram Kalupur offers a clean,
-              dependable, and welcoming stay in the centre of the city.
+            <p className="mt-5 text-base text-[#13233C]/85 dark:text-[#E5DDD0]/85 leading-relaxed max-w-xl">
+              {t.about.para1}
             </p>
 
-            <p className="mt-3.5 text-base text-[#13233C]/80 leading-relaxed max-w-xl">
-              Positioned close to Kalupur Railway Station, Relief Road markets, and Ahmedabad’s
-              historic quarters, our property balances everyday convenience with calm hospitality so
-              every guest feels genuinely looked after.
+            <p className="mt-3.5 text-base text-[#13233C]/80 dark:text-[#E5DDD0]/80 leading-relaxed max-w-xl">
+              {t.about.para2}
             </p>
 
-            <div className="mt-8 pt-8 border-t border-[#E5DDD0] grid grid-cols-1 sm:grid-cols-2 gap-6">
-              {pillars.map((pillar) => {
-                const Icon = pillar.icon;
+            <div className="mt-8 pt-8 border-t border-[#E5DDD0] dark:border-[#C6A464]/20 grid grid-cols-1 sm:grid-cols-2 gap-6">
+              {t.about.pillars.map((pillar, index) => {
+                const Icon = pillarIcons[index % pillarIcons.length];
                 return (
                   <div key={pillar.title} className="flex items-start gap-3.5">
-                    <div className="w-10 h-10 rounded-lg bg-[#F1ECE2] border border-[#E5DDD0] flex items-center justify-center shrink-0 text-[#0B1628]">
-                      <Icon className="w-5 h-5 text-[#A88647]" strokeWidth={1.75} />
+                    <div className="w-10 h-10 rounded-lg bg-[#F1ECE2] dark:bg-[#13233C] border border-[#E5DDD0] dark:border-[#C6A464]/30 flex items-center justify-center shrink-0 text-[#0B1628] dark:text-[#FAF8F4]">
+                      <Icon className="w-5 h-5 text-[#A88647] dark:text-[#D6BA82]" strokeWidth={1.75} />
                     </div>
                     <div>
-                      <h3 className="font-sans text-sm font-semibold text-[#0B1628]">
+                      <h3 className="font-sans text-sm font-semibold text-[#0B1628] dark:text-[#FAF8F4]">
                         {pillar.title}
                       </h3>
-                      <p className="mt-1 text-xs sm:text-[13px] text-[#13233C]/75 leading-relaxed">
+                      <p className="mt-1 text-xs sm:text-[13px] text-[#13233C]/75 dark:text-[#E5DDD0]/75 leading-relaxed">
                         {pillar.text}
                       </p>
                     </div>

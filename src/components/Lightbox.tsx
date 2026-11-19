@@ -2,6 +2,7 @@ import { useEffect, useRef } from 'react';
 import { ChevronLeft, ChevronRight, X } from 'lucide-react';
 import { AnimatePresence, motion } from 'motion/react';
 import { GalleryItem } from '../config/hotelConfig';
+import { useLanguage } from '../context/LanguageContext';
 import { ResilientImage } from './ResilientImage';
 
 interface LightboxProps {
@@ -14,6 +15,7 @@ interface LightboxProps {
 
 export function Lightbox({ items, activeIndex, onClose, onPrev, onNext }: LightboxProps) {
   const touchStartX = useRef<number | null>(null);
+  const { t } = useLanguage();
   const currentItem = activeIndex !== null ? items[activeIndex] ?? null : null;
 
   useEffect(() => {
@@ -31,6 +33,11 @@ export function Lightbox({ items, activeIndex, onClose, onPrev, onNext }: Lightb
     };
   }, [activeIndex, onClose, onPrev, onNext]);
 
+  const localized = currentItem ? t.gallery.items[currentItem.id] : undefined;
+  const itemTitle = localized?.title ?? currentItem?.title ?? '';
+  const itemCaption = localized?.caption ?? currentItem?.caption ?? '';
+  const itemCategory = currentItem ? t.gallery.filters[currentItem.category] : '';
+
   return (
     <AnimatePresence>
       {currentItem && activeIndex !== null && (
@@ -39,10 +46,10 @@ export function Lightbox({ items, activeIndex, onClose, onPrev, onNext }: Lightb
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           transition={{ duration: 0.2 }}
-          className="fixed inset-0 z-50 bg-[#070F1D]/95 backdrop-blur-md flex flex-col justify-between p-4 sm:p-6"
+          className="fixed inset-0 z-50 bg-[#070F1D]/96 flex flex-col justify-between p-4 sm:p-6"
           role="dialog"
           aria-modal="true"
-          aria-label={`Photo gallery lightbox: ${currentItem.title}`}
+          aria-label={itemTitle}
           onTouchStart={(e) => {
             touchStartX.current = e.changedTouches[0]?.clientX ?? null;
           }}
@@ -62,14 +69,14 @@ export function Lightbox({ items, activeIndex, onClose, onPrev, onNext }: Lightb
               <span className="mx-1.5 text-[#C6A464]">/</span>
               <span>{items.length}</span>
               <span className="mx-2 text-[#FAF8F4]/30">·</span>
-              <span>{currentItem.category}</span>
+              <span>{itemCategory}</span>
             </div>
 
             <button
               type="button"
               onClick={onClose}
-              aria-label="Close photo lightbox"
-              className="w-11 h-11 rounded-full bg-[#FAF8F4]/10 hover:bg-[#FAF8F4]/20 text-[#FAF8F4] flex items-center justify-center transition-colors"
+              aria-label={t.gallery.closeLightboxAria}
+              className="w-11 h-11 rounded-full bg-[#FAF8F4]/10 hover:bg-[#C6A464] text-[#FAF8F4] hover:text-[#0B1628] flex items-center justify-center transition-colors duration-200"
             >
               <X className="w-5 h-5" />
             </button>
@@ -80,7 +87,7 @@ export function Lightbox({ items, activeIndex, onClose, onPrev, onNext }: Lightb
             <button
               type="button"
               onClick={onPrev}
-              aria-label="Previous photo"
+              aria-label={t.gallery.prevPhoto}
               className="hidden sm:flex absolute left-2 lg:left-6 z-10 w-12 h-12 rounded-full bg-[#0B1628]/80 hover:bg-[#C6A464] text-[#FAF8F4] hover:text-[#0B1628] border border-[#FAF8F4]/20 items-center justify-center transition-colors"
             >
               <ChevronLeft className="w-6 h-6" />
@@ -95,8 +102,8 @@ export function Lightbox({ items, activeIndex, onClose, onPrev, onNext }: Lightb
             >
               <ResilientImage
                 src={currentItem.image}
-                alt={currentItem.title}
-                title={currentItem.title}
+                alt={itemTitle}
+                title={itemTitle}
                 loading="eager"
                 className="max-h-[72vh] w-auto max-w-full object-contain rounded-lg shadow-2xl border border-[#FAF8F4]/10"
               />
@@ -105,7 +112,7 @@ export function Lightbox({ items, activeIndex, onClose, onPrev, onNext }: Lightb
             <button
               type="button"
               onClick={onNext}
-              aria-label="Next photo"
+              aria-label={t.gallery.nextPhoto}
               className="hidden sm:flex absolute right-2 lg:right-6 z-10 w-12 h-12 rounded-full bg-[#0B1628]/80 hover:bg-[#C6A464] text-[#FAF8F4] hover:text-[#0B1628] border border-[#FAF8F4]/20 items-center justify-center transition-colors"
             >
               <ChevronRight className="w-6 h-6" />
@@ -115,31 +122,27 @@ export function Lightbox({ items, activeIndex, onClose, onPrev, onNext }: Lightb
           {/* Caption & Mobile Controls */}
           <div className="flex flex-col sm:flex-row items-center justify-between gap-4 max-w-5xl w-full mx-auto text-center sm:text-left">
             <div>
-              <h3 className="font-serif text-xl sm:text-2xl text-[#FAF8F4]">
-                {currentItem.title}
-              </h3>
-              <p className="text-xs sm:text-sm text-[#E5DDD0]/80 mt-0.5">
-                {currentItem.caption}
-              </p>
+              <h3 className="font-serif text-xl sm:text-2xl text-[#FAF8F4]">{itemTitle}</h3>
+              <p className="text-xs sm:text-sm text-[#E5DDD0]/80 mt-0.5">{itemCaption}</p>
             </div>
 
             <div className="flex sm:hidden items-center gap-3">
               <button
                 type="button"
                 onClick={onPrev}
-                aria-label="Previous photo"
-                className="min-h-[44px] px-4 rounded-md bg-[#FAF8F4]/10 text-[#FAF8F4] flex items-center gap-1.5 text-sm"
+                aria-label={t.gallery.prevPhoto}
+                className="min-h-[44px] px-4 rounded-md bg-[#FAF8F4]/10 hover:bg-[#C6A464] text-[#FAF8F4] hover:text-[#0B1628] flex items-center gap-1.5 text-sm transition-colors duration-200"
               >
                 <ChevronLeft className="w-4 h-4" />
-                <span>Prev</span>
+                <span>{t.gallery.prevShort}</span>
               </button>
               <button
                 type="button"
                 onClick={onNext}
-                aria-label="Next photo"
-                className="min-h-[44px] px-4 rounded-md bg-[#FAF8F4]/10 text-[#FAF8F4] flex items-center gap-1.5 text-sm"
+                aria-label={t.gallery.nextPhoto}
+                className="min-h-[44px] px-4 rounded-md bg-[#FAF8F4]/10 hover:bg-[#C6A464] text-[#FAF8F4] hover:text-[#0B1628] flex items-center gap-1.5 text-sm transition-colors duration-200"
               >
-                <span>Next</span>
+                <span>{t.gallery.nextShort}</span>
                 <ChevronRight className="w-4 h-4" />
               </button>
             </div>

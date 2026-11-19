@@ -22,9 +22,9 @@ export interface GalleryItem {
   id: string;
   title: string;
   caption: string;
-  category: 'Rooms' | 'Interiors' | 'Terrace & Bath';
+  category: 'Rooms' | 'Interiors' | 'Bath & Facilities';
   image: string;
-  aspect: 'landscape' | 'portrait';
+  aspect: 'landscape' | 'portrait' | 'square';
 }
 
 export interface LandmarkPin {
@@ -51,26 +51,22 @@ export const hotelConfig = {
   addressLine2: 'Kalupur, Ahmedabad, Gujarat, India',
 
   /**
-   * Placeholder contact configuration.
-   * Replace `whatsappNumber` (digits with country code, no +) and `callPhoneHref`
-   * with the hotel's verified contact number.
+   * Official verified contact & social details for Hotel Aaram Kalupur.
    */
-  whatsappNumber: '910000000000',
-  displayPhone: '+91 00000 00000 (Configure Number)',
-  callPhoneHref: 'tel:+910000000000',
-  isPlaceholderContact: true,
+  whatsappNumber: '919712810429',
+  displayPhone: '+91 9712810429',
+  callPhoneHref: 'tel:+919712810429',
+  email: 'hotel.aaram.kalupur@gmail.com',
+  emailHref: 'mailto:hotel.aaram.kalupur@gmail.com',
+  isPlaceholderContact: false,
 
-  /**
-   * Replace with the exact verified Google Maps profile / Share link
-   * and Instagram profile link for Hotel Aaram Kalupur.
-   */
-  googleMapsUrl:
-    'https://www.google.com/maps/search/?api=1&query=Hotel+Aaram+Kalupur+Relief+Road+Ahmedabad',
-  instagramUrl: 'https://www.instagram.com/',
+  googleMapsUrl: 'https://maps.app.goo.gl/xVsByKXBV5ACQ2W16',
+  instagramUrl: 'https://www.instagram.com/hotelaaramkalupur/',
   instagramHandle: '@hotelaaramkalupur',
 
-  heroImage: '/src/assets/images/hero_aaram_bedroom_1795082165103.jpg',
-  aboutImage: '/src/assets/images/about_reception_lobby_1795082165506.jpg',
+  logoImage: '/assets/aistudio/image_4cbc0f7f.png',
+  heroImage: '/assets/aistudio/WhatsApp_Image_2026-11-19_at_3.52.10_PM_d059b06b.jpeg',
+  aboutImage: '/assets/aistudio/WhatsApp_Image_2026-11-19_at_3.47.46_PM_43851f5a.jpeg',
 
   rooms: [
     {
@@ -78,13 +74,13 @@ export const hotelConfig = {
       name: 'Standard Room',
       subtitle: 'Practical & Cozy Comfort',
       shortDescription:
-        'A neat, quiet space designed for solo travelers and short city visits with restful bedding and essential comforts.',
+        'A neat, quiet space designed for solo travelers and short city visits with restful bedding, flat-screen TV, and essential comforts.',
       fullDescription:
-        'Designed for guests seeking a clean, peaceful base near Kalupur and Relief Road. Features fresh cotton linens, warm bedside lighting, and daily housekeeping attention. Specific room configurations and seasonal tariffs can be confirmed directly with our reception desk.',
-      image: '/src/assets/images/room_standard_1795082165583.jpg',
+        'Designed for guests seeking a clean, peaceful base near Kalupur and Relief Road. Features fresh white linens, warm brown padded headboard, flat-screen TV, and marble flooring. Specific room configurations and seasonal tariffs can be confirmed directly with our reception desk.',
+      image: '/assets/aistudio/WhatsApp_Image_2026-11-19_at_3.52.10_PM_d059b06b.jpeg',
       highlights: [
         'Fresh linens & daily housekeeping care',
-        'Calm lighting for restful sleep',
+        'Flat-screen TV & wooden console shelf',
         '24-hour reception support for check-in',
         'Room specifications & tariff available on inquiry',
       ],
@@ -93,15 +89,15 @@ export const hotelConfig = {
     {
       id: 'deluxe-room',
       name: 'Deluxe Room',
-      subtitle: 'Added Space to Unwind',
+      subtitle: 'Quiet Guest Wing & Comfort',
       shortDescription:
-        'An inviting room offering extra breathing room, warm wood accents, and a relaxing seating corner after exploring the city.',
+        'Inviting private accommodation set along our well-lit marble corridors with custom architectural detailing and attentive service.',
       fullDescription:
-        'Thoughtfully arranged for business visitors and leisure guests who appreciate extra comfort at the end of the day. Includes comfortable bedding, curated warm tones, and attentive room service. Contact our desk for current availability and direct booking rates.',
-      image: '/src/assets/images/room_deluxe_1795082165550.jpg',
+        'Thoughtfully arranged for business visitors and leisure guests who appreciate a calm, welcoming atmosphere near the heart of Ahmedabad. Includes comfortable bedding, clean modern finishes, and attentive room service. Contact our desk for current availability and direct booking rates.',
+      image: '/assets/aistudio/WhatsApp_Image_2026-11-19_at_3.54.07_PM_9c22ddfc.jpeg',
       highlights: [
-        'Comfortable seating area to relax',
-        'Warm interior finishes & window drapes',
+        'Well-lit, peaceful guest wing',
+        'Warm wood finishes & marble flooring',
         'Direct room service & Wi-Fi access',
         'Room specifications & tariff available on inquiry',
       ],
@@ -114,11 +110,11 @@ export const hotelConfig = {
       shortDescription:
         'Spacious accommodation tailored for families and small groups visiting Ahmedabad, keeping everyone comfortable together.',
       fullDescription:
-        'A welcoming family-friendly layout with multiple beds and generous floor space so parents, children, or traveling companions can settle in comfortably. Reach out directly on WhatsApp or phone to confirm bed arrangements for your family.',
-      image: '/src/assets/images/room_family_1795082165617.jpg',
+        'A welcoming family-friendly layout featuring a comfortable double bed alongside additional single beds, flat-screen TV, and generous marble floor space so parents and children can settle in easily. Reach out directly on WhatsApp or phone to confirm bed arrangements for your family.',
+      image: '/assets/aistudio/WhatsApp_Image_2026-11-19_at_3.53.00_PM_6e1ae38e.jpeg',
       highlights: [
         'Family-friendly multi-bed layout',
-        'Storage wardrobe & natural daylight',
+        'Flat-screen TV & spacious floor plan',
         'Daily housekeeping & attentive reception',
         'Bed setup & tariff confirmed upon inquiry',
       ],
@@ -129,13 +125,13 @@ export const hotelConfig = {
       name: 'Dormitory',
       subtitle: 'Clean & Organized Shared Stay',
       shortDescription:
-        'Tidy, well-maintained shared accommodation suited for budget-conscious travelers, transit stops, and group journeys.',
+        'Tidy, well-maintained multi-bed accommodation suited for budget-conscious travelers, transit stops, and group journeys.',
       fullDescription:
-        'Ideal for rail passengers, solo backpackers, and group travelers looking for a clean, dependable rest stop near Kalupur. Maintained with regular housekeeping and round-the-clock reception assistance. Contact us directly for bed availability and group bookings.',
-      image: '/src/assets/images/room_dormitory_1795082165688.jpg',
+        'Ideal for rail passengers, solo travelers, and group visits looking for a clean, dependable rest stop near Kalupur. Equipped with neat individual beds, fresh white sheets, quilted blankets, and convenient bedside power sockets. Contact us directly for bed availability and group bookings.',
+      image: '/assets/aistudio/WhatsApp_Image_2026-11-19_at_3.57.43_PM_2633efaf.jpeg',
       highlights: [
-        'Clean, well-organized bunk layout',
-        'Individual bedside reading lights',
+        'Clean, well-organized multi-bed layout',
+        'Convenient bedside charging sockets',
         '24-hour front desk assistance',
         'Availability & bed tariff on direct inquiry',
       ],
@@ -197,75 +193,51 @@ export const hotelConfig = {
 
   gallery: [
     {
-      id: 'gal-hero-suite',
-      title: 'Warm Guest Bedroom',
-      caption: 'Crisp cotton bedding and soft evening lamp lighting for a calm night’s rest.',
+      id: 'gal-double',
+      title: 'Double Guest Room',
+      caption: 'Crisp white cotton bedding, padded headboard, and flat-screen TV in a bright marble-floored room.',
       category: 'Rooms',
-      image: '/src/assets/images/hero_aaram_bedroom_1795082165103.jpg',
-      aspect: 'landscape',
-    },
-    {
-      id: 'gal-reception',
-      title: 'Reception & Welcome Lounge',
-      caption: 'Our 24-hour front desk ready to assist with check-ins and local guidance.',
-      category: 'Interiors',
-      image: '/src/assets/images/about_reception_lobby_1795082165506.jpg',
+      image: '/assets/aistudio/WhatsApp_Image_2026-11-19_at_3.52.10_PM_d059b06b.jpeg',
       aspect: 'landscape',
     },
     {
       id: 'gal-corridor',
-      title: 'Quiet Interior Stairway',
-      caption: 'Well-lit corridors and peaceful guest wings away from street noise.',
+      title: 'Guest Wing & Room 101',
+      caption: 'Walnut-finished room doors paired with our custom backlit Hotel Aaram jaali panel.',
       category: 'Interiors',
-      image: '/src/assets/images/gallery_interior_corridor_1795082165582.jpg',
+      image: '/assets/aistudio/WhatsApp_Image_2026-11-19_at_3.54.07_PM_9c22ddfc.jpeg',
+      aspect: 'landscape',
+    },
+    {
+      id: 'gal-exterior',
+      title: 'Hotel Aaram Exterior',
+      caption: 'Easy-to-spot street frontage and bold Hotel Aaram signage in the Kalupur area, Ahmedabad.',
+      category: 'Interiors',
+      image: '/assets/aistudio/WhatsApp_Image_2026-11-19_at_3.47.46_PM_43851f5a.jpeg',
       aspect: 'portrait',
     },
     {
-      id: 'gal-deluxe',
-      title: 'Deluxe Room Ambiance',
-      caption: 'Rich navy and warm wood details paired with a relaxing window seating nook.',
-      category: 'Rooms',
-      image: '/src/assets/images/room_deluxe_1795082165550.jpg',
-      aspect: 'landscape',
-    },
-    {
-      id: 'gal-terrace',
-      title: 'Open-Air Rooftop Terrace',
-      caption: 'Unwind during golden hour on our pleasant rooftop terrace overlooking Ahmedabad.',
-      category: 'Terrace & Bath',
-      image: '/src/assets/images/gallery_terrace_1795082165403.jpg',
-      aspect: 'landscape',
-    },
-    {
-      id: 'gal-bathroom',
-      title: 'Clean Modern Washroom',
-      caption: 'Fresh towels, bright vanity mirrors, and hygienic stone-tiled fittings.',
-      category: 'Terrace & Bath',
-      image: '/src/assets/images/gallery_bathroom_1795082164869.jpg',
-      aspect: 'landscape',
-    },
-    {
       id: 'gal-family',
-      title: 'Family Room Setup',
-      caption: 'Generous twin-double arrangement designed for comfortable family stays.',
+      title: 'Spacious Family Room',
+      caption: 'Combined double and single bed layout offering ample room for families and companions.',
       category: 'Rooms',
-      image: '/src/assets/images/room_family_1795082165617.jpg',
+      image: '/assets/aistudio/WhatsApp_Image_2026-11-19_at_3.53.00_PM_6e1ae38e.jpeg',
       aspect: 'landscape',
     },
     {
-      id: 'gal-standard',
-      title: 'Standard Double Room',
-      caption: 'Clean, bright daytime comfort tailored for solo guests and short stays.',
-      category: 'Rooms',
-      image: '/src/assets/images/room_standard_1795082165583.jpg',
-      aspect: 'landscape',
+      id: 'gal-washrooms',
+      title: 'Clean Washroom Facilities',
+      caption: 'Well-maintained marble-tiled showers, Indian & Western toilets, and washbasin area.',
+      category: 'Bath & Facilities',
+      image: '/assets/aistudio/WhatsApp_Image_2026-11-19_at_3.55.18_PM_1e812e15.jpeg',
+      aspect: 'square',
     },
     {
       id: 'gal-dorm',
-      title: 'Organized Dormitory Wing',
-      caption: 'Neat bunk beds with personal reading lamps and storage lockers.',
+      title: 'Multi-Bed Dormitory Wing',
+      caption: 'Neat single and shared beds with fresh linens, side tables, and bedside charging points.',
       category: 'Rooms',
-      image: '/src/assets/images/room_dormitory_1795082165688.jpg',
+      image: '/assets/aistudio/WhatsApp_Image_2026-11-19_at_3.57.43_PM_2633efaf.jpeg',
       aspect: 'landscape',
     },
   ] as GalleryItem[],
