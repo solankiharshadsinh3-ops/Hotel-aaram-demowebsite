@@ -1,0 +1,8 @@
+{
+  "name": "Hotel Aaram Kalupur",
+  "description": "Comfortable stays and warm hospitality in the heart of Kalupur, Ahmedabad, Gujarat. Explore rooms, amenities, photo gallery, location details, and direct booking inquiries.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
