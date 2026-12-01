@@ -94,7 +94,7 @@ export const hotelConfig = {
   businessHours: '9:00 AM – 10:00 PM',
   googleMapsUrl: 'https://maps.app.goo.gl/EpmPp1Ni2KK99PGH8',
 
-  logoImage: '/amrit-logo.svg',
+  logoImage: '/assets/aistudio/image_315166b5.png',
   heroImage: '/assets/aistudio/image_91ca3abf.png',
   aboutImage: '/assets/aistudio/image_2e372171.png',
   restaurantImage: '/assets/aistudio/image_b67df38f.png',

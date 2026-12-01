@@ -93,11 +93,11 @@ export function Navbar() {
           onClick={() => setMobileOpen(false)}
           className="inline-flex items-center gap-2 sm:gap-3 text-[#FAF8F4] hover:text-[#D6BA82] transition-colors min-w-0 md:shrink-0"
         >
-          <span className="h-9 w-9 sm:h-11 sm:w-11 rounded-md bg-[#0B1628] flex items-center justify-center border border-[#C6A464]/50 shadow-sm shrink-0 overflow-hidden">
+          <span className="h-9 w-9 sm:h-11 sm:w-11 rounded-full bg-[#0B1628] flex items-center justify-center border border-[#C6A464]/60 shadow-sm shrink-0 overflow-hidden">
             <img
               src={hotelConfig.logoImage}
               alt={`${hotelConfig.hotelName} logo`}
-              className="w-full h-full object-contain"
+              className="w-full h-full object-cover scale-[1.08]"
             />
           </span>
           <span className="flex flex-col leading-none min-w-0">

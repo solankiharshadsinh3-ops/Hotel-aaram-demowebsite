@@ -31,11 +31,11 @@ export function Footer() {
               className="inline-flex items-center gap-4 group"
               aria-label={hotelConfig.hotelName}
             >
-              <span className="w-20 h-20 sm:w-24 sm:h-24 rounded-xl bg-[#0B1628] flex items-center justify-center border border-[#C6A464]/45 shadow-md shrink-0 overflow-hidden">
+              <span className="w-20 h-20 sm:w-24 sm:h-24 rounded-full bg-[#0B1628] flex items-center justify-center border border-[#C6A464]/55 shadow-md shrink-0 overflow-hidden">
                 <img
                   src={hotelConfig.logoImage}
                   alt={`${hotelConfig.hotelName} emblem`}
-                  className="w-full h-full object-contain"
+                  className="w-full h-full object-cover scale-[1.08]"
                 />
               </span>
               <div>

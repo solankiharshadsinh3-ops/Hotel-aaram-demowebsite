@@ -1,9 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" fill="none">
-  <rect width="120" height="120" rx="20" fill="#0B1628"/>
-  <rect x="6" y="6" width="108" height="108" rx="16" stroke="#C6A464" stroke-width="2" stroke-opacity="0.7"/>
-  <rect x="12" y="12" width="96" height="96" rx="12" stroke="#C6A464" stroke-width="0.9" stroke-opacity="0.35"/>
-  <!-- Architectural Arch & Crown Crest -->
-  <path d="M60 22L63.2 28.6L70 29.5L65 34.2L66.3 41L60 37.7L53.7 41L55 34.2L50 29.5L56.8 28.6L60 22Z" fill="#D6BA82"/>
-  <path d="M35 88L56.5 44H63.5L85 88H76.8L71.2 76H48.8L43.2 88H35ZM52 69.2H68L60 52.4L52 69.2Z" fill="#FAF8F4"/>
-  <path d="M28 95H92" stroke="#C6A464" stroke-width="2.2" stroke-linecap="round"/>
-</svg>
