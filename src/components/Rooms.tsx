@@ -2,7 +2,9 @@ import { useState } from 'react';
 import {
   ArrowUpRight,
   BedDouble,
+  Car,
   Clock,
+  Shirt,
   Sparkles,
   Users,
   Wifi,
@@ -25,6 +27,8 @@ const iconComponentMap: Record<RoomCategory['iconKeys'][number], typeof BedDoubl
   housekeeping: Sparkles,
   family: Users,
   reception: Clock,
+  laundry: Shirt,
+  parking: Car,
 };
 
 export function Rooms({ onSelectRoomInquiry }: RoomsProps) {
@@ -65,6 +69,8 @@ export function Rooms({ onSelectRoomInquiry }: RoomsProps) {
             const roomName = localizedRoom?.name ?? room.name;
             const roomSubtitle = localizedRoom?.subtitle ?? room.subtitle;
             const roomShortDesc = localizedRoom?.shortDescription ?? room.shortDescription;
+            const isFeaturedLast =
+              hotelConfig.rooms.length % 2 === 1 && index === hotelConfig.rooms.length - 1;
 
             return (
               <motion.article
@@ -72,14 +78,20 @@ export function Rooms({ onSelectRoomInquiry }: RoomsProps) {
                 initial={{ opacity: 0, y: 24 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.15 }}
-                transition={{ duration: 0.55, delay: index * 0.08, ease: [0.16, 1, 0.3, 1] }}
-                className="group bg-[#FAF8F4] dark:bg-[#13233C] rounded-xl overflow-hidden border border-[#E5DDD0] dark:border-[#C6A464]/25 shadow-sm hover:shadow-lg transition-all duration-300 flex flex-col"
+                transition={{ duration: 0.55, delay: (index % 2) * 0.08, ease: [0.16, 1, 0.3, 1] }}
+                className={`group bg-[#FAF8F4] dark:bg-[#13233C] rounded-xl overflow-hidden border border-[#E5DDD0] dark:border-[#C6A464]/25 shadow-sm hover:shadow-lg transition-all duration-300 ${
+                  isFeaturedLast ? 'md:col-span-2 grid grid-cols-1 md:grid-cols-12' : 'flex flex-col'
+                }`}
               >
                 {/* Clickable Room Photo */}
                 <button
                   type="button"
                   onClick={() => setSelectedRoom(room)}
-                  className="relative aspect-[3/2] w-full overflow-hidden bg-[#13233C] text-left focus-visible:outline-none"
+                  className={`relative overflow-hidden bg-[#13233C] text-left focus-visible:outline-none ${
+                    isFeaturedLast
+                      ? 'md:col-span-6 aspect-[4/3] md:aspect-auto md:h-full md:min-h-[340px] w-full'
+                      : 'aspect-[4/3] w-full'
+                  }`}
                   aria-label={`${t.rooms.viewDetailsAria} ${roomName}`}
                 >
                   <ResilientImage
@@ -95,7 +107,11 @@ export function Rooms({ onSelectRoomInquiry }: RoomsProps) {
                 </button>
 
                 {/* Card Body */}
-                <div className="p-6 sm:p-7 flex-1 flex flex-col">
+                <div
+                  className={`p-6 sm:p-7 flex-1 flex flex-col justify-center ${
+                    isFeaturedLast ? 'md:col-span-6 lg:p-9' : ''
+                  }`}
+                >
                   <div className="flex items-center gap-2 text-xs text-[#A88647] dark:text-[#D6BA82] font-medium">
                     <span>0{index + 1}</span>
                     <span aria-hidden="true">·</span>

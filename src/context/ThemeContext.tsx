@@ -9,7 +9,7 @@ interface ThemeContextValue {
   toggleTheme: () => void;
 }
 
-const THEME_STORAGE_KEY = 'hotel_aaram_theme';
+const THEME_STORAGE_KEY = 'amrit_hotel_theme';
 
 const ThemeContext = createContext<ThemeContextValue | undefined>(undefined);
 

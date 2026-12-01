@@ -8,7 +8,7 @@ import { ResilientImage } from './ResilientImage';
 
 type GalleryFilter = 'All' | GalleryItem['category'];
 
-const filters: GalleryFilter[] = ['All', 'Rooms', 'Interiors', 'Bath & Facilities'];
+const filters: GalleryFilter[] = ['All', 'Hotel & Rooms', 'Dining & Cuisine', 'Events & Garden'];
 
 export function Gallery() {
   const [activeFilter, setActiveFilter] = useState<GalleryFilter>('All');
@@ -89,7 +89,7 @@ export function Gallery() {
         </motion.div>
 
         {/* Responsive Editorial Masonry / Bento Grid */}
-        <div className="mt-10 columns-1 sm:columns-2 lg:columns-3 gap-6 space-y-6">
+        <div className="mt-10 columns-2 sm:columns-3 lg:columns-4 gap-4 sm:gap-5 space-y-4 sm:space-y-5">
           {visibleItems.map((item, idx) => {
             const localized = t.gallery.items[item.id];
             const itemTitle = localized?.title ?? item.title;
@@ -101,7 +101,7 @@ export function Gallery() {
                 initial={{ opacity: 0, y: 22 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.12 }}
-                transition={{ duration: 0.5, delay: (idx % 3) * 0.06, ease: [0.16, 1, 0.3, 1] }}
+                transition={{ duration: 0.5, delay: (idx % 4) * 0.05, ease: [0.16, 1, 0.3, 1] }}
                 className="break-inside-avoid group relative rounded-xl overflow-hidden border border-[#E5DDD0] dark:border-[#C6A464]/25 bg-[#13233C] shadow-sm"
               >
                 <button
@@ -113,10 +113,10 @@ export function Gallery() {
                   <div
                     className={
                       item.aspect === 'portrait'
-                        ? 'aspect-[2/3] w-full'
+                        ? 'aspect-[3/4] w-full'
                         : item.aspect === 'square'
                         ? 'aspect-square w-full'
-                        : 'aspect-[3/2] w-full'
+                        : 'aspect-[4/3] w-full'
                     }
                   >
                     <ResilientImage

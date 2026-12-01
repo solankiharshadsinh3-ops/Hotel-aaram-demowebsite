@@ -1,7 +1,7 @@
 import { createContext, ReactNode, useContext, useEffect, useMemo, useState } from 'react';
 import { LanguageCode, translations, TranslationSchema } from '../i18n/translations';
 
-const STORAGE_KEY = 'hotel_aaram_language';
+const STORAGE_KEY = 'amrit_hotel_language';
 
 interface LanguageContextValue {
   language: LanguageCode;

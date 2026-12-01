@@ -1,4 +1,4 @@
-import { ExternalLink, Instagram, Mail, MapPin, MessageCircle, PhoneCall } from 'lucide-react';
+import { Clock, ExternalLink, MapPin, MessageCircle, Phone, PhoneCall } from 'lucide-react';
 import { buildWhatsAppUrl, hotelConfig } from '../config/hotelConfig';
 import { useLanguage } from '../context/LanguageContext';
 
@@ -9,6 +9,8 @@ export function Footer() {
     { label: t.nav.home, href: '#home' },
     { label: t.about.kicker, href: '#about' },
     { label: t.nav.rooms, href: '#rooms' },
+    { label: t.nav.dining, href: '#dining' },
+    { label: t.nav.events, href: '#events' },
     { label: t.nav.amenities, href: '#amenities' },
     { label: t.nav.gallery, href: '#gallery' },
     { label: t.nav.location, href: '#location' },
@@ -29,10 +31,10 @@ export function Footer() {
               className="inline-flex items-center gap-4 group"
               aria-label={hotelConfig.hotelName}
             >
-              <span className="w-24 h-24 sm:w-28 sm:h-28 rounded-xl bg-white p-2.5 flex items-center justify-center border border-[#C6A464]/35 shadow-md shrink-0 overflow-hidden">
+              <span className="w-20 h-20 sm:w-24 sm:h-24 rounded-xl bg-[#0B1628] flex items-center justify-center border border-[#C6A464]/45 shadow-md shrink-0 overflow-hidden">
                 <img
                   src={hotelConfig.logoImage}
-                  alt={`${hotelConfig.hotelName} official logo`}
+                  alt={`${hotelConfig.hotelName} emblem`}
                   className="w-full h-full object-contain"
                 />
               </span>
@@ -49,22 +51,26 @@ export function Footer() {
               {t.footer.tagline}
             </p>
             <div className="mt-4 space-y-2 text-xs text-[#E5DDD0]/75">
-              <p>{t.footer.address}</p>
+              <p className="leading-relaxed">{t.footer.address}</p>
               <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 pt-1">
                 <a
-                  href={hotelConfig.callPhoneHref}
+                  href={hotelConfig.callMobileHref}
                   className="inline-flex items-center gap-1.5 hover:text-[#D6BA82] transition-colors tabular-nums"
                 >
                   <PhoneCall className="w-3.5 h-3.5 text-[#D6BA82]" />
-                  <span>{hotelConfig.displayPhone}</span>
+                  <span>{hotelConfig.displayMobile}</span>
                 </a>
                 <a
-                  href={hotelConfig.emailHref}
-                  className="inline-flex items-center gap-1.5 hover:text-[#D6BA82] transition-colors"
+                  href={hotelConfig.callLandlineHref}
+                  className="inline-flex items-center gap-1.5 hover:text-[#D6BA82] transition-colors tabular-nums"
                 >
-                  <Mail className="w-3.5 h-3.5 text-[#D6BA82]" />
-                  <span>{hotelConfig.email}</span>
+                  <Phone className="w-3.5 h-3.5 text-[#D6BA82]" />
+                  <span>{hotelConfig.displayLandline}</span>
                 </a>
+                <span className="inline-flex items-center gap-1.5 tabular-nums">
+                  <Clock className="w-3.5 h-3.5 text-[#D6BA82]" />
+                  <span>{hotelConfig.businessHours}</span>
+                </span>
               </div>
             </div>
           </div>
@@ -74,7 +80,7 @@ export function Footer() {
             <h3 className="font-sans text-xs font-semibold tracking-[0.16em] uppercase text-[#D6BA82] mb-4">
               {t.footer.quickLinksTitle}
             </h3>
-            <ul className="space-y-2.5 text-sm text-[#E5DDD0]/85">
+            <ul className="grid grid-cols-2 md:grid-cols-1 gap-x-4 gap-y-2.5 text-sm text-[#E5DDD0]/85">
               {quickLinks.map((link) => (
                 <li key={link.href}>
                   <a
@@ -105,28 +111,28 @@ export function Footer() {
               </a>
 
               <a
-                href={hotelConfig.callPhoneHref}
+                href={hotelConfig.callMobileHref}
                 className="group min-h-[42px] inline-flex items-center justify-between px-4 py-2.5 rounded-md border border-[#FAF8F4]/15 hover:bg-[#C6A464] hover:border-[#C6A464] text-sm text-[#E5DDD0] hover:text-[#0B1628] transition-colors duration-200"
               >
                 <span className="inline-flex items-center gap-2 tabular-nums">
                   <PhoneCall className="w-4 h-4 text-[#D6BA82] group-hover:text-[#0B1628] transition-colors shrink-0" />
-                  <span>{hotelConfig.displayPhone}</span>
+                  <span>{hotelConfig.displayMobile}</span>
                 </span>
                 <span className="text-xs text-[#D6BA82] group-hover:text-[#0B1628] font-medium transition-colors shrink-0">
-                  {t.footer.callAction}
+                  {t.footer.callMobileAction}
                 </span>
               </a>
 
               <a
-                href={hotelConfig.emailHref}
+                href={hotelConfig.callLandlineHref}
                 className="group min-h-[42px] inline-flex items-center justify-between px-4 py-2.5 rounded-md border border-[#FAF8F4]/15 hover:bg-[#C6A464] hover:border-[#C6A464] text-sm text-[#E5DDD0] hover:text-[#0B1628] transition-colors duration-200"
               >
-                <span className="inline-flex items-center gap-2 truncate">
-                  <Mail className="w-4 h-4 text-[#D6BA82] group-hover:text-[#0B1628] transition-colors shrink-0" />
-                  <span className="truncate">{hotelConfig.email}</span>
+                <span className="inline-flex items-center gap-2 tabular-nums">
+                  <Phone className="w-4 h-4 text-[#D6BA82] group-hover:text-[#0B1628] transition-colors shrink-0" />
+                  <span>{hotelConfig.displayLandline}</span>
                 </span>
                 <span className="text-xs text-[#D6BA82] group-hover:text-[#0B1628] font-medium transition-colors shrink-0">
-                  {t.footer.emailAction}
+                  {t.footer.callLandlineAction}
                 </span>
               </a>
 
@@ -139,21 +145,6 @@ export function Footer() {
                 <span className="inline-flex items-center gap-2">
                   <MapPin className="w-4 h-4 text-[#D6BA82] group-hover:text-[#0B1628] transition-colors shrink-0" />
                   <span>{t.footer.googleMapsLocation}</span>
-                </span>
-                <ExternalLink className="w-3.5 h-3.5 text-[#D6BA82] group-hover:text-[#0B1628] transition-colors shrink-0" />
-              </a>
-
-              <a
-                href={hotelConfig.instagramUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group min-h-[42px] inline-flex items-center justify-between px-4 py-2.5 rounded-md border border-[#FAF8F4]/15 hover:bg-[#C6A464] hover:border-[#C6A464] text-sm text-[#E5DDD0] hover:text-[#0B1628] transition-colors duration-200"
-              >
-                <span className="inline-flex items-center gap-2">
-                  <Instagram className="w-4 h-4 text-[#D6BA82] group-hover:text-[#0B1628] transition-colors shrink-0" />
-                  <span>
-                    {t.footer.instagramLabel} ({hotelConfig.instagramHandle})
-                  </span>
                 </span>
                 <ExternalLink className="w-3.5 h-3.5 text-[#D6BA82] group-hover:text-[#0B1628] transition-colors shrink-0" />
               </a>

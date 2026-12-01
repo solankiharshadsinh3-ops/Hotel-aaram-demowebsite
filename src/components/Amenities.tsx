@@ -1,9 +1,10 @@
 import {
   Bell,
-  Clock,
+  Briefcase,
+  Car,
+  Shirt,
   Sparkles,
-  Sun,
-  Users,
+  UtensilsCrossed,
   Wifi,
   Wind,
 } from 'lucide-react';
@@ -12,13 +13,14 @@ import { AmenityItem, hotelConfig } from '../config/hotelConfig';
 import { useLanguage } from '../context/LanguageContext';
 
 const amenityIconMap: Record<AmenityItem['iconKey'], typeof Wind> = {
-  ac: Wind,
   wifi: Wifi,
+  parking: Car,
   roomService: Bell,
-  reception: Clock,
-  family: Users,
-  housekeeping: Sparkles,
-  terrace: Sun,
+  laundry: Shirt,
+  ac: Wind,
+  dining: UtensilsCrossed,
+  banquet: Sparkles,
+  conference: Briefcase,
 };
 
 export function Amenities() {

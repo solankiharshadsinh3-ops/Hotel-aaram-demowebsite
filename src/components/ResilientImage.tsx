@@ -31,9 +31,9 @@ export function ResilientImage({
       >
         <BedDouble className="w-8 h-8 text-[#C6A464] mb-2.5" strokeWidth={1.5} />
         <span className="font-serif text-lg tracking-wide text-[#FAF8F4]">
-          {title || 'Hotel Aaram Kalupur'}
+          {title || 'Amrit Hotel'}
         </span>
-        <span className="text-xs text-[#E5DDD0]/80 mt-1">Ahmedabad, Gujarat</span>
+        <span className="text-xs text-[#E5DDD0]/80 mt-1">Chhatral, Gujarat</span>
       </div>
     );
   }

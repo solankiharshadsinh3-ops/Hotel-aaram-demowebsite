@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { ExternalLink, Landmark, MapPin, Minus, Plus, RotateCcw, TrainFront } from 'lucide-react';
+import { Building2, ExternalLink, MapPin, Minus, Navigation, Plus, RotateCcw } from 'lucide-react';
 import { motion } from 'motion/react';
 import { hotelConfig } from '../config/hotelConfig';
 import { useLanguage } from '../context/LanguageContext';
@@ -41,7 +41,7 @@ export function Location() {
         </motion.div>
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
-          {/* Interactive Kalupur & Relief Road Neighborhood Map */}
+          {/* Interactive Chhatral & GJ SH 41 Highway Map */}
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -111,57 +111,67 @@ export function Location() {
                 <rect width="800" height="500" fill="#0B1628" />
                 <rect width="800" height="500" fill="url(#cityGrid)" />
 
+                {/* Industrial & Green Belt Subtle Zone */}
                 <path
-                  d="M 75 0 C 95 160, 55 320, 85 500 L 0 500 L 0 0 Z"
+                  d="M 40 160 L 290 160 L 290 365 L 40 365 Z"
                   fill="#13233C"
+                  fillOpacity="0.65"
                   stroke="#C6A464"
-                  strokeOpacity="0.22"
-                  strokeWidth="1.5"
+                  strokeOpacity="0.2"
+                  strokeWidth="1.2"
                 />
 
+                {/* Ahmedabad-Mehsana Highway (GJ SH 41) Corridor */}
                 <path
-                  d="M 80 255 Q 320 235 645 205"
+                  d="M 220 480 C 310 350, 440 230, 625 45"
                   fill="none"
                   stroke="#C6A464"
-                  strokeWidth="2.5"
-                  strokeOpacity="0.45"
+                  strokeWidth="3.5"
+                  strokeOpacity="0.6"
                 />
                 <path
-                  d="M 80 345 Q 350 325 650 305"
+                  d="M 232 486 C 322 356, 452 236, 637 51"
+                  fill="none"
+                  stroke="#C6A464"
+                  strokeWidth="1.2"
+                  strokeDasharray="6 6"
+                  strokeOpacity="0.35"
+                />
+
+                {/* Chhatral Over Bridge Cross Corridor */}
+                <path
+                  d="M 110 190 Q 430 185 730 165"
+                  fill="none"
+                  stroke="#1D3354"
+                  strokeWidth="3"
+                />
+                <path
+                  d="M 110 295 Q 440 290 730 275"
                   fill="none"
                   stroke="#1D3354"
                   strokeWidth="2"
                 />
-                <path d="M 415 55 L 430 445" fill="none" stroke="#1D3354" strokeWidth="2" />
-                <path
-                  d="M 620 40 L 635 455"
-                  fill="none"
-                  stroke="#C6A464"
-                  strokeWidth="1.8"
-                  strokeDasharray="5 5"
-                  strokeOpacity="0.35"
-                />
 
                 <text
-                  x="275"
-                  y="228"
+                  x="440"
+                  y="292"
                   fill="#E5DDD0"
-                  fillOpacity="0.45"
+                  fillOpacity="0.52"
                   fontSize="11"
-                  letterSpacing="2"
+                  letterSpacing="1.8"
+                  transform="rotate(-38 440 292)"
                 >
-                  RELIEF ROAD
+                  AHMEDABAD–MEHSANA HIGHWAY (GJ SH 41)
                 </text>
                 <text
-                  x="15"
-                  y="250"
+                  x="105"
+                  y="272"
                   fill="#D6BA82"
-                  fillOpacity="0.45"
+                  fillOpacity="0.48"
                   fontSize="10"
                   letterSpacing="1.5"
-                  transform="rotate(-90 15 250)"
                 >
-                  SABARMATI RIVER
+                  CHHATRAL, GUJARAT 382740
                 </text>
               </svg>
 
@@ -191,14 +201,14 @@ export function Location() {
                     >
                       {isHotel ? (
                         <MapPin className="w-3.5 h-3.5 shrink-0" />
-                      ) : pin.category === 'Transit' ? (
-                        <TrainFront
+                      ) : pin.category === 'Highway & Transit' ? (
+                        <Navigation
                           className={`w-3.5 h-3.5 shrink-0 transition-colors ${
                             isSelected ? 'text-[#0B1628]' : 'text-[#D6BA82] group-hover:text-[#0B1628]'
                           }`}
                         />
                       ) : (
-                        <Landmark
+                        <Building2
                           className={`w-3.5 h-3.5 shrink-0 transition-colors ${
                             isSelected ? 'text-[#0B1628]' : 'text-[#D6BA82] group-hover:text-[#0B1628]'
                           }`}

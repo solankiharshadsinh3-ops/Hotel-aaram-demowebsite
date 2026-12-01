@@ -1,11 +1,11 @@
 import type { CSSProperties } from 'react';
-import { Compass, HeartHandshake, MapPin, TrainFront, Users } from 'lucide-react';
+import { Building2, HeartHandshake, MapPin, UtensilsCrossed } from 'lucide-react';
 import { motion } from 'motion/react';
 import { hotelConfig } from '../config/hotelConfig';
 import { useLanguage } from '../context/LanguageContext';
 import { ResilientImage } from './ResilientImage';
 
-const pillarIcons = [HeartHandshake, TrainFront, Users, Compass];
+const pillarIcons = [HeartHandshake, MapPin, UtensilsCrossed, Building2];
 
 export function About() {
   const { t } = useLanguage();
@@ -39,7 +39,7 @@ export function About() {
                 src={hotelConfig.aboutImage}
                 alt={t.about.imageAlt}
                 title={hotelConfig.hotelName}
-                className="w-full h-full lg:h-full object-cover object-[50%_26%] transition-transform duration-700 hover:scale-[1.03]"
+                className="w-full h-full lg:h-full object-cover object-center transition-transform duration-700 hover:scale-[1.03]"
               />
               <div
                 aria-hidden="true"

@@ -15,16 +15,18 @@ export interface TranslationSchema {
   nav: {
     home: string;
     rooms: string;
+    dining: string;
+    events: string;
     amenities: string;
     gallery: string;
     location: string;
     contact: string;
+    brandSubline: string;
     whatsappShort: string;
     whatsappBooking: string;
-    callHotel: string;
-    emailUs: string;
+    callMobile: string;
+    callLandline: string;
     directions: string;
-    instagram: string;
     selectLanguage: string;
     openMenu: string;
     closeMenu: string;
@@ -73,6 +75,8 @@ export interface TranslationSchema {
       housekeeping: string;
       family: string;
       reception: string;
+      laundry: string;
+      parking: string;
     };
     items: Record<
       string,
@@ -82,6 +86,44 @@ export interface TranslationSchema {
         shortDescription: string;
         fullDescription: string;
         highlights: string[];
+      }
+    >;
+  };
+  dining: {
+    kicker: string;
+    heading: string;
+    intro: string;
+    indoorTitle: string;
+    indoorBadge: string;
+    indoorDescription: string;
+    pureVegLabel: string;
+    gardenTitle: string;
+    gardenBadge: string;
+    gardenDescription: string;
+    familyFriendlyLabel: string;
+    cuisineKicker: string;
+    cuisineHeading: string;
+    kitchenShowcaseKicker: string;
+    kitchenShowcaseHeading: string;
+    reserveWhatsApp: string;
+    tableInquiryBtn: string;
+    whatsappMsg: string;
+    cuisines: Record<string, { name: string; description: string }>;
+  };
+  events: {
+    kicker: string;
+    heading: string;
+    intro: string;
+    enquireWhatsApp: string;
+    bookInquiryBtn: string;
+    whatsappSuffix: string;
+    spaces: Record<
+      string,
+      {
+        title: string;
+        subtitle: string;
+        description: string;
+        features: string[];
       }
     >;
   };
@@ -97,9 +139,9 @@ export interface TranslationSchema {
     filterAria: string;
     filters: {
       All: string;
-      Rooms: string;
-      Interiors: string;
-      'Bath & Facilities': string;
+      'Hotel & Rooms': string;
+      'Dining & Cuisine': string;
+      'Events & Garden': string;
     };
     openPhotoAria: string;
     prevPhoto: string;
@@ -124,8 +166,8 @@ export interface TranslationSchema {
     hotelPinShort: string;
     categories: {
       Hotel: string;
-      Transit: string;
-      'Heritage & Market': string;
+      'Highway & Transit': string;
+      'Regional Hub': string;
     };
     landmarks: Record<string, { name: string; note: string }>;
   };
@@ -134,12 +176,11 @@ export interface TranslationSchema {
     heading: string;
     subtitle: string;
     whatsappBookingBtn: string;
-    callHotelBtn: string;
-    emailHotelBtn: string;
+    callMobileBtn: string;
+    callLandlineBtn: string;
     getDirectionsBtn: string;
-    instagramBtn: string;
     phoneWhatsappLabel: string;
-    emailLabel: string;
+    landlineLabel: string;
     frontDeskHoursLabel: string;
     frontDeskHoursValue: string;
     locationLabel: string;
@@ -155,6 +196,11 @@ export interface TranslationSchema {
     guestsLabel: string;
     guestOptions: Array<{ value: string; label: string }>;
     roomPreferenceLabel: string;
+    specialPreferences: {
+      dining: string;
+      banquet: string;
+      conference: string;
+    };
     messageLabel: string;
     messagePlaceholder: string;
     submitBtn: string;
@@ -166,7 +212,6 @@ export interface TranslationSchema {
     };
     inquiryReadyTitle: string;
     sendViaWhatsApp: string;
-    sendViaEmail: string;
     copyText: string;
     copiedText: string;
     inquiryGreeting: string;
@@ -181,7 +226,6 @@ export interface TranslationSchema {
       message: string;
     };
     inquiryClosing: string;
-    emailSubjectPrefix: string;
     quickWhatsAppMsg: string;
   };
   footer: {
@@ -190,10 +234,9 @@ export interface TranslationSchema {
     quickLinksTitle: string;
     connectTitle: string;
     whatsappContact: string;
-    callAction: string;
-    emailAction: string;
+    callMobileAction: string;
+    callLandlineAction: string;
     googleMapsLocation: string;
-    instagramLabel: string;
     rightsReserved: string;
     countryLine: string;
   };
@@ -223,16 +266,18 @@ export const translations: Record<LanguageCode, TranslationSchema> = {
     nav: {
       home: 'Home',
       rooms: 'Rooms',
+      dining: 'Dining',
+      events: 'Events',
       amenities: 'Amenities',
       gallery: 'Gallery',
       location: 'Location',
       contact: 'Contact',
+      brandSubline: 'Stay · Veg Dining · Banquets',
       whatsappShort: 'WhatsApp',
       whatsappBooking: 'WhatsApp for Booking',
-      callHotel: 'Call Hotel',
-      emailUs: 'Email Us',
-      directions: 'Directions',
-      instagram: 'Instagram',
+      callMobile: 'Call Mobile',
+      callLandline: 'Call Landline',
+      directions: 'Directions on Maps',
       selectLanguage: 'Select language',
       openMenu: 'Open navigation menu',
       closeMenu: 'Close navigation menu',
@@ -244,52 +289,53 @@ export const translations: Record<LanguageCode, TranslationSchema> = {
       lightMode: 'Light Mode',
     },
     hero: {
-      cityLine: 'Kalupur · Ahmedabad, Gujarat',
-      tagline: 'Comfortable Stays. Warm Hospitality. A Place to Relax.',
-      subtitle: 'Experience a convenient and comfortable stay in the heart of Ahmedabad.',
-      exploreRooms: 'Explore Our Rooms',
-      contactBook: 'Contact & Book',
+      cityLine: 'Ahmedabad–Mehsana Highway · Chhatral, Gujarat',
+      tagline: 'Warm Hospitality, Restful Stays & Celebrations on GJ SH 41.',
+      subtitle:
+        'Comfortable stays, pure vegetarian multi-cuisine dining, garden seating, wedding banquets, and corporate conference spaces in Chhatral.',
+      exploreRooms: 'Explore Rooms & Stay',
+      contactBook: 'Inquire & Book',
       scroll: 'Scroll',
       scrollAria: 'Scroll to About section',
-      imageAlt: 'Clean double guest bedroom at Hotel Aaram Kalupur in Ahmedabad',
+      imageAlt: 'Amrit Hotel exterior building on Ahmedabad–Mehsana Highway in Chhatral, Gujarat',
       defaultWhatsAppMsg:
-        'Hello Hotel Aaram Kalupur, I would like to inquire about room availability and booking.',
+        'Hello Amrit Hotel, I would like to inquire about rooms, dining, or event availability.',
     },
     about: {
-      kicker: 'About Hotel Aaram',
-      heading: 'Your Comfortable Stay in Ahmedabad',
+      kicker: 'About Amrit Hotel',
+      heading: 'A Welcoming Destination on Ahmedabad–Mehsana Highway',
       para1:
-        'Whether you are arriving by train for a family celebration, visiting Ahmedabad on business, or stopping over between journeys, Hotel Aaram Kalupur offers a clean, dependable, and welcoming stay in the centre of the city.',
+        'Conveniently situated near the Over Bridge on GJ SH 41 in Chhatral, Amrit Hotel brings together restful accommodations, pure vegetarian multi-cuisine dining, open-air garden evenings, and spacious banquet and conference venues under one roof.',
       para2:
-        'Positioned close to Kalupur Railway Station, Relief Road markets, and Ahmedabad’s historic quarters, our property balances everyday convenience with calm hospitality so every guest feels genuinely looked after.',
-      imageAlt: 'Hotel Aaram Kalupur exterior building facade in Ahmedabad',
-      imageCaption: 'Kalupur & Relief Road · Heart of Ahmedabad',
+        'Whether you are traveling along the highway with family, visiting Chhatral’s business and industrial corridor, or hosting a celebration, our team focuses on warm, attentive hospitality every day.',
+      imageAlt: 'Warm guest reception lounge with chandelier lighting and sofa seating at Amrit Hotel, Chhatral',
+      imageCaption: 'Guest Reception Lounge · Survey No. 788, Chhatral',
       pillars: [
         {
-          title: 'Warm, Friendly Hospitality',
-          text: 'Attentive 24-hour reception focused on making your arrival and stay effortless.',
+          title: 'Warm Guest Hospitality',
+          text: 'Thoughtful service designed for highway travelers, families, and business guests alike.',
         },
         {
-          title: 'Railway Station & City Access',
-          text: 'Conveniently situated near Kalupur & Relief Road for seamless transit and local sightseeing.',
+          title: 'Prime GJ SH 41 Access',
+          text: 'Positioned right near the Chhatral Over Bridge on the Ahmedabad–Mehsana Highway.',
         },
         {
-          title: 'For Families, Solo Guests & Groups',
-          text: 'Versatile room options suited for family visits, business errands, and short stays.',
+          title: 'Pure Veg Indoor & Garden Dining',
+          text: 'Enjoy Punjabi, Gujarati, South Indian, Chinese, and Jain vegetarian cuisine.',
         },
         {
-          title: 'Peaceful Base in Old Ahmedabad',
-          text: 'Return to quiet, clean interiors after exploring vibrant local markets and heritage lanes.',
+          title: 'Banquets & Corporate Conferences',
+          text: 'Dedicated event spaces for weddings, family celebrations, and business meetings.',
         },
       ],
     },
     rooms: {
-      kicker: 'Accommodations',
-      heading: 'Thoughtful Rooms for Every Journey',
+      kicker: 'Rooms & Stay',
+      heading: 'Comfortable Accommodations for Every Need',
       intro:
-        'Explore our accommodation categories below. Contact our reception directly for current rates, seasonal availability, and preferred bed arrangements.',
+        'Choose from Non-AC, AC, Deluxe, Super Deluxe, and Suite categories. Reach out directly for current availability and tariffs.',
       viewRoom: 'View Room',
-      contactForPrice: 'Contact for Price',
+      contactForPrice: 'Inquire for Booking',
       stayHighlights: 'Stay Highlights',
       enquireWhatsApp: 'Enquire via WhatsApp',
       fillInquiryForm: 'Fill Inquiry Form',
@@ -299,335 +345,508 @@ export const translations: Record<LanguageCode, TranslationSchema> = {
         bed: 'Comfortable Bedding',
         ac: 'Air Conditioning',
         wifi: 'Free Wi-Fi',
-        housekeeping: 'Daily Housekeeping',
-        family: 'Family Friendly',
-        reception: '24-Hour Reception',
+        housekeeping: 'Room Care',
+        family: 'Spacious Suite',
+        reception: 'Guest Assistance',
+        laundry: 'Laundry Support',
+        parking: 'Guest Parking',
       },
       items: {
-        'standard-room': {
-          name: 'Standard Room',
-          subtitle: 'Practical & Cozy Comfort',
+        'non-ac-room': {
+          name: 'Non-AC Room',
+          subtitle: 'Airy & Practical Stay',
           shortDescription:
-            'A neat, quiet space designed for solo travelers and short city visits with restful bedding, flat-screen TV, and essential comforts.',
+            'Clean, naturally ventilated guest rooms with fresh bedding, ceiling fan, Wi-Fi access, and attentive room service for highway and business travelers.',
           fullDescription:
-            'Designed for guests seeking a clean, peaceful base near Kalupur and Relief Road. Features fresh white linens, warm brown padded headboard, flat-screen TV, and marble flooring. Specific room configurations and seasonal tariffs can be confirmed directly with our reception desk.',
+            'Designed for guests looking for a neat, comfortable overnight rest along the Ahmedabad–Mehsana Highway. Features fresh linens, wide curtained windows, Wi-Fi, laundry support, and daily room care. Contact our reception desk for current availability and tariffs.',
           highlights: [
-            'Fresh linens & daily housekeeping care',
-            'Flat-screen TV & wooden console shelf',
-            '24-hour reception support for check-in',
-            'Room specifications & tariff available on inquiry',
+            'Fresh linens & comfortable bedding',
+            'Complimentary Wi-Fi access',
+            'Room service & laundry assistance',
+            'Availability & tariff confirmed on inquiry',
+          ],
+        },
+        'ac-room': {
+          name: 'AC Room',
+          subtitle: 'Climate-Controlled Comfort',
+          shortDescription:
+            'Cool, peaceful air-conditioned rooms equipped with restful bedding, wardrobe space, flat-screen TV, and convenient parking access.',
+          fullDescription:
+            'Well-appointed air-conditioned rooms suited for solo business visitors, families, and travelers visiting Chhatral or passing through GJ SH 41. Enjoy cool climate control, Wi-Fi, room service, and clean interiors. Reach out directly for current booking rates.',
+          highlights: [
+            'Efficient split air conditioning',
+            'Work desk, wardrobe & flat-screen TV',
+            'Free Wi-Fi & room service',
+            'On-site parking for guests',
           ],
         },
         'deluxe-room': {
           name: 'Deluxe Room',
-          subtitle: 'Quiet Guest Wing & Comfort',
+          subtitle: 'Refined Everyday Hospitality',
           shortDescription:
-            'Inviting private accommodation set along our well-lit marble corridors with custom architectural detailing and attentive service.',
+            'Warmly lit deluxe rooms offering generous comfort, wooden furnishings, air conditioning, and easy access to our indoor & garden dining.',
           fullDescription:
-            'Thoughtfully arranged for business visitors and leisure guests who appreciate a calm, welcoming atmosphere near the heart of Ahmedabad. Includes comfortable bedding, clean modern finishes, and attentive room service. Contact our desk for current availability and direct booking rates.',
+            'Thoughtfully arranged for travelers who appreciate extra space and quiet warmth after a day on the highway or business meetings nearby. Includes plush double bedding, AC, Wi-Fi, laundry service, and prompt room service. Inquire directly for seasonal rates.',
           highlights: [
-            'Well-lit, peaceful guest wing',
-            'Warm wood finishes & marble flooring',
-            'Direct room service & Wi-Fi access',
-            'Room specifications & tariff available on inquiry',
+            'Spacious queen/double bed comfort',
+            'Air conditioning & ambient bedside lighting',
+            'Wi-Fi, laundry & room service',
+            'Rates & availability on direct inquiry',
           ],
         },
-        'family-room': {
-          name: 'Family Room',
-          subtitle: 'Together Under One Roof',
+        'super-deluxe-room': {
+          name: 'Super Deluxe Room',
+          subtitle: 'Elevated Living & Lounge Comfort',
           shortDescription:
-            'Spacious accommodation tailored for families and small groups visiting Ahmedabad, keeping everyone comfortable together.',
+            'Upgraded interiors featuring upholstered seating, warm wood floors, curated lighting, and serene views for longer or family stays.',
           fullDescription:
-            'A welcoming family-friendly layout featuring a comfortable double bed alongside additional single beds, flat-screen TV, and generous marble floor space so parents and children can settle in easily. Reach out directly on WhatsApp or phone to confirm bed arrangements for your family.',
+            'Crafted for guests seeking an elevated hospitality experience in Chhatral. Features an upholstered headboard, window reading nook with armchair, study console, AC, Wi-Fi, and dedicated room service. Contact Amrit Hotel directly to reserve your preferred room.',
           highlights: [
-            'Family-friendly multi-bed layout',
-            'Flat-screen TV & spacious floor plan',
-            'Daily housekeeping & attentive reception',
-            'Bed setup & tariff confirmed upon inquiry',
+            'Upgraded furnishings & armchair nook',
+            'Air conditioning & dedicated work desk',
+            'Room service, Wi-Fi & laundry support',
+            'Direct reservation via phone or WhatsApp',
           ],
         },
-        dormitory: {
-          name: 'Dormitory',
-          subtitle: 'Clean & Organized Shared Stay',
+        'suite-room': {
+          name: 'Suite',
+          subtitle: 'Signature Suite with Lounge Area',
           shortDescription:
-            'Tidy, well-maintained multi-bed accommodation suited for budget-conscious travelers, transit stops, and group journeys.',
+            'Our most spacious accommodation combining a plush king bedroom, separate sofa lounge seating, refined walnut paneling, and complete guest amenities.',
           fullDescription:
-            'Ideal for rail passengers, solo travelers, and group visits looking for a clean, dependable rest stop near Kalupur. Equipped with neat individual beds, fresh white sheets, quilted blankets, and convenient bedside power sockets. Contact us directly for bed availability and group bookings.',
+            'Designed for families, wedding hosts, and corporate executives desiring generous space and comfort at Amrit Hotel. Features a king bed, dedicated lounge sofa and coffee table, ambient wood paneling, air conditioning, Wi-Fi, laundry, and attentive room service.',
           highlights: [
-            'Clean, well-organized multi-bed layout',
-            'Convenient bedside charging sockets',
-            '24-hour front desk assistance',
-            'Availability & bed tariff on direct inquiry',
+            'King bedroom with separate sofa lounge',
+            'Ideal for wedding hosts & executive stays',
+            'AC, Wi-Fi, room service & laundry',
+            'Direct booking inquiry via phone or WhatsApp',
+          ],
+        },
+      },
+    },
+    dining: {
+      kicker: 'Restaurant & Dining Experience',
+      heading: 'Pure Vegetarian Multi-Cuisine Dining',
+      intro:
+        'Dine indoors in relaxed comfort or gather beneath the open sky in our garden dining lawn — serving freshly prepared vegetarian flavors for families and travelers.',
+      indoorTitle: 'Indoor Family Restaurant',
+      indoorBadge: 'Indoor Dining',
+      indoorDescription:
+        'A warm, welcoming indoor dining room tailored for relaxed family lunches, corporate meals, and unhurried dinners with attentive table service.',
+      pureVegLabel: '100% Vegetarian Kitchen',
+      gardenTitle: 'Open-Air Garden Dining',
+      gardenBadge: 'Garden Dining',
+      gardenDescription:
+        'Surrounded by manicured greenery and soft evening lights, our open-air garden dining space offers a refreshing setting for families and group dinners.',
+      familyFriendlyLabel: 'Serene Evening Atmosphere',
+      cuisineKicker: 'Culinary Variety',
+      cuisineHeading: 'Five Beloved Vegetarian Cuisines',
+      kitchenShowcaseKicker: 'From Our Pure Veg Kitchen',
+      kitchenShowcaseHeading: 'Signature Dishes, Thalis & Refreshments',
+      reserveWhatsApp: 'WhatsApp for Dining',
+      tableInquiryBtn: 'Inquire Table / Group Meal',
+      whatsappMsg: 'Hello Amrit Hotel, I would like to inquire about restaurant dining / table reservation.',
+      cuisines: {
+        punjabi: {
+          name: 'Punjabi',
+          description: 'Rich North Indian vegetarian curries, paneer dishes, dal, and freshly baked tandoori breads.',
+        },
+        gujarati: {
+          name: 'Gujarati',
+          description: 'Wholesome, comforting Gujarati flavors prepared with traditional warmth and care.',
+        },
+        'south-indian': {
+          name: 'South Indian',
+          description: 'Crisp dosas, uttapam, idli platters, aromatic sambar, and fresh chutneys.',
+        },
+        chinese: {
+          name: 'Chinese',
+          description: 'Popular vegetarian Indo-Chinese favorites including noodles, fried rice, and savory starters.',
+        },
+        jain: {
+          name: 'Jain Vegetarian',
+          description: 'Dedicated Jain-friendly vegetarian dishes thoughtfully prepared without onion or garlic.',
+        },
+      },
+    },
+    events: {
+      kicker: 'Banquet, Events & Conferences',
+      heading: 'Memorable Celebrations & Productive Meetings',
+      intro:
+        'From joyful wedding ceremonies and family receptions to focused corporate conferences in the Chhatral corridor, Amrit Hotel offers dedicated venues with supportive hospitality.',
+      enquireWhatsApp: 'Enquire on WhatsApp',
+      bookInquiryBtn: 'Request Event Details',
+      whatsappSuffix: 'I would like to inquire about venue availability and arrangements.',
+      spaces: {
+        banquet: {
+          title: 'Banquet & Events',
+          subtitle: 'Weddings & Celebrations',
+          description:
+            'Host wedding functions, engagements, receptions, birthdays, and social celebrations in our elegant banquet space supported by pure vegetarian catering and comfortable guest accommodations.',
+          features: [
+            'Wedding functions, receptions & family celebrations',
+            'Multi-cuisine pure vegetarian catering arrangements',
+            'Comfortable stay rooms available for visiting guests',
+            'Convenient highway access and on-site parking',
+          ],
+        },
+        celebration: {
+          title: 'Celebrations & Social Parties',
+          subtitle: 'Birthdays, Anniversaries & Gatherings',
+          description:
+            'A warm, air-conditioned party hall tailored for milestone birthdays, family get-togethers, baby showers, and community feasts with flexible round-table layouts.',
+          features: [
+            'Ideal for birthdays, anniversaries & family functions',
+            'Customizable stage backdrop & balloon/floral decor',
+            'Freshly prepared group dining & snack menus',
+            'Dedicated hospitality team throughout your event',
+          ],
+        },
+        conference: {
+          title: 'Conference & Meetings',
+          subtitle: 'Corporate & Business Gatherings',
+          description:
+            'Equipped for corporate meetings, business briefings, seminars, and team gatherings serving the Chhatral and Mehsana highway business community.',
+          features: [
+            'Structured seating for corporate meetings & seminars',
+            'Wi-Fi connectivity & presentation-ready setup',
+            'Refreshment breaks & vegetarian business lunches',
+            'Easy highway arrival near Chhatral Over Bridge',
           ],
         },
       },
     },
     amenities: {
       kicker: 'Hotel Amenities',
-      heading: 'Essential Comforts, Thoughtfully Provided',
+      heading: 'Practical Comforts for Every Guest',
       subtitle:
-        'Every stay at Hotel Aaram Kalupur is supported by practical facilities designed for rest, connectivity, and peace of mind.',
+        'Every stay, meal, and gathering at Amrit Hotel is supported by essential amenities crafted for convenience and peace of mind.',
       items: {
-        'air-conditioning': {
-          title: 'Air Conditioning',
-          description:
-            'Cool, climate-controlled interiors to help you rest comfortably through Ahmedabad’s warm days.',
-        },
         'free-wifi': {
           title: 'Free Wi-Fi',
-          description:
-            'Complimentary wireless internet access so you can stay connected with family and travel plans.',
+          description: 'Wireless internet connectivity across guest rooms, dining rooms, and conference areas.',
+        },
+        parking: {
+          title: 'Spacious Parking',
+          description: 'On-site vehicle parking conveniently accessible right off Ahmedabad–Mehsana Highway.',
         },
         'room-service': {
           title: 'Room Service',
-          description:
-            'Courteous in-room assistance available to support a convenient and unhurried stay.',
+          description: 'Courteous in-room assistance and freshly prepared vegetarian meals served to your room.',
         },
-        'reception-24h': {
-          title: '24-Hour Reception',
-          description:
-            'Round-the-clock front desk hospitality ready to welcome early trains and late arrivals.',
+        laundry: {
+          title: 'Laundry Service',
+          description: 'Reliable laundry care to keep garments crisp throughout business or family stays.',
         },
-        'family-rooms': {
-          title: 'Family Rooms',
-          description:
-            'Thoughtful accommodation options suited for families traveling together with comfort.',
+        'air-conditioning': {
+          title: 'AC & Non-AC Rooms',
+          description: 'Choice of climate-controlled AC rooms, suites, and naturally ventilated Non-AC stays.',
         },
-        'daily-housekeeping': {
-          title: 'Daily Housekeeping',
-          description:
-            'Consistent daily care to keep your room fresh, neat, and welcoming throughout your stay.',
+        'veg-dining': {
+          title: 'Indoor & Garden Dining',
+          description: 'Multi-cuisine vegetarian dining available indoors and in our open-air garden courtyard.',
         },
-        terrace: {
-          title: 'Terrace',
-          description:
-            'An open-air terrace space to enjoy evening breeze and quiet moments above the bustling city.',
+        'banquet-events': {
+          title: 'Banquet & Events',
+          description: 'Spacious celebration hall tailored for weddings, receptions, and family gatherings.',
+        },
+        'conference-meetings': {
+          title: 'Conference Facilities',
+          description: 'Focused spaces equipped for corporate meetings, training sessions, and business conferences.',
         },
       },
     },
     gallery: {
       kicker: 'Photo Gallery',
-      heading: 'Inside Hotel Aaram Kalupur',
+      heading: 'Inside Amrit Hotel',
       filterAria: 'Filter photo gallery',
       filters: {
         All: 'All',
-        Rooms: 'Rooms',
-        Interiors: 'Interiors',
-        'Bath & Facilities': 'Bath & Facilities',
+        'Hotel & Rooms': 'Hotel & Rooms',
+        'Dining & Cuisine': 'Dining & Cuisine',
+        'Events & Garden': 'Events & Garden',
       },
-      openPhotoAria: 'Open in fullscreen gallery',
+      openPhotoAria: 'Open in fullscreen gallery:',
       prevPhoto: 'Previous photo',
       nextPhoto: 'Next photo',
       prevShort: 'Prev',
       nextShort: 'Next',
       closeLightboxAria: 'Close photo lightbox',
       items: {
-        'gal-double': {
-          title: 'Double Guest Room',
-          caption:
-            'Crisp white cotton bedding, padded headboard, and flat-screen TV in a bright marble-floored room.',
+        'gal-main-exterior': {
+          title: 'Amrit Hotel Front Courtyard',
+          caption: 'Main building facade with grand entrance portico, landscaped greens, and spacious paved parking.',
+        },
+        'gal-grand-facade': {
+          title: 'The Grand Amrit Glass Facade',
+          caption: 'Contemporary blue-glass architectural exterior and paved driveway welcoming highway guests.',
+        },
+        'gal-night-facade': {
+          title: 'Illuminated Evening Exterior',
+          caption: 'Amrit Hotel glowing at dusk with warm curtain lights and colorful garden illumination.',
+        },
+        'gal-grand-entrance': {
+          title: 'The Grand Amrit Main Entrance',
+          caption: 'Double-height glass reception atrium ready to welcome celebration and stay guests.',
+        },
+        'gal-reception-lounge': {
+          title: 'Guest Reception Lounge',
+          caption: 'Warm wood-slat ceiling lounge with crystal chandeliers and cushioned guest waiting sofas.',
         },
         'gal-corridor': {
-          title: 'Guest Wing & Room 101',
-          caption:
-            'Walnut-finished room doors paired with our custom backlit Hotel Aaram jaali panel.',
+          title: 'Starlit Guest Floor Corridor',
+          caption: 'Polished marble hallway leading to private guest rooms beneath an illuminated ceiling.',
         },
-        'gal-exterior': {
-          title: 'Hotel Aaram Exterior',
-          caption:
-            'Easy-to-spot street frontage and bold Hotel Aaram signage in the Kalupur area, Ahmedabad.',
+        'gal-ac-room': {
+          title: 'AC Guest Room',
+          caption: 'Air-conditioned room featuring geometric wood paneling, flat-screen TV, and in-room tea kettle.',
         },
-        'gal-family': {
-          title: 'Spacious Family Room',
-          caption:
-            'Combined double and single bed layout offering ample room for families and companions.',
+        'gal-deluxe-room': {
+          title: 'Deluxe King Room',
+          caption: 'Spacious guest room with tufted leather headboard, writing desk, and lounge sofa.',
         },
-        'gal-washrooms': {
-          title: 'Clean Washroom Facilities',
-          caption:
-            'Well-maintained marble-tiled showers, Indian & Western toilets, and washbasin area.',
+        'gal-suite-bright': {
+          title: 'Signature Round-Bed Suite',
+          caption: 'Luxury circular-bed suite featuring a starry dome ceiling, backlit carved column, and lounge seating.',
         },
-        'gal-dorm': {
-          title: 'Multi-Bed Dormitory Wing',
-          caption:
-            'Neat single and shared beds with fresh linens, side tables, and bedside charging points.',
+        'gal-suite-evening': {
+          title: 'Royal Suite — Evening Mood',
+          caption: 'Warm ambient evening lighting inside the signature round-bed theme suite.',
+        },
+        'gal-restaurant': {
+          title: 'Pure Veg Family Restaurant',
+          caption: 'Spacious indoor dining hall serving freshly prepared Punjabi, Gujarati, South Indian, Chinese, and Jain cuisine.',
+        },
+        'gal-food-thali': {
+          title: 'Special Pure Veg Thali',
+          caption: 'Traditional wholesome thali with hot rotis, rich curries, dal, sweet, rice, papad, raita, and chaas.',
+        },
+        'gal-food-kulcha': {
+          title: 'Punjabi Kulcha & Paneer',
+          caption: 'Flaky sesame tandoori kulcha served with rich North Indian paneer gravy and chilled buttermilk.',
+        },
+        'gal-food-paneer': {
+          title: 'Signature Paneer Masala',
+          caption: 'Slow-cooked paneer cubes in spiced tomato-cashew gravy finished with grated paneer.',
+        },
+        'gal-food-palak': {
+          title: 'Hara Bhara Palak Kadai',
+          caption: 'Vibrant green spinach and vegetable delicacy served hot in a classic kadai.',
+        },
+        'gal-food-tiranga': {
+          title: 'Dual-Gravy Special Paneer',
+          caption: 'Two rich vegetarian gravies accented with velvety cream for family dinners.',
+        },
+        'gal-food-pulao': {
+          title: 'Aromatic Veg Pulao',
+          caption: 'Long-grain saffron-tinted basmati rice prepared with garden vegetables and paneer.',
+        },
+        'gal-food-papad': {
+          title: 'Crispy Masala Papad',
+          caption: 'Crunchy roasted papad crowned with fresh garden salsa and chaat masala.',
+        },
+        'gal-food-sandwich': {
+          title: 'Grilled Veg Club Sandwich',
+          caption: 'Golden toasted vegetable and cheese sandwich ideal for quick highway refreshments.',
+        },
+        'gal-food-lassi': {
+          title: 'Dry-Fruit Rose Lassi',
+          caption: 'Creamy sweet lassi swirled with rose syrup and garnished with cashews and raisins.',
+        },
+        'gal-food-mocktail': {
+          title: 'Blue Lagoon Mocktail',
+          caption: 'Cool citrus refresher topped with cream, lime wheel, and cherry.',
+        },
+        'gal-garden-sign': {
+          title: 'I ❤️ Gujarat Garden Lawn',
+          caption: 'Signature illuminated garden landmark surrounded by manicured greenery for evening walks and dining.',
+        },
+        'gal-wedding-entrance': {
+          title: 'Wedding & Mandap Entrance',
+          caption: 'Grand floral arch with crimson drapes welcoming guests for weddings, mandap, and mehndi functions.',
+        },
+        'gal-banquet': {
+          title: 'Grand Chandelier Banquet Hall',
+          caption: 'Spacious banquet hall featuring crystal chandelier lighting, stage backdrop, and round-table arrangements.',
+        },
+        'gal-celebration-hall': {
+          title: 'Celebration & Party Hall',
+          caption: 'Air-conditioned round-table party hall ideal for birthdays, anniversaries, and family gatherings.',
         },
       },
     },
     location: {
       kicker: 'Location & Connectivity',
-      heading: 'Stay Close to the City',
+      heading: 'Conveniently Located on GJ SH 41, Chhatral',
       subtitle:
-        'Situated in the well-connected Kalupur and Relief Road precinct, Hotel Aaram Kalupur keeps Ahmedabad’s main railway gateway and historic city centres conveniently within reach.',
-      mapBadge: 'Kalupur · Relief Road Precinct, Ahmedabad',
+        'Survey No. 788, Near Over Bridge on Ahmedabad–Mehsana Highway (GJ SH 41) — offering effortless arrival for highway travelers, corporate guests, and wedding families.',
+      mapBadge: 'Survey No. 788 · GJ SH 41, Chhatral',
       zoomInAria: 'Zoom in map',
       zoomOutAria: 'Zoom out map',
       resetMapAria: 'Reset map focus',
-      interactivePinLabel: 'Interactive Locality Pin',
+      interactivePinLabel: 'Highway Corridor Pin',
       openMaps: 'Open Maps',
-      nearbyTitle: 'Nearby Transit & City Attractions',
+      nearbyTitle: 'Highway & Regional Landmarks',
       getDirectionsMaps: 'Get Directions on Google Maps',
-      hotelPinShort: 'Hotel Aaram',
+      hotelPinShort: 'Amrit Hotel',
       categories: {
         Hotel: 'Hotel',
-        Transit: 'Transit',
-        'Heritage & Market': 'Heritage & Market',
+        'Highway & Transit': 'Highway & Transit',
+        'Regional Hub': 'Regional Hub',
       },
       landmarks: {
-        'hotel-aaram': {
-          name: 'Hotel Aaram Kalupur',
-          note: 'Located in the Kalupur / Relief Road hospitality district, Ahmedabad.',
+        'amrit-hotel': {
+          name: 'Amrit Hotel',
+          note: 'Survey No. 788, Near Over Bridge, Ahmedabad–Mehsana Highway, GJ SH 41, Chhatral 382740.',
         },
-        'kalupur-station': {
-          name: 'Ahmedabad Junction (Kalupur Railway Station)',
-          note: 'Primary rail gateway connecting Ahmedabad across Gujarat and India.',
+        'over-bridge': {
+          name: 'Chhatral Over Bridge (GJ SH 41)',
+          note: 'Immediate landmark alongside the Ahmedabad–Mehsana State Highway.',
         },
-        'relief-road': {
-          name: 'Relief Road Commercial Corridor',
-          note: 'Bustling shopping, electronics, and local dining street nearby.',
+        'chhatral-gidc': {
+          name: 'Chhatral Industrial & Business Zone',
+          note: 'Surrounding industrial and corporate hub serving visiting executives.',
         },
-        'jhulta-minar': {
-          name: 'Sidi Bashir Mosque (Jhulta Minar)',
-          note: 'Historic architectural landmark in the Kalupur precinct.',
+        'mehsana-corridor': {
+          name: 'Mehsana Highway Corridor (North)',
+          note: 'Direct highway route northward toward Kalol, Mehsana, and North Gujarat.',
         },
-        'teen-darwaza': {
-          name: 'Teen Darwaza & Manek Chowk',
-          note: 'Iconic Old City gateway and renowned evening street food square.',
-        },
-        sabarmati: {
-          name: 'Sabarmati Riverfront',
-          note: 'Scenic promenade and central city leisure stretch.',
+        'ahmedabad-corridor': {
+          name: 'Ahmedabad Highway Approach (South)',
+          note: 'Smooth connectivity southward toward Adalaj and Ahmedabad.',
         },
       },
     },
     contact: {
-      kicker: 'Contact & Direct Booking',
-      heading: 'Your Stay Starts Here',
+      kicker: 'Location & Contact',
+      heading: 'Plan Your Stay, Meal or Celebration',
       subtitle:
-        'Reach our front desk directly for room availability, family bookings, or travel directions. Send your inquiry straight to WhatsApp with no middleman fees.',
-      whatsappBookingBtn: 'WhatsApp for Booking',
-      callHotelBtn: 'Call the Hotel',
-      emailHotelBtn: 'Email the Hotel',
-      getDirectionsBtn: 'Get Directions',
-      instagramBtn: 'Instagram',
-      phoneWhatsappLabel: 'Phone & WhatsApp',
-      emailLabel: 'Email',
-      frontDeskHoursLabel: 'Front Desk Hours',
-      frontDeskHoursValue: '24 Hours Open',
-      locationLabel: 'Location',
-      locationValue: 'Kalupur / Relief Road, Ahmedabad',
-      formHeading: 'Send a Booking Inquiry',
+        'Reach Amrit Hotel directly via Mobile, Landline, or WhatsApp for room bookings, restaurant reservations, banquet weddings, and conference inquiries.',
+      whatsappBookingBtn: 'WhatsApp +91 98793 00270',
+      callMobileBtn: 'Mobile: +91 98793 00270',
+      callLandlineBtn: 'Landline: 02764 233844',
+      getDirectionsBtn: 'Get Directions on Google Maps',
+      phoneWhatsappLabel: 'Mobile & WhatsApp',
+      landlineLabel: 'Landline',
+      frontDeskHoursLabel: 'Business Hours',
+      frontDeskHoursValue: '9:00 AM – 10:00 PM',
+      locationLabel: 'Address',
+      locationValue: 'Survey No. 788, Near Over Bridge, GJ SH 41, Chhatral, Gujarat 382740',
+      formHeading: 'Send an Inquiry',
       formSubtitle:
-        'Fill in your stay details below to prepare a formatted WhatsApp booking message.',
-      guestNameLabel: 'Guest Name *',
+        'Share your dates and preference below to prepare a formatted WhatsApp inquiry for Amrit Hotel.',
+      guestNameLabel: 'Guest / Organizer Name *',
       guestNamePlaceholder: 'Your full name',
       phoneLabel: 'Phone Number *',
       phonePlaceholder: '+91 98XXX XXXXX',
-      checkInLabel: 'Check-in Date *',
-      checkOutLabel: 'Check-out Date *',
+      checkInLabel: 'Check-in / Event Date *',
+      checkOutLabel: 'Check-out / End Date *',
       guestsLabel: 'Number of Guests',
       guestOptions: [
         { value: '1 Guest', label: '1 Guest' },
         { value: '2 Guests', label: '2 Guests' },
-        { value: '3 Guests', label: '3 Guests' },
-        { value: '4 Guests', label: '4 Guests' },
-        { value: '5+ Guests (Family / Group)', label: '5+ Guests (Family / Group)' },
+        { value: '3–4 Guests (Family)', label: '3–4 Guests (Family)' },
+        { value: '5–10 Guests (Group / Dining)', label: '5–10 Guests (Group / Dining)' },
+        { value: 'Banquet / Conference Event', label: 'Banquet / Conference Event' },
       ],
-      roomPreferenceLabel: 'Room Preference',
-      messageLabel: 'Message / Special Requests',
-      messagePlaceholder: 'Arrival timing, extra bed request, or questions...',
+      roomPreferenceLabel: 'Stay / Venue Preference',
+      specialPreferences: {
+        dining: 'Restaurant / Garden Dining Table',
+        banquet: 'Banquet & Wedding Event',
+        conference: 'Conference & Corporate Meeting',
+      },
+      messageLabel: 'Message / Details',
+      messagePlaceholder: 'Mention room preference, dining cuisine, or event details...',
       submitBtn: 'Prepare WhatsApp Inquiry',
       errors: {
         nameRequired: 'Please enter your full name.',
         phoneInvalid: 'Please enter a valid contact phone number.',
-        datesRequired: 'Please select both check-in and check-out dates.',
-        checkOutBeforeCheckIn: 'Check-out date cannot be earlier than check-in date.',
+        datesRequired: 'Please select both start/check-in and end/check-out dates.',
+        checkOutBeforeCheckIn: 'End/check-out date cannot be earlier than start/check-in date.',
       },
-      inquiryReadyTitle: 'Your WhatsApp Booking Inquiry is Ready',
+      inquiryReadyTitle: 'Your Amrit Hotel WhatsApp Inquiry is Ready',
       sendViaWhatsApp: 'Send via WhatsApp',
-      sendViaEmail: 'Send via Email',
       copyText: 'Copy Text',
       copiedText: 'Copied',
-      inquiryGreeting: 'Hello Hotel Aaram Kalupur,',
-      inquiryIntro: 'I would like to make a room booking inquiry:',
+      inquiryGreeting: 'Hello Amrit Hotel (Chhatral),',
+      inquiryIntro: 'I would like to make an inquiry:',
       inquiryFields: {
-        guestName: 'Guest Name',
+        guestName: 'Name',
         phone: 'Phone Number',
-        checkIn: 'Check-in Date',
-        checkOut: 'Check-out Date',
-        guests: 'Number of Guests',
-        roomPreference: 'Room Preference',
-        message: 'Message',
+        checkIn: 'Start / Check-in Date',
+        checkOut: 'End / Check-out Date',
+        guests: 'Guests',
+        roomPreference: 'Preference',
+        message: 'Details',
       },
-      inquiryClosing: 'Please confirm availability and room tariff. Thank you.',
-      emailSubjectPrefix: 'Room Booking Inquiry',
+      inquiryClosing: 'Please confirm availability and details. Thank you.',
       quickWhatsAppMsg:
-        'Hello Hotel Aaram Kalupur, I would like to inquire about booking a room.',
+        'Hello Amrit Hotel, I would like to inquire about rooms, dining, or event availability.',
     },
     footer: {
       tagline:
-        'Comfortable Stays. Warm Hospitality. A Place to Relax in the heart of Kalupur, Ahmedabad.',
-      address: 'Near Kalupur / Relief Road Area · Kalupur, Ahmedabad, Gujarat, India',
+        'Comfortable stays, multi-cuisine pure vegetarian dining, garden evenings, and banquet & conference venues on Ahmedabad–Mehsana Highway.',
+      address:
+        'Survey No. 788, Near Over Bridge, Ahmedabad–Mehsana Highway, GJ SH 41, Chhatral, Gujarat 382740, India',
       quickLinksTitle: 'Quick Links',
       connectTitle: 'Connect & Visit',
-      whatsappContact: 'WhatsApp Contact',
-      callAction: 'Call',
-      emailAction: 'Email',
+      whatsappContact: 'WhatsApp +91 98793 00270',
+      callMobileAction: 'Call Mobile',
+      callLandlineAction: 'Call Landline',
       googleMapsLocation: 'Google Maps Location',
-      instagramLabel: 'Instagram',
       rightsReserved: 'All rights reserved.',
-      countryLine: 'Ahmedabad, Gujarat, India',
+      countryLine: 'Chhatral, Gujarat 382740, India',
     },
     floatingWhatsApp: {
       label: 'WhatsApp Us',
-      ariaLabel: 'Chat with Hotel Aaram Kalupur on WhatsApp',
+      ariaLabel: 'Chat with Amrit Hotel on WhatsApp',
     },
     faq: {
       kicker: 'Frequently Asked Questions',
-      heading: 'Helpful Answers Before Your Stay',
+      heading: 'Helpful Answers Before You Visit',
       subtitle:
-        'Find quick answers about our location in Kalupur, room categories, amenities, and how to connect directly with our front desk.',
+        'Quick details about Amrit Hotel’s highway location, room types, pure vegetarian dining, banquet & conference spaces, and direct contact numbers.',
       expandAll: 'Expand all',
       collapseAll: 'Collapse all',
       quickNavLabel: 'FAQ',
-      stillHaveQuestions: 'Need more details for your trip?',
+      stillHaveQuestions: 'Planning a stay, dinner, or event at Amrit Hotel?',
       chatWhatsAppBtn: 'Ask on WhatsApp',
       items: [
         {
           id: 'faq-location',
-          question: 'Where is Hotel Aaram Kalupur located in Ahmedabad?',
+          question: 'Where is Amrit Hotel located?',
           answer:
-            'Hotel Aaram Kalupur is located in the Kalupur / Relief Road area of Ahmedabad, Gujarat, close to Ahmedabad Junction (Kalupur Railway Station) and nearby local markets and heritage landmarks. You can open exact turn-by-turn directions from our Location section using Google Maps.',
+            'Amrit Hotel is located at Survey No. 788, Near Over Bridge, Ahmedabad–Mehsana Highway, GJ SH 41, Chhatral, Gujarat 382740, India. You can open direct Google Maps navigation from our Location or Contact sections.',
         },
         {
           id: 'faq-rooms',
-          question: 'What room categories are available at Hotel Aaram Kalupur?',
+          question: 'What room categories are available at Amrit Hotel?',
           answer:
-            'We offer four accommodation categories: Standard Room, Deluxe Room, Family Room, and Dormitory. Whether you are traveling solo, visiting on business, or staying with family or a group, you can contact our reception to confirm the most suitable option.',
+            'We offer five room categories: Non-AC Room, AC Room, Deluxe Room, Super Deluxe Room, and Suite. Contact our desk on +91 98793 00270 or 02764 233844 for current availability and tariffs.',
+        },
+        {
+          id: 'faq-dining',
+          question: 'What cuisines and dining experiences are offered?',
+          answer:
+            'Our pure vegetarian restaurant serves Punjabi, Gujarati, South Indian, Chinese, and Jain vegetarian cuisine, available across both our Indoor Family Restaurant and Open-Air Garden Dining lawn.',
+        },
+        {
+          id: 'faq-events',
+          question: 'Can we host weddings, banquets, or corporate conferences here?',
+          answer:
+            'Yes, Amrit Hotel features both Banquet & Events facilities for weddings and family celebrations, as well as Conference & Meetings spaces for corporate gatherings.',
         },
         {
           id: 'faq-amenities',
-          question: 'Which amenities are included during a stay?',
+          question: 'Which core guest amenities are provided?',
           answer:
-            'Supported hotel amenities include Air Conditioning, Free Wi-Fi, Room Service, 24-Hour Reception, Family Rooms, Daily Housekeeping, and access to our open-air Terrace.',
+            'Available guest amenities include Free Wi-Fi, on-site Parking, Room Service, Laundry Service, AC & Non-AC room options, Indoor & Garden Dining, Banquet hall, and Conference facilities.',
         },
         {
-          id: 'faq-booking',
-          question: 'How can I inquire about room tariffs, availability, or direct booking?',
+          id: 'faq-contact',
+          question: 'What are the business hours and direct phone numbers?',
           answer:
-            'You can reach our front desk directly by WhatsApp or phone at +91 9712810429, send an email to hotel.aaram.kalupur@gmail.com, or fill out the booking inquiry form on this page to send your travel dates and room preference straight to WhatsApp.',
-        },
-        {
-          id: 'faq-reception',
-          question: 'Is the reception open for late-night or early-morning arrivals?',
-          answer:
-            'Yes, Hotel Aaram Kalupur operates a 24-Hour Reception desk. If you have an early train arrival or late check-in plan, please share your arrival timing when messaging or calling our desk so our team can assist you smoothly.',
-        },
-        {
-          id: 'faq-family-group',
-          question: 'Do you have accommodations suitable for families and group travelers?',
-          answer:
-            'Yes, our Family Rooms and organized Dormitory options are specifically suited for families and group stays. Please reach out directly via WhatsApp or phone to confirm bed arrangements and current availability for your group.',
+            'Listed business hours are 9:00 AM – 10:00 PM. You can reach us on Mobile / WhatsApp at +91 98793 00270 or via Landline at 02764 233844.',
         },
       ],
     },
@@ -637,16 +856,18 @@ export const translations: Record<LanguageCode, TranslationSchema> = {
     nav: {
       home: 'હોમ',
       rooms: 'રૂમ્સ',
+      dining: 'ડાઇનિંગ',
+      events: 'ઇવેન્ટ્સ',
       amenities: 'સુવિધાઓ',
       gallery: 'ગેલેરી',
       location: 'લોકેશન',
       contact: 'સંપર્ક',
+      brandSubline: 'સ્ટે · વેજ ડાઇનિંગ · બેન્ક્વેટ',
       whatsappShort: 'WhatsApp',
       whatsappBooking: 'બુકિંગ માટે WhatsApp',
-      callHotel: 'હોટેલને કૉલ કરો',
-      emailUs: 'ઇમેઇલ કરો',
-      directions: 'દિશા નિર્દેશ',
-      instagram: 'Instagram',
+      callMobile: 'મોબાઇલ કૉલ',
+      callLandline: 'લેન્ડલાઇન કૉલ',
+      directions: 'Google Maps દિશા',
       selectLanguage: 'ભાષા પસંદ કરો',
       openMenu: 'મેનૂ ખોલો',
       closeMenu: 'મેનૂ બંધ કરો',
@@ -658,176 +879,282 @@ export const translations: Record<LanguageCode, TranslationSchema> = {
       lightMode: 'લાઇટ મોડ',
     },
     hero: {
-      cityLine: 'કાલુપુર · અમદાવાદ, ગુજરાત',
-      tagline: 'આરામદાયક રોકાણ. હૂંફાળું આતિથ્ય. શાંતિથી વિશ્રામ કરવાનું સ્થળ.',
-      subtitle: 'અમદાવાદના હૃદયમાં સુવિધાજનક અને આરામદાયક રોકાણનો અનુભવ કરો.',
-      exploreRooms: 'અમારા રૂમ્સ જુઓ',
-      contactBook: 'સંપર્ક અને બુકિંગ',
+      cityLine: 'અમદાવાદ–મહેસાણા હાઇવે · છત્રાલ, ગુજરાત',
+      tagline: 'GJ SH 41 પર હૂંફાળું આતિથ્ય, આરામદાયક રોકાણ અને શુભ પ્રસંગો.',
+      subtitle:
+        'છત્રાલમાં આરામદાયક રૂમ્સ, મલ્ટી-ક્યુઝિન શુદ્ધ શાકાહારી રેસ્ટોરન્ટ, ગાર્ડન ડાઇનિંગ, વેડિંગ બેન્ક્વેટ અને કોર્પોરેટ કોન્ફરન્સ સુવિધાઓ.',
+      exploreRooms: 'રૂમ્સ અને સ્ટે જુઓ',
+      contactBook: 'પૂછપરછ અને બુકિંગ',
       scroll: 'નીચે જુઓ',
       scrollAria: 'હોટેલ વિશે વિભાગ પર જાઓ',
-      imageAlt: 'Hotel Aaram Kalupur, અમદાવાદમાં સ્વચ્છ ડબલ ગેસ્ટ બેડરૂમ',
+      imageAlt: 'છત્રાલ, ગુજરાતમાં અમદાવાદ–મહેસાણા હાઇવે પર અમૃત હોટેલનું બાહ્ય દૃશ્ય',
       defaultWhatsAppMsg:
-        'નમસ્તે Hotel Aaram Kalupur, હું રૂમની ઉપલબ્ધતા અને બુકિંગ વિશે પૂછપરછ કરવા માંગુ છું.',
+        'નમસ્તે Amrit Hotel, હું રૂમ, ડાઇનિંગ અથવા ઇવેન્ટ ઉપલબ્ધતા વિશે પૂછપરછ કરવા માંગુ છું.',
     },
     about: {
-      kicker: 'Hotel Aaram વિશે',
-      heading: 'અમદાવાદમાં તમારું આરામદાયક રોકાણ',
+      kicker: 'અમૃત હોટેલ વિશે',
+      heading: 'અમદાવાદ–મહેસાણા હાઇવે પર આવકારદાયક સરનામું',
       para1:
-        'તમે પારિવારિક પ્રસંગ માટે ટ્રેન દ્વારા આવી રહ્યા હો, વ્યવસાયિક કામ માટે અમદાવાદ આવ્યા હો કે મુસાફરી દરમિયાન ટૂંકા રોકાણ માટે આવ્યા હો — Hotel Aaram Kalupur શહેરની મધ્યમાં સ્વચ્છ, વિશ્વસનીય અને આવકારદાયક રોકાણ આપે છે.',
+        'છત્રાલમાં GJ SH 41 પર ઓવર બ્રિજ પાસે સર્વે નં. 788 ખાતે આવેલી AMRIT HOTEL એક જ છત નીચે આરામદાયક રોકાણ, શુદ્ધ શાકાહારી મલ્ટી-ક્યુઝિન રેસ્ટોરન્ટ, ખુલ્લા ગાર્ડન ડાઇનિંગ અને વિશાળ બેન્ક્વેટ તથા કોન્ફરન્સ સુવિધાઓ પ્રદાન કરે છે.',
       para2:
-        'કાલુપુર રેલવે સ્ટેશન, રિલીફ રોડ બજાર અને અમદાવાદના ઐતિહાસિક વિસ્તારની નજીક આવેલી અમારી હોટેલ રોજિંદી સુવિધા અને શાંત આતિથ્યનો સુંદર સમન્વય આપે છે.',
-      imageAlt: 'અમદાવાદમાં Hotel Aaram Kalupur ની ઇમારતનો બાહ્ય દેખાવ',
-      imageCaption: 'કાલુપુર અને રિલીફ રોડ · અમદાવાદનું કેન્દ્ર',
+        'તમે પરિવાર સાથે હાઇવે પર મુસાફરી કરી રહ્યા હો, છત્રાલના બિઝનેસ વિસ્તારમાં આવ્યા હો કે કોઈ શુભ પ્રસંગનું આયોજન કરતા હો — અમારી ટીમ હૂંફાળા આતિથ્ય સાથે તમારી સેવામાં તત્પર છે.',
+      imageAlt: 'અમૃત હોટેલ, છત્રાલનું શાંત અને સુઘડ રિસેપ્શન લાઉન્જ',
+      imageCaption: 'ગેસ્ટ રિસેપ્શન લાઉન્જ · સર્વે નં. 788, છત્રાલ',
       pillars: [
         {
-          title: 'હૂંફાળું અને મૈત્રીપૂર્ણ આતિથ્ય',
-          text: 'તમારું આગમન અને રોકાણ સરળ રહે તે માટે સતર્ક 24-કલાક રિસેપ્શન સેવા.',
+          title: 'હૂંફાળું અતિથિ આતિથ્ય',
+          text: 'હાઇવે પ્રવાસીઓ, પરિવારો અને બિઝનેસ મહેમાનો માટે વિનમ્ર અને સતર્ક સેવા.',
         },
         {
-          title: 'રેલવે સ્ટેશન અને શહેરની સરળ પહોંચ',
-          text: 'મુસાફરી અને શહેર દર્શન માટે કાલુપુર અને રિલીફ રોડ પાસે સુવિધાજનક સ્થાન.',
+          title: 'GJ SH 41 પર સરળ પહોંચ',
+          text: 'અમદાવાદ–મહેસાણા હાઇવે પર છત્રાલ ઓવર બ્રિજ પાસે સુવિધાજનક સ્થાન.',
         },
         {
-          title: 'પરિવાર, એકલા મુસાફરો અને ગ્રુપ માટે',
-          text: 'પરિવારની મુલાકાત, બિઝનેસ ટ્રિપ અને ટૂંકા રોકાણ માટે યોગ્ય રૂમ વિકલ્પો.',
+          title: 'ઇનડોર અને ગાર્ડન વેજ ડાઇનિંગ',
+          text: 'પંજાબી, ગુજરાતી, સાઉથ ઇન્ડિયન, ચાઇનીઝ અને જૈન શાકાહારી ભોજનનો સ્વાદ.',
         },
         {
-          title: 'જૂના અમદાવાદમાં શાંતિપૂર્ણ સ્થળ',
-          text: 'જીવંત બજારો અને હેરિટેજ વિસ્તારની મુલાકાત બાદ શાંત, સ્વચ્છ વાતાવરણમાં વિશ્રામ કરો.',
+          title: 'બેન્ક્વેટ અને કોર્પોરેટ મીટિંગ્સ',
+          text: 'લગ્ન પ્રસંગો, પારિવારિક ઉજવણી અને બિઝનેસ કોન્ફરન્સ માટે સમર્પિત હોલ.',
         },
       ],
     },
     rooms: {
-      kicker: 'આવાસ વિકલ્પો',
-      heading: 'દરેક મુસાફરી માટે યોગ્ય રૂમ્સ',
+      kicker: 'રૂમ્સ અને રોકાણ',
+      heading: 'દરેક જરૂરિયાત મુજબ આરામદાયક રૂમ્સ',
       intro:
-        'નીચે અમારી રૂમ શ્રેણીઓ જુઓ. વર્તમાન ભાડા, ઉપલબ્ધતા અને પસંદગીની બેડ વ્યવસ્થા માટે સીધો રિસેપ્શનનો સંપર્ક કરો.',
+        'Non-AC, AC, Deluxe, Super Deluxe અને Suite રૂમ શ્રેણીઓ પસંદ કરો. ઉપલબ્ધતા અને દરો માટે સીધો સંપર્ક કરો.',
       viewRoom: 'રૂમ જુઓ',
-      contactForPrice: 'ભાવ માટે સંપર્ક કરો',
+      contactForPrice: 'બુકિંગ પૂછપરછ',
       stayHighlights: 'રોકાણની વિશેષતાઓ',
-      enquireWhatsApp: 'WhatsApp પર પૂછપરછ કરો',
+      enquireWhatsApp: 'WhatsApp પર પૂછપરછ',
       fillInquiryForm: 'પૂછપરછ ફોર્મ ભરો',
       closeModalAria: 'રૂમની વિગત બંધ કરો',
       viewDetailsAria: 'વિગતો જુઓ:',
       iconLabels: {
-        bed: 'આરામદાયક બેડિંગ',
+        bed: 'આરામદાયક બેડ',
         ac: 'એર કન્ડીશનીંગ',
         wifi: 'ફ્રી Wi-Fi',
-        housekeeping: 'દૈનિક હાઉસકીપિંગ',
-        family: 'પરિવાર માટે અનુકૂળ',
-        reception: '24-કલાક રિસેપ્શન',
+        housekeeping: 'રૂમ કેર',
+        family: 'વિશાળ સ્યુટ',
+        reception: 'અતિથિ સહાય',
+        laundry: 'લોન્ડ્રી સુવિધા',
+        parking: 'પાર્કિંગ',
       },
       items: {
-        'standard-room': {
-          name: 'સ્ટાન્ડર્ડ રૂમ',
-          subtitle: 'સરળ અને હૂંફાળો આરામ',
+        'non-ac-room': {
+          name: 'Non-AC રૂમ',
+          subtitle: 'હવા-ઉજાસવાળું અને સરળ રોકાણ',
           shortDescription:
-            'એકલા મુસાફરો અને ટૂંકી શહેર મુલાકાત માટે આરામદાયક બેડ, ફ્લેટ-સ્ક્રીન ટીવી અને જરૂરી સુવિધાઓ સાથે સ્વચ્છ, શાંત રૂમ.',
+            'તાજી ચાદરો, સીલિંગ ફેન, Wi-Fi અને રૂમ સર્વિસ સાથે હાઇવે અને બિઝનેસ મુસાફરો માટે સ્વચ્છ, હવા-ઉજાસવાળો રૂમ.',
           fullDescription:
-            'કાલુપુર અને રિલીફ રોડ નજીક સ્વચ્છ અને શાંતિપૂર્ણ રોકાણ શોધતા મહેમાનો માટે ઉત્તમ. તાજી સફેદ ચાદરો, ગાદીવાળો હેડબોર્ડ, ફ્લેટ-સ્ક્રીન ટીવી અને માર્બલ ફ્લોરિંગની સુવિધા. ચોક્કસ રૂમ વિગતો અને ભાડા માટે અમારા રિસેપ્શન ડેસ્ક પર સંપર્ક કરો.',
+            'અમદાવાદ–મહેસાણા હાઇવે પર સ્વચ્છ અને આરામદાયક રાત્રિ વિશ્રામ માટે ઉત્તમ વિકલ્પ. તાજી ચાદરો, Wi-Fi, લોન્ડ્રી સહાય અને દૈનિક દેખભાળની સુવિધા. ઉપલબ્ધતા અને દર માટે સીધો સંપર્ક કરો.',
           highlights: [
-            'તાજી ચાદરો અને દૈનિક હાઉસકીપિંગ',
-            'ફ્લેટ-સ્ક્રીન ટીવી અને વુડન કન્સોલ શેલ્ફ',
-            'ચેક-ઇન માટે 24-કલાક રિસેપ્શન સહાય',
-            'રૂમ વિગતો અને ભાડું પૂછપરછ પર ઉપલબ્ધ',
+            'તાજી ચાદરો અને આરામદાયક બેડિંગ',
+            'ફ્રી Wi-Fi કનેક્ટિવિટી',
+            'રૂમ સર્વિસ અને લોન્ડ્રી સહાય',
+            'ઉપલબ્ધતા અને ભાડું પૂછપરછ પર નિશ્ચિત',
+          ],
+        },
+        'ac-room': {
+          name: 'AC રૂમ',
+          subtitle: 'ઠંડું અને શાંત વાતાવરણ',
+          shortDescription:
+            'એર કન્ડીશનીંગ, ફ્લેટ-સ્ક્રીન ટીવી, વોર્ડરોબ અને પાર્કિંગ સુવિધા સાથે સુસજ્જ AC રૂમ.',
+          fullDescription:
+            'છત્રાલ મુલાકાતે આવતા બિઝનેસ મહેમાનો અને પરિવારો માટે સુવિધાજનક એર-કન્ડીશન્ડ રૂમ. Wi-Fi, રૂમ સર્વિસ અને સ્વચ્છ ઇન્ટિરિયર સાથે આરામદાયક રોકાણ.',
+          highlights: [
+            'કાર્યક્ષમ સ્પ્લિટ એર કન્ડીશનીંગ',
+            'વર્ક ડેસ્ક, વોર્ડરોબ અને ટીવી',
+            'ફ્રી Wi-Fi અને રૂમ સર્વિસ',
+            'મહેમાનો માટે ઓન-સાઇટ પાર્કિંગ',
           ],
         },
         'deluxe-room': {
           name: 'ડીલક્સ રૂમ',
-          subtitle: 'શાંત ગેસ્ટ વિંગ અને આરામ',
+          subtitle: 'હૂંફાળું અને સુઘડ આતિથ્ય',
           shortDescription:
-            'સુંદર પ્રકાશિત માર્બલ કોરિડોર અને વિશિષ્ટ આંતરિક સજાવટ સાથે સુઘડ અને ખાનગી આવાસ.',
+            'વુડન ફર્નિશિંગ, AC અને ઇનડોર તથા ગાર્ડન ડાઇનિંગની સરળ પહોંચ સાથે હૂંફાળો ડીલક્સ રૂમ.',
           fullDescription:
-            'અમદાવાદના મધ્ય વિસ્તારમાં શાંત અને આવકારદાયક વાતાવરણ પસંદ કરતા બિઝનેસ અને પ્રવાસી મહેમાનો માટે ખાસ વ્યવસ્થા. આરામદાયક બેડ, સ્વચ્છ આધુનિક ફિનિશિંગ અને સતર્ક રૂમ સર્વિસ. ઉપલબ્ધતા અને ડાયરેક્ટ બુકિંગ દર માટે સંપર્ક કરો.',
+            'લાંબી મુસાફરી કે બિઝનેસ મીટિંગ પછી શાંત આરામ ઇચ્છતા મહેમાનો માટે સુવિધાજનક ડીલક્સ રૂમ. ડબલ બેડ, AC, Wi-Fi, લોન્ડ્રી અને ત્વરિત રૂમ સર્વિસ ઉપલબ્ધ છે.',
           highlights: [
-            'પ્રકાશિત અને શાંત ગેસ્ટ વિંગ',
-            'વોર્મ વુડ ફિનિશ અને માર્બલ ફ્લોરિંગ',
-            'ડાયરેક્ટ રૂમ સર્વિસ અને Wi-Fi સુવિધા',
-            'રૂમ વિગતો અને ભાડું પૂછપરછ પર ઉપલબ્ધ',
+            'આરામદાયક ડબલ બેડ વ્યવસ્થા',
+            'AC અને હૂંફાળી બેડસાઇડ લાઇટિંગ',
+            'Wi-Fi, લોન્ડ્રી અને રૂમ સર્વિસ',
+            'દર અને ઉપલબ્ધતા માટે સીધો સંપર્ક',
           ],
         },
-        'family-room': {
-          name: 'ફેમિલી રૂમ',
-          subtitle: 'પરિવાર સાથે એક છત નીચે આરામ',
+        'super-deluxe-room': {
+          name: 'સુપર ડીલક્સ રૂમ',
+          subtitle: 'વિશેષ સુવિધા અને આરામ',
           shortDescription:
-            'અમદાવાદની મુલાકાતે આવતા પરિવારો અને નાના ગ્રુપ્સ માટે બધા સાથે રહી શકે તેવી વિશાળ જગ્યા.',
+            'પ્રીમિયમ ફર્નિશિંગ, આરામદાયક સીટિંગ કોર્નર અને વોર્મ લાઇટિંગ સાથે લાંબા અથવા પારિવારિક રોકાણ માટે ઉત્તમ.',
           fullDescription:
-            'ડબલ બેડ સાથે વધારાના સિંગલ બેડ, ફ્લેટ-સ્ક્રીન ટીવી અને વિશાળ માર્બલ ફ્લોર સ્પેસ ધરાવતો ફેમિલી રૂમ જેથી માતા-પિતા અને બાળકો આરામથી રહી શકે. તમારા પરિવાર માટે બેડ વ્યવસ્થાની ખાતરી કરવા WhatsApp અથવા ફોન પર સંપર્ક કરો.',
+            'છત્રાલમાં ઉચ્ચ સ્તરના આતિથ્ય અનુભવ માટે તૈયાર સુપર ડીલક્સ રૂમ. આર્મચેર રીડિંગ નૂક, સ્ટડી કન્સોલ, AC, Wi-Fi અને સમર્પિત રૂમ સર્વિસ.',
           highlights: [
-            'પરિવાર માટે અનુકૂળ મલ્ટી-બેડ લેઆઉટ',
-            'ફ્લેટ-સ્ક્રીન ટીવી અને વિશાળ જગ્યા',
-            'દૈનિક હાઉસકીપિંગ અને સતર્ક રિસેપ્શન',
-            'બેડ વ્યવસ્થા અને ભાડું પૂછપરછ પર નિશ્ચિત',
+            'અપગ્રેડેડ ફર્નિશિંગ અને સીટિંગ કોર્નર',
+            'AC અને સમર્પિત વર્ક ડેસ્ક',
+            'રૂમ સર્વિસ, Wi-Fi અને લોન્ડ્રી સહાય',
+            'ફોન કે WhatsApp દ્વારા સીધું રિઝર્વેશન',
           ],
         },
-        dormitory: {
-          name: 'ડોર્મિટરી',
-          subtitle: 'સ્વચ્છ અને સુવ્યવસ્થિત શેર્ડ રોકાણ',
+        'suite-room': {
+          name: 'સ્યુટ (Suite)',
+          subtitle: 'અલગ લાઉન્જ સાથે સિગ્નેચર સ્યુટ',
           shortDescription:
-            'બજેટ મુસાફરો, ટ્રાન્ઝિટ સ્ટોપ અને ગ્રુપ પ્રવાસ માટે સ્વચ્છ અને સુવ્યવસ્થિત મલ્ટી-બેડ આવાસ.',
+            'કિંગ બેડરૂમ અને અલગ સોફા લાઉન્જ સીટિંગ સાથે અમૃત હોટેલનો સૌથી વિશાળ અને આરામદાયક વિકલ્પ.',
           fullDescription:
-            'કાલુપુર પાસે સ્વચ્છ અને વિશ્વસનીય વિશ્રામ સ્થળ શોધતા રેલ મુસાફરો, સોલો ટ્રાવેલર્સ અને ગ્રુપ માટે આદર્શ. અલગ બેડ, તાજી સફેદ ચાદરો, રજાઈ અને બેડ પાસે ચાર્જિંગ સોકેટની સુવિધા. બેડ ઉપલબ્ધતા અને ગ્રુપ બુકિંગ માટે સીધો સંપર્ક કરો.',
+            'પરિવારો, લગ્નના યજમાનો અને કોર્પોરેટ એક્ઝિક્યુટિવ્સ માટે વિશાળ જગ્યા અને શ્રેષ્ઠ આરામ આપતો સ્યુટ. કિંગ બેડ, અલગ સોફા લાઉન્જ, AC, Wi-Fi, લોન્ડ્રી અને રૂમ સર્વિસ સાથે.',
           highlights: [
-            'સ્વચ્છ અને સુવ્યવસ્થિત મલ્ટી-બેડ વ્યવસ્થા',
-            'બેડ પાસે સુવિધાજનક ચાર્જિંગ સોકેટ્સ',
-            '24-કલાક ફ્રન્ટ ડેસ્ક સહાય',
-            'ઉપલબ્ધતા અને બેડ ભાડું સીધી પૂછપરછ પર',
+            'અલગ સોફા લાઉન્જ સાથે કિંગ બેડરૂમ',
+            'લગ્નના મહેમાનો અને એક્ઝિક્યુટિવ સ્ટે માટે આદર્શ',
+            'AC, Wi-Fi, રૂમ સર્વિસ અને લોન્ડ્રી',
+            'ફોન કે WhatsApp પર સીધી બુકિંગ પૂછપરછ',
+          ],
+        },
+      },
+    },
+    dining: {
+      kicker: 'રેસ્ટોરન્ટ અને ડાઇનિંગ અનુભવ',
+      heading: 'શુદ્ધ શાકાહારી મલ્ટી-ક્યુઝિન ડાઇનિંગ',
+      intro:
+        'ઇનડોર રેસ્ટોરન્ટના આરામદાયક વાતાવરણમાં અથવા ખુલ્લા ગાર્ડન ડાઇનિંગ લૉનમાં પરિવાર સાથે તાજા શાકાહારી ભોજનનો આનંદ માણો.',
+      indoorTitle: 'ઇનડોર ફેમિલી રેસ્ટોરન્ટ',
+      indoorBadge: 'ઇનડોર ડાઇનિંગ',
+      indoorDescription:
+        'પારિવારિક લંચ, કોર્પોરેટ મીલ્સ અને આરામદાયક ડિનર માટે સુઘડ ઇનડોર ડાઇનિંગ હોલ અને વિનમ્ર ટેબલ સર્વિસ.',
+      pureVegLabel: '100% શુદ્ધ શાકાહારી કિચન',
+      gardenTitle: 'ઓપન-એર ગાર્ડન ડાઇનિંગ',
+      gardenBadge: 'ગાર્ડન ડાઇનિંગ',
+      gardenDescription:
+        'લીલીછમ હરિયાળી અને સાંજની હૂંફાળી રોશની વચ્ચે પરિવારો અને ગ્રુપ ડિનર માટે તાજગીભર્યું ખુલ્લું ગાર્ડન ડાઇનિંગ.',
+      familyFriendlyLabel: 'શાંત સાંજનું વાતાવરણ',
+      cuisineKicker: 'વિવિધ વાનગીઓ',
+      cuisineHeading: 'પાંચ પ્રિય શાકાહારી ક્યુઝિન્સ',
+      kitchenShowcaseKicker: 'અમારા શુદ્ધ શાકાહારી કિચનમાંથી',
+      kitchenShowcaseHeading: 'સિગ્નેચર વાનગીઓ, થાળી અને પીણાં',
+      reserveWhatsApp: 'ડાઇનિંગ માટે WhatsApp',
+      tableInquiryBtn: 'ટેબલ / ગ્રુપ મીલ પૂછપરછ',
+      whatsappMsg: 'નમસ્તે Amrit Hotel, હું રેસ્ટોરન્ટ ડાઇનિંગ / ટેબલ બુકિંગ વિશે પૂછપરછ કરવા માંગુ છું.',
+      cuisines: {
+        punjabi: {
+          name: 'પંજાબી',
+          description: 'સ્વાદિષ્ટ પનીર વાનગીઓ, દાળ અને તાજા તંદૂરી રોટી-નાન સાથે ઉત્તર ભારતીય શાકાહારી ભોજન.',
+        },
+        gujarati: {
+          name: 'ગુજરાતી',
+          description: 'પરંપરાગત સ્વાદ અને ઘર જેવી મીઠાશ સાથે તૈયાર થતું સંપૂર્ણ ગુજરાતી ભોજન.',
+        },
+        'south-indian': {
+          name: 'સાઉથ ઇન્ડિયન',
+          description: 'ક્રિસ્પી ઢોસા, ઉત્તપમ, ઈડલી, ગરમાગરમ સંભાર અને તાજી ચટણીઓ.',
+        },
+        chinese: {
+          name: 'ચાઇનીઝ',
+          description: 'નૂડલ્સ, ફ્રાઇડ રાઇસ અને મંચુરિયન જેવી લોકપ્રિય શાકાહારી ઇન્ડો-ચાઇનીઝ વાનગીઓ.',
+        },
+        jain: {
+          name: 'જૈન શાકાહારી',
+          description: 'ડુંગળી-લસણ વિના ખાસ તૈયાર થતા શુદ્ધ જૈન શાકાહારી વિકલ્પો.',
+        },
+      },
+    },
+    events: {
+      kicker: 'બેન્ક્વેટ, ઇવેન્ટ્સ અને કોન્ફરન્સ',
+      heading: 'યાદગાર ઉજવણીઓ અને બિઝનેસ મીટિંગ્સ',
+      intro:
+        'લગ્ન પ્રસંગો અને પારિવારિક ઉજવણીથી લઈને છત્રાલ વિસ્તારની કોર્પોરેટ કોન્ફરન્સ સુધી — અમૃત હોટેલ દરેક આયોજન માટે સમર્પિત જગ્યા અને આતિથ્ય પૂરું પાડે છે.',
+      enquireWhatsApp: 'WhatsApp પર પૂછપરછ',
+      bookInquiryBtn: 'ઇવેન્ટ વિગતો મેળવો',
+      whatsappSuffix: 'હું હોલની ઉપલબ્ધતા અને વ્યવસ્થા વિશે પૂછપરછ કરવા માંગુ છું.',
+      spaces: {
+        banquet: {
+          title: 'બેન્ક્વેટ અને ઇવેન્ટ્સ',
+          subtitle: 'લગ્ન અને શુભ પ્રસંગો',
+          description:
+            'લગ્ન સમારોહ, સગાઈ, રિસેપ્શન, જન્મદિવસ અને પારિવારિક ઉજવણીઓ માટે શુદ્ધ શાકાહારી કેટરિંગ અને અતિથિ રૂમ્સના સહયોગ સાથે સુંદર બેન્ક્વેટ હોલ.',
+          features: [
+            'લગ્ન પ્રસંગો, રિસેપ્શન અને પારિવારિક ઉજવણી',
+            'મલ્ટી-ક્યુઝિન શુદ્ધ શાકાહારી કેટરિંગ વ્યવસ્થા',
+            'બહારગામથી આવતા મહેમાનો માટે આરામદાયક રૂમ્સ',
+            'હાઇવે પર સરળ પહોંચ અને વિશાળ પાર્કિંગ',
+          ],
+        },
+        celebration: {
+          title: 'સેલિબ્રેશન અને પાર્ટી હોલ',
+          subtitle: 'જન્મદિવસ, એનિવર્સરી અને પારિવારિક ઉજવણી',
+          description:
+            'જન્મદિવસની પાર્ટી, એનિવર્સરી, બેબી શાવર અને પારિવારિક મિલન-સમારોહ માટે અનુકૂળ રાઉન્ડ-ટેબલ વ્યવસ્થા ધરાવતો એર-કન્ડીશન્ડ પાર્ટી હોલ.',
+          features: [
+            'જન્મદિવસ, એનિવર્સરી અને પારિવારિક ઉજવણી માટે ઉત્તમ',
+            'પસંદગી મુજબ સ્ટેજ બેકડ્રોપ અને બલૂન/ફ્લાવર ડેકોર',
+            'ગ્રુપ ડાઇનિંગ અને નાસ્તાના તાજા મેનૂ',
+            'સંપૂર્ણ પ્રસંગ દરમિયાન સમર્પિત હોસ્પિટાલિટી ટીમ',
+          ],
+        },
+        conference: {
+          title: 'કોન્ફરન્સ અને મીટિંગ્સ',
+          subtitle: 'કોર્પોરેટ અને બિઝનેસ આયોજન',
+          description:
+            'છત્રાલ અને મહેસાણા હાઇવેના ઉદ્યોગ અને બિઝનેસ જગત માટે કોર્પોરેટ મીટિંગ્સ, સેમિનાર અને ટ્રેનિંગ સેશન્સ માટે સુસજ્જ કોન્ફરન્સ હોલ.',
+          features: [
+            'કોર્પોરેટ મીટિંગ્સ અને સેમિનાર માટે સુવ્યવસ્થિત બેઠક',
+            'Wi-Fi કનેક્ટિવિટી અને પ્રેઝન્ટેશન સેટઅપ',
+            'રિફ્રેશમેન્ટ અને વર્કિંગ લંચની સુવિધા',
+            'છત્રાલ ઓવર બ્રિજ પાસે સરળ આગમન',
           ],
         },
       },
     },
     amenities: {
       kicker: 'હોટેલ સુવિધાઓ',
-      heading: 'વિચારપૂર્વક પૂરી પાડવામાં આવતી જરૂરી સુવિધાઓ',
+      heading: 'દરેક મહેમાન માટે વ્યવહારુ સુવિધાઓ',
       subtitle:
-        'Hotel Aaram Kalupur ખાતે દરેક રોકાણને આરામ, કનેક્ટિવિટી અને માનસિક શાંતિ માટે વ્યવહારુ સુવિધાઓનો સહયોગ મળે છે.',
+        'અમૃત હોટેલમાં દરેક રોકાણ, ભોજન અને પ્રસંગને સુવિધાજનક બનાવવા માટે જરૂરી સેવાઓ ઉપલબ્ધ છે.',
       items: {
-        'air-conditioning': {
-          title: 'એર કન્ડીશનીંગ',
-          description:
-            'અમદાવાદના ગરમ દિવસોમાં પણ આરામદાયક વિશ્રામ માટે ઠંડું અને અનુકૂળ વાતાવરણ.',
-        },
         'free-wifi': {
           title: 'ફ્રી Wi-Fi',
-          description:
-            'પરિવાર અને મુસાફરીના આયોજન સાથે જોડાયેલા રહેવા માટે નિઃશુલ્ક વાયરલેસ ઇન્ટરનેટ સુવિધા.',
+          description: 'રૂમ્સ, ડાઇનિંગ વિસ્તાર અને કોન્ફરન્સ હોલમાં વાયરલેસ ઇન્ટરનેટ કનેક્ટિવિટી.',
+        },
+        parking: {
+          title: 'વિશાળ પાર્કિંગ',
+          description: 'અમદાવાદ–મહેસાણા હાઇવે પર હોટેલ પરિસરમાં સુવિધાજનક વાહન પાર્કિંગ.',
         },
         'room-service': {
           title: 'રૂમ સર્વિસ',
-          description:
-            'સરળ અને ચિંતામુક્ત રોકાણ માટે રૂમમાં વિનમ્ર અને ઝડપી સહાય ઉપલબ્ધ છે.',
+          description: 'રૂમમાં જ વિનમ્ર સહાય અને તાજું શાકાહારી ભોજન પહોંચાડવાની સેવા.',
         },
-        'reception-24h': {
-          title: '24-કલાક રિસેપ્શન',
-          description:
-            'વહેલી સવારની ટ્રેન હોય કે મોડી રાત્રે આગમન — 24 કલાક સ્વાગત માટે તૈયાર ફ્રન્ટ ડેસ્ક.',
+        laundry: {
+          title: 'લોન્ડ્રી સેવા',
+          description: 'બિઝનેસ કે પારિવારિક રોકાણ દરમિયાન કપડાંની સ્વચ્છતા માટે લોન્ડ્રી સહાય.',
         },
-        'family-rooms': {
-          title: 'ફેમિલી રૂમ્સ',
-          description:
-            'સાથે મુસાફરી કરતા પરિવારો માટે આરામદાયક અને સુવિધાજનક આવાસ વિકલ્પો.',
+        'air-conditioning': {
+          title: 'AC અને Non-AC રૂમ્સ',
+          description: 'તમારી જરૂરિયાત મુજબ AC રૂમ્સ, સ્યુટ અને Non-AC રૂમ્સના વિકલ્પો.',
         },
-        'daily-housekeeping': {
-          title: 'દૈનિક હાઉસકીપિંગ',
-          description:
-            'તમારા સમગ્ર રોકાણ દરમિયાન રૂમને તાજો, સુઘડ અને સ્વચ્છ રાખવા માટે નિયમિત સંભાળ.',
+        'veg-dining': {
+          title: 'ઇનડોર અને ગાર્ડન ડાઇનિંગ',
+          description: 'ઇનડોર રેસ્ટોરન્ટ અને ખુલ્લા ગાર્ડન લૉનમાં શુદ્ધ શાકાહારી ભોજન.',
         },
-        terrace: {
-          title: 'ટેરેસ',
-          description:
-            'ધમધમતા શહેરની ઉપર સાંજની ઠંડી હવા અને શાંત પળો માણવા માટે ખુલ્લી ટેરેસ જગ્યા.',
+        'banquet-events': {
+          title: 'બેન્ક્વેટ અને ઇવેન્ટ્સ',
+          description: 'લગ્ન પ્રસંગો, રિસેપ્શન અને ઉજવણી માટે વિશાળ બેન્ક્વેટ સુવિધા.',
+        },
+        'conference-meetings': {
+          title: 'કોન્ફરન્સ સુવિધા',
+          description: 'કોર્પોરેટ મીટિંગ્સ, સેમિનાર અને બિઝનેસ ચર્ચા માટે સમર્પિત હોલ.',
         },
       },
     },
     gallery: {
       kicker: 'ફોટો ગેલેરી',
-      heading: 'Hotel Aaram Kalupur ની ઝલક',
+      heading: 'અમૃત હોટેલની ઝલક',
       filterAria: 'ફોટો ગેલેરી ફિલ્ટર કરો',
       filters: {
         All: 'બધા',
-        Rooms: 'રૂમ્સ',
-        Interiors: 'આંતરિક દેખાવ',
-        'Bath & Facilities': 'બાથરૂમ અને સુવિધાઓ',
+        'Hotel & Rooms': 'હોટેલ અને રૂમ્સ',
+        'Dining & Cuisine': 'ડાઇનિંગ અને ભોજન',
+        'Events & Garden': 'ઇવેન્ટ્સ અને ગાર્ડન',
       },
       openPhotoAria: 'ફુલસ્ક્રીન ગેલેરીમાં ખોલો:',
       prevPhoto: 'પાછળનો ફોટો',
@@ -836,212 +1163,280 @@ export const translations: Record<LanguageCode, TranslationSchema> = {
       nextShort: 'આગળ',
       closeLightboxAria: 'ફોટો ગેલેરી બંધ કરો',
       items: {
-        'gal-double': {
-          title: 'ડબલ ગેસ્ટ રૂમ',
-          caption:
-            'ચમકતા માર્બલ ફ્લોરવાળા રૂમમાં સ્વચ્છ સફેદ કોટન ચાદરો, ગાદીવાળો હેડબોર્ડ અને ફ્લેટ-સ્ક્રીન ટીવી.',
+        'gal-main-exterior': {
+          title: 'અમૃત હોટેલ મુખ્ય પ્રાંગણ',
+          caption: 'પ્રવેશ પોર્ટિકો, હરિયાળી અને વિશાળ પાર્કિંગ સાથે અમૃત હોટેલનું બાહ્ય દૃશ્ય.',
+        },
+        'gal-grand-facade': {
+          title: 'ધ ગ્રાન્ડ અમૃત ગ્લાસ ફસાડ',
+          caption: 'બ્લુ-ગ્લાસ આર્કિટેક્ચર અને આવકારદાયક ડ્રાઇવ-વે.',
+        },
+        'gal-night-facade': {
+          title: 'રાત્રિ રોશનીથી સજેલું બાહ્ય દૃશ્ય',
+          caption: 'સાંજે રોશનીથી ઝળહળતું અમૃત હોટેલનું ભવ્ય દૃશ્ય.',
+        },
+        'gal-grand-entrance': {
+          title: 'ધ ગ્રાન્ડ અમૃત મુખ્ય પ્રવેશદ્વાર',
+          caption: 'મહેમાનો અને પ્રસંગો માટે ભવ્ય ગ્લાસ રિસેપ્શન પ્રવેશ.',
+        },
+        'gal-reception-lounge': {
+          title: 'ગેસ્ટ રિસેપ્શન લાઉન્જ',
+          caption: 'ક્રિસ્ટલ ઝુમ્મર અને આરામદાયક સોફા સાથે હૂંફાળું વેઇટિંગ લાઉન્જ.',
         },
         'gal-corridor': {
-          title: 'ગેસ્ટ વિંગ અને રૂમ 101',
-          caption:
-            'વોલનટ-ફિનિશ રૂમના દરવાજા અને બેકલિટ Hotel Aaram જાળી પેનલ.',
+          title: 'સ્ટારલાઇટ ગેસ્ટ કોરિડોર',
+          caption: 'પોલિશ્ડ માર્બલ અને રોશનીયુક્ત સિલિંગ સાથે રૂમ ફ્લોર કોરિડોર.',
         },
-        'gal-exterior': {
-          title: 'Hotel Aaram બાહ્ય દેખાવ',
-          caption:
-            'અમદાવાદના કાલુપુર વિસ્તારમાં મુખ્ય રસ્તા પર સરળતાથી ઓળખાતું Hotel Aaram સાઇનેજ.',
+        'gal-ac-room': {
+          title: 'AC ગેસ્ટ રૂમ',
+          caption: 'વુડન ટીવી વોલ, સ્પ્લિટ AC અને ટી-કેટલ સુવિધા સાથે આરામદાયક રૂમ.',
         },
-        'gal-family': {
-          title: 'વિશાળ ફેમિલી રૂમ',
-          caption:
-            'પરિવાર અને સાથી મુસાફરો માટે ડબલ અને સિંગલ બેડની પૂરતી જગ્યા સાથેની વ્યવસ્થા.',
+        'gal-deluxe-room': {
+          title: 'ડીલક્સ કિંગ રૂમ',
+          caption: 'સોફા સીટિંગ, વર્ક ડેસ્ક અને ક્લાસિક હેડબોર્ડ સાથે વિશાળ ડીલક્સ રૂમ.',
         },
-        'gal-washrooms': {
-          title: 'સ્વચ્છ વોશરૂમ સુવિધાઓ',
-          caption:
-            'સારી રીતે જાળવેલા માર્બલ-ટાઇલ શાવર, ઇન્ડિયન અને વેસ્ટર્ન ટોઇલેટ તથા વોશબેસિન વિસ્તાર.',
+        'gal-suite-bright': {
+          title: 'સિગ્નેચર રાઉન્ડ-બેડ સ્યુટ',
+          caption: 'સ્ટારી ડોમ સિલિંગ અને અલગ લાઉન્જ સોફા સાથે લક્ઝરી સ્યુટ.',
         },
-        'gal-dorm': {
-          title: 'મલ્ટી-બેડ ડોર્મિટરી વિંગ',
-          caption:
-            'તાજી ચાદરો, સાઇડ ટેબલ અને બેડ પાસે ચાર્જિંગ પોઇન્ટ્સ સાથે સુઘડ સિંગલ અને શેર્ડ બેડ્સ.',
+        'gal-suite-evening': {
+          title: 'રોયલ સ્યુટ — ઇવનિંગ મૂડ',
+          caption: 'રાઉન્ડ-બેડ થીમ સ્યુટમાં સાંજની હૂંફાળી લાઇટિંગ.',
+        },
+        'gal-restaurant': {
+          title: 'શુદ્ધ શાકાહારી ફેમિલી રેસ્ટોરન્ટ',
+          caption: 'પંજાબી, ગુજરાતી, સાઉથ ઇન્ડિયન, ચાઇનીઝ અને જૈન ભોજન પીરસતો વિશાળ ડાઇનિંગ હોલ.',
+        },
+        'gal-food-thali': {
+          title: 'સ્પેશિયલ પ્યોર વેજ થાળી',
+          caption: 'રોટલી, શાક, દાળ, મીઠાઈ, ભાત, પાપડ, રાયતું અને છાશ સાથે સંપૂર્ણ થાળી.',
+        },
+        'gal-food-kulcha': {
+          title: 'પંજાબી કુલ્ચા અને પનીર',
+          caption: 'તંદૂરી તલ કુલ્ચા, સ્વાદિષ્ટ પનીર સબ્જી અને ઠંડી છાશ.',
+        },
+        'gal-food-paneer': {
+          title: 'સિગ્નેચર પનીર મસાલા',
+          caption: 'ગ્રેટેડ પનીર અને તાજા ધાણાથી સજાવેલી સમૃદ્ધ પનીર વાનગી.',
+        },
+        'gal-food-palak': {
+          title: 'હરા ભરા પાલક કડાઈ',
+          caption: 'ગરમાગરમ કડાઈમાં પીરસાતું સ્વાદિષ્ટ પાલક અને શાકભાજીનું શાક.',
+        },
+        'gal-food-tiranga': {
+          title: 'ડ્યુઅલ-ગ્રેવી સ્પેશિયલ પનીર',
+          caption: 'લાલ અને લીલી ગ્રેવી સાથે ખાસ ફેમિલી સ્પેશિયલ પનીર પ્લેટર.',
+        },
+        'gal-food-pulao': {
+          title: 'સુગંધિત વેજ પુલાવ',
+          caption: 'લીલા શાકભાજી અને પનીર સાથે તૈયાર તાજો બાસમતી વેજ પુલાવ.',
+        },
+        'gal-food-papad': {
+          title: 'ક્રિસ્પી મસાલા પાપડ',
+          caption: 'તાજા ટામેટા, કાકડી અને ડુંગળી સાથે ચટપટો મસાલા પાપડ.',
+        },
+        'gal-food-sandwich': {
+          title: 'ગ્રિલ્ડ વેજ ક્લબ સેન્ડવિચ',
+          caption: 'ક્રિસ્પી ટોસ્ટેડ વેજિટેબલ અને ચીઝ ગ્રિલ્ડ સેન્ડવિચ.',
+        },
+        'gal-food-lassi': {
+          title: 'ડ્રાય-ફ્રૂટ રોઝ લસ્સી',
+          caption: 'કાજુ, કિસમિસ અને ગુલાબની પાંદડીઓથી સજાવેલી મીઠી લસ્સી.',
+        },
+        'gal-food-mocktail': {
+          title: 'બ્લુ લગૂન મોકટેલ',
+          caption: 'લીંબુ અને ચેરી સાથે ઠંડુ તાજગીભર્યું બ્લુ લગૂન પીણું.',
+        },
+        'gal-garden-sign': {
+          title: 'I ❤️ Gujarat ગાર્ડન લૉન',
+          caption: 'સાંજની રોશની અને ફૂલોથી સજેલું અમૃત હોટેલનું ગાર્ડન લૉન.',
+        },
+        'gal-wedding-entrance': {
+          title: 'લગ્ન અને મંડપ પ્રવેશ દ્વાર',
+          caption: 'લગ્ન, મંડપ અને મહેંદી પ્રસંગ માટે ફૂલો અને વેલ્વેટ પડદાથી સજાવેલ પ્રવેશ.',
+        },
+        'gal-banquet': {
+          title: 'ગ્રાન્ડ બેન્ક્વેટ અને વેડિંગ હોલ',
+          caption: 'ઝુમ્મર લાઇટિંગ, સ્ટેજ અને રાઉન્ડ-ટેબલ સાથે વિશાળ બેન્ક્વેટ હોલ.',
+        },
+        'gal-celebration-hall': {
+          title: 'સેલિબ્રેશન અને પાર્ટી હોલ',
+          caption: 'જન્મદિવસ, એનિવર્સરી અને પારિવારિક ઉજવણીઓ માટે એર-કન્ડીશન્ડ હોલ.',
         },
       },
     },
     location: {
       kicker: 'સ્થાન અને કનેક્ટિવિટી',
-      heading: 'શહેરની નજીક રહો',
+      heading: 'GJ SH 41, છત્રાલ પર સરળ સ્થાન',
       subtitle:
-        'કાલુપુર અને રિલીફ રોડના સુવિધાજનક વિસ્તારમાં આવેલી Hotel Aaram Kalupur અમદાવાદના મુખ્ય રેલવે સ્ટેશન અને ઐતિહાસિક બજારોની એકદમ નજીક છે.',
-      mapBadge: 'કાલુપુર · રિલીફ રોડ વિસ્તાર, અમદાવાદ',
+        'સર્વે નં. 788, ઓવર બ્રિજ પાસે, અમદાવાદ–મહેસાણા હાઇવે (GJ SH 41) — હાઇવે પ્રવાસીઓ, કોર્પોરેટ મહેમાનો અને પ્રસંગો માટે સરળ પહોંચ.',
+      mapBadge: 'સર્વે નં. 788 · GJ SH 41, છત્રાલ',
       zoomInAria: 'નકશો ઝૂમ ઇન કરો',
       zoomOutAria: 'નકશો ઝૂમ આઉટ કરો',
       resetMapAria: 'નકશો રીસેટ કરો',
-      interactivePinLabel: 'ઇન્ટરેક્ટિવ લોકેલિટી પિન',
+      interactivePinLabel: 'હાઇવે કોરિડોર પિન',
       openMaps: 'Maps ખોલો',
-      nearbyTitle: 'નજીકનું ટ્રાન્ઝિટ અને શહેરના આકર્ષણો',
+      nearbyTitle: 'હાઇવે અને મુખ્ય સ્થળો',
       getDirectionsMaps: 'Google Maps પર દિશા મેળવો',
-      hotelPinShort: 'Hotel Aaram',
+      hotelPinShort: 'અમૃત હોટેલ',
       categories: {
         Hotel: 'હોટેલ',
-        Transit: 'ટ્રાન્ઝિટ',
-        'Heritage & Market': 'હેરિટેજ અને બજાર',
+        'Highway & Transit': 'હાઇવે અને માર્ગ',
+        'Regional Hub': 'ઔદ્યોગિક વિસ્તાર',
       },
       landmarks: {
-        'hotel-aaram': {
-          name: 'Hotel Aaram Kalupur',
-          note: 'કાલુપુર / રિલીફ રોડ હોસ્પિટાલિટી વિસ્તાર, અમદાવાદમાં આવેલ છે.',
+        'amrit-hotel': {
+          name: 'અમૃત હોટેલ (Amrit Hotel)',
+          note: 'સર્વે નં. 788, ઓવર બ્રિજ પાસે, અમદાવાદ–મહેસાણા હાઇવે, GJ SH 41, છત્રાલ 382740.',
         },
-        'kalupur-station': {
-          name: 'અમદાવાદ જંક્શન (કાલુપુર રેલવે સ્ટેશન)',
-          note: 'અમદાવાદને ગુજરાત અને સમગ્ર ભારત સાથે જોડતું મુખ્ય રેલવે જંક્શન.',
+        'over-bridge': {
+          name: 'છત્રાલ ઓવર બ્રિજ (GJ SH 41)',
+          note: 'અમદાવાદ–મહેસાણા સ્ટેટ હાઇવે પર હોટેલની નજીકનું મુખ્ય લેન્ડમાર્ક.',
         },
-        'relief-road': {
-          name: 'રિલીફ રોડ કોમર્શિયલ વિસ્તાર',
-          note: 'નજીકમાં જ ધમધમતું શોપિંગ, ઇલેક્ટ્રોનિક્સ અને સ્થાનિક ભોજન બજાર.',
+        'chhatral-gidc': {
+          name: 'છત્રાલ ઔદ્યોગિક અને બિઝનેસ ઝોન',
+          note: 'મુલાકાતી કોર્પોરેટ અને ઉદ્યોગ મહેમાનો માટે નજીકનો વ્યાપારિક વિસ્તાર.',
         },
-        'jhulta-minar': {
-          name: 'સીદી બશીર મસ્જિદ (ઝૂલતા મિનારા)',
-          note: 'કાલુપુર વિસ્તારનું ઐતિહાસિક સ્થાપત્ય આકર્ષણ.',
+        'mehsana-corridor': {
+          name: 'મહેસાણા હાઇવે કોરિડોર (ઉત્તર)',
+          note: 'કલોલ, મહેસાણા અને ઉત્તર ગુજરાત તરફ સીધો હાઇવે માર્ગ.',
         },
-        'teen-darwaza': {
-          name: 'તીન દરવાજા અને માણેક ચોક',
-          note: 'જૂના શહેરનો પ્રખ્યાત દરવાજો અને સાંજના સ્ટ્રીટ ફૂડ માટે જાણીતું સ્થળ.',
-        },
-        sabarmati: {
-          name: 'સાબરમતી રિવરફ્રન્ટ',
-          note: 'શહેરના મધ્યમાં આવેલું સુંદર વોકવે અને વિહાર સ્થળ.',
+        'ahmedabad-corridor': {
+          name: 'અમદાવાદ હાઇવે માર્ગ (દક્ષિણ)',
+          note: 'અડાલજ અને અમદાવાદ તરફ દક્ષિણ દિશામાં સરળ જોડાણ.',
         },
       },
     },
     contact: {
-      kicker: 'સંપર્ક અને ડાયરેક્ટ બુકિંગ',
-      heading: 'તમારું રોકાણ અહીંથી શરૂ થાય છે',
+      kicker: 'સ્થાન અને સંપર્ક',
+      heading: 'તમારા રોકાણ, ભોજન કે પ્રસંગનું આયોજન કરો',
       subtitle:
-        'રૂમની ઉપલબ્ધતા, ફેમિલી બુકિંગ અથવા દિશા નિર્દેશ માટે સીધો અમારા ફ્રન્ટ ડેસ્કનો સંપર્ક કરો. કોઈપણ વધારાના ચાર્જ વિના સીધું WhatsApp પર બુકિંગ પૂછપરછ મોકલો.',
-      whatsappBookingBtn: 'બુકિંગ માટે WhatsApp કરો',
-      callHotelBtn: 'હોટેલને કૉલ કરો',
-      emailHotelBtn: 'હોટેલને ઇમેઇલ કરો',
-      getDirectionsBtn: 'દિશા મેળવો',
-      instagramBtn: 'Instagram',
-      phoneWhatsappLabel: 'ફોન અને WhatsApp',
-      emailLabel: 'ઇમેઇલ',
-      frontDeskHoursLabel: 'ફ્રન્ટ ડેસ્ક સમય',
-      frontDeskHoursValue: '24 કલાક ખુલ્લું',
+        'રૂમ બુકિંગ, રેસ્ટોરન્ટ ટેબલ, લગ્ન બેન્ક્વેટ અથવા કોન્ફરન્સ પૂછપરછ માટે મોબાઇલ, લેન્ડલાઇન કે WhatsApp પર સીધો સંપર્ક કરો.',
+      whatsappBookingBtn: 'WhatsApp +91 98793 00270',
+      callMobileBtn: 'મોબાઇલ: +91 98793 00270',
+      callLandlineBtn: 'લેન્ડલાઇન: 02764 233844',
+      getDirectionsBtn: 'Google Maps પર દિશા મેળવો',
+      phoneWhatsappLabel: 'મોબાઇલ અને WhatsApp',
+      landlineLabel: 'લેન્ડલાઇન',
+      frontDeskHoursLabel: 'વ્યવસાય સમય',
+      frontDeskHoursValue: '9:00 AM – 10:00 PM',
       locationLabel: 'સરનામું',
-      locationValue: 'કાલુપુર / રિલીફ રોડ, અમદાવાદ',
-      formHeading: 'બુકિંગ પૂછપરછ મોકલો',
+      locationValue: 'સર્વે નં. 788, ઓવર બ્રિજ પાસે, GJ SH 41, છત્રાલ, ગુજરાત 382740',
+      formHeading: 'પૂછપરછ મોકલો',
       formSubtitle:
-        'ફોર્મેટ કરેલો WhatsApp બુકિંગ મેસેજ તૈયાર કરવા નીચે તમારા રોકાણની વિગતો ભરો.',
-      guestNameLabel: 'મહેમાનનું નામ *',
+        'અમૃત હોટેલ માટે ફોર્મેટ કરેલો WhatsApp સંદેશ તૈયાર કરવા નીચે વિગતો ભરો.',
+      guestNameLabel: 'મહેમાન / આયોજકનું નામ *',
       guestNamePlaceholder: 'તમારું પૂરું નામ',
       phoneLabel: 'ફોન નંબર *',
       phonePlaceholder: '+91 98XXX XXXXX',
-      checkInLabel: 'ચેક-ઇન તારીખ *',
-      checkOutLabel: 'ચેક-આઉટ તારીખ *',
+      checkInLabel: 'ચેક-ઇન / પ્રસંગ તારીખ *',
+      checkOutLabel: 'ચેક-આઉટ / સમાપ્તિ તારીખ *',
       guestsLabel: 'મહેમાનોની સંખ્યા',
       guestOptions: [
         { value: '1 મહેમાન', label: '1 મહેમાન' },
         { value: '2 મહેમાનો', label: '2 મહેમાનો' },
-        { value: '3 મહેમાનો', label: '3 મહેમાનો' },
-        { value: '4 મહેમાનો', label: '4 મહેમાનો' },
-        { value: '5+ મહેમાનો (પરિવાર / ગ્રુપ)', label: '5+ મહેમાનો (પરિવાર / ગ્રુપ)' },
+        { value: '3–4 મહેમાનો (પરિવાર)', label: '3–4 મહેમાનો (પરિવાર)' },
+        { value: '5–10 મહેમાનો (ગ્રુપ / ડાઇનિંગ)', label: '5–10 મહેમાનો (ગ્રુપ / ડાઇનિંગ)' },
+        { value: 'બેન્ક્વેટ / કોન્ફરન્સ ઇવેન્ટ', label: 'બેન્ક્વેટ / કોન્ફરન્સ ઇવેન્ટ' },
       ],
-      roomPreferenceLabel: 'રૂમની પસંદગી',
-      messageLabel: 'સંદેશ / ખાસ વિનંતી',
-      messagePlaceholder: 'આગમનનો સમય, વધારાના બેડની જરૂરિયાત અથવા અન્ય પ્રશ્નો...',
+      roomPreferenceLabel: 'રૂમ / સ્થળની પસંદગી',
+      specialPreferences: {
+        dining: 'રેસ્ટોરન્ટ / ગાર્ડન ડાઇનિંગ ટેબલ',
+        banquet: 'બેન્ક્વેટ અને લગ્ન પ્રસંગ',
+        conference: 'કોન્ફરન્સ અને કોર્પોરેટ મીટિંગ',
+      },
+      messageLabel: 'સંદેશ / વિગતો',
+      messagePlaceholder: 'રૂમની પસંદગી, ભોજન કે ઇવેન્ટ વિશે લખો...',
       submitBtn: 'WhatsApp પૂછપરછ તૈયાર કરો',
       errors: {
         nameRequired: 'કૃપા કરીને તમારું પૂરું નામ દાખલ કરો.',
         phoneInvalid: 'કૃપા કરીને માન્ય સંપર્ક ફોન નંબર દાખલ કરો.',
-        datesRequired: 'કૃપા કરીને ચેક-ઇન અને ચેક-આઉટ બંને તારીખો પસંદ કરો.',
-        checkOutBeforeCheckIn: 'ચેક-આઉટ તારીખ ચેક-ઇન તારીખથી પહેલાંની ન હોઈ શકે.',
+        datesRequired: 'કૃપા કરીને શરૂઆત અને સમાપ્તિ બંને તારીખો પસંદ કરો.',
+        checkOutBeforeCheckIn: 'સમાપ્તિ તારીખ શરૂઆતની તારીખથી પહેલાંની ન હોઈ શકે.',
       },
-      inquiryReadyTitle: 'તમારો WhatsApp બુકિંગ સંદેશ તૈયાર છે',
+      inquiryReadyTitle: 'તમારો Amrit Hotel WhatsApp સંદેશ તૈયાર છે',
       sendViaWhatsApp: 'WhatsApp દ્વારા મોકલો',
-      sendViaEmail: 'ઇમેઇલ દ્વારા મોકલો',
       copyText: 'ટેક્સ્ટ કૉપિ કરો',
       copiedText: 'કૉપિ થઈ ગયું',
-      inquiryGreeting: 'નમસ્તે Hotel Aaram Kalupur,',
-      inquiryIntro: 'હું રૂમ બુકિંગ માટે પૂછપરછ કરવા માંગુ છું:',
+      inquiryGreeting: 'નમસ્તે Amrit Hotel (છત્રાલ),',
+      inquiryIntro: 'હું નીચેની વિગતો માટે પૂછપરછ કરવા માંગુ છું:',
       inquiryFields: {
-        guestName: 'મહેમાનનું નામ',
+        guestName: 'નામ',
         phone: 'ફોન નંબર',
-        checkIn: 'ચેક-ઇન તારીખ',
-        checkOut: 'ચેક-આઉટ તારીખ',
-        guests: 'મહેમાનોની સંખ્યા',
-        roomPreference: 'રૂમની પસંદગી',
-        message: 'સંદેશ',
+        checkIn: 'શરૂઆત / ચેક-ઇન તારીખ',
+        checkOut: 'સમાપ્તિ / ચેક-આઉટ તારીખ',
+        guests: 'મહેમાનો',
+        roomPreference: 'પસંદગી',
+        message: 'વિગતો',
       },
-      inquiryClosing: 'કૃપા કરીને ઉપલબ્ધતા અને રૂમનું ભાડું જણાવશો. આભાર.',
-      emailSubjectPrefix: 'રૂમ બુકિંગ પૂછપરછ',
+      inquiryClosing: 'કૃપા કરીને ઉપલબ્ધતા અને વિગતો જણાવશો. આભાર.',
       quickWhatsAppMsg:
-        'નમસ્તે Hotel Aaram Kalupur, હું રૂમ બુક કરવા વિશે પૂછપરછ કરવા માંગુ છું.',
+        'નમસ્તે Amrit Hotel, હું રૂમ, ડાઇનિંગ અથવા ઇવેન્ટ ઉપલબ્ધતા વિશે પૂછપરછ કરવા માંગુ છું.',
     },
     footer: {
       tagline:
-        'આરામદાયક રોકાણ. હૂંફાળું આતિથ્ય. અમદાવાદના કાલુપુરમાં શાંતિથી વિશ્રામ કરવાનું સ્થળ.',
-      address: 'કાલુપુર / રિલીફ રોડ વિસ્તાર પાસે · કાલુપુર, અમદાવાદ, ગુજરાત, ભારત',
+        'અમદાવાદ–મહેસાણા હાઇવે પર આરામદાયક રોકાણ, મલ્ટી-ક્યુઝિન શુદ્ધ શાકાહારી ડાઇનિંગ, ગાર્ડન ઇવનિંગ્સ તથા બેન્ક્વેટ અને કોન્ફરન્સ સુવિધાઓ.',
+      address:
+        'સર્વે નં. 788, ઓવર બ્રિજ પાસે, અમદાવાદ–મહેસાણા હાઇવે, GJ SH 41, છત્રાલ, ગુજરાત 382740, ભારત',
       quickLinksTitle: 'ઝડપી લિંક્સ',
       connectTitle: 'સંપર્ક અને મુલાકાત',
-      whatsappContact: 'WhatsApp સંપર્ક',
-      callAction: 'કૉલ',
-      emailAction: 'ઇમેઇલ',
+      whatsappContact: 'WhatsApp +91 98793 00270',
+      callMobileAction: 'મોબાઇલ કૉલ',
+      callLandlineAction: 'લેન્ડલાઇન કૉલ',
       googleMapsLocation: 'Google Maps લોકેશન',
-      instagramLabel: 'Instagram',
       rightsReserved: 'સર્વ હકો સુરક્ષિત.',
-      countryLine: 'અમદાવાદ, ગુજરાત, ભારત',
+      countryLine: 'છત્રાલ, ગુજરાત 382740, ભારત',
     },
     floatingWhatsApp: {
       label: 'WhatsApp કરો',
-      ariaLabel: 'Hotel Aaram Kalupur સાથે WhatsApp પર વાત કરો',
+      ariaLabel: 'Amrit Hotel સાથે WhatsApp પર વાત કરો',
     },
     faq: {
       kicker: 'વારંવાર પૂછાતા પ્રશ્નો',
-      heading: 'તમારા રોકાણ પહેલાં ઉપયોગી માહિતી',
+      heading: 'મુલાકાત પહેલાં ઉપયોગી માહિતી',
       subtitle:
-        'કાલુપુરમાં અમારું સ્થાન, રૂમ શ્રેણીઓ, સુવિધાઓ અને સીધા ફ્રન્ટ ડેસ્ક સંપર્ક વિશે ઝડપી જવાબો અહીં મેળવો.',
+        'અમૃત હોટેલનું સરનામું, રૂમ વિકલ્પો, શાકાહારી ભોજન, બેન્ક્વેટ તથા કોન્ફરન્સ સુવિધાઓ અને સંપર્ક નંબરો વિશે ઝડપી માહિતી.',
       expandAll: 'બધા ખોલો',
       collapseAll: 'બધા બંધ કરો',
       quickNavLabel: 'પ્રશ્નો (FAQ)',
-      stillHaveQuestions: 'તમારી મુસાફરી માટે વધુ વિગતો જોઈએ છે?',
+      stillHaveQuestions: 'રોકાણ, ભોજન કે પ્રસંગ માટે વધુ માહિતી જોઈએ છે?',
       chatWhatsAppBtn: 'WhatsApp પર પૂછો',
       items: [
         {
           id: 'faq-location',
-          question: 'અમદાવાદમાં Hotel Aaram Kalupur ક્યાં આવેલ છે?',
+          question: 'અમૃત હોટેલ ક્યાં આવેલી છે?',
           answer:
-            'Hotel Aaram Kalupur ગુજરાતના અમદાવાદ શહેરમાં કાલુપુર / રિલીફ રોડ વિસ્તારમાં આવેલ છે, જે અમદાવાદ જંક્શન (કાલુપુર રેલવે સ્ટેશન), સ્થાનિક બજારો અને ઐતિહાસિક સ્થળોની નજીક છે. તમે લોકેશન વિભાગમાંથી Google Maps દ્વારા સીધા દિશા-નિર્દેશ મેળવી શકો છો.',
+            'અમૃત હોટેલ સર્વે નં. 788, ઓવર બ્રિજ પાસે, અમદાવાદ–મહેસાણા હાઇવે, GJ SH 41, છત્રાલ, ગુજરાત 382740 ખાતે આવેલી છે. લોકેશન કે સંપર્ક વિભાગમાંથી Google Maps દિશા ખોલી શકાય છે.',
         },
         {
           id: 'faq-rooms',
-          question: 'Hotel Aaram Kalupur માં કયા પ્રકારના રૂમ્સ ઉપલબ્ધ છે?',
+          question: 'અહીં કયા પ્રકારના રૂમ્સ ઉપલબ્ધ છે?',
           answer:
-            'અહીં ચાર આવાસ વિકલ્પો ઉપલબ્ધ છે: સ્ટાન્ડર્ડ રૂમ, ડીલક્સ રૂમ, ફેમિલી રૂમ અને ડોર્મિટરી. તમે એકલા મુસાફરી કરતા હો, બિઝનેસ માટે આવ્યા હો કે પરિવાર અથવા ગ્રુપ સાથે રોકાતા હો, યોગ્ય વિકલ્પ માટે રિસેપ્શનનો સંપર્ક કરી શકો છો.',
+            'અમૃત હોટેલમાં પાંચ રૂમ શ્રેણીઓ છે: Non-AC રૂમ, AC રૂમ, ડીલક્સ રૂમ, સુપર ડીલક્સ રૂમ અને સ્યુટ. ઉપલબ્ધતા અને દરો માટે +91 98793 00270 અથવા 02764 233844 પર સંપર્ક કરો.',
+        },
+        {
+          id: 'faq-dining',
+          question: 'રેસ્ટોરન્ટમાં કયા પ્રકારનું ભોજન મળે છે?',
+          answer:
+            'અમારું શુદ્ધ શાકાહારી રેસ્ટોરન્ટ પંજાબી, ગુજરાતી, સાઉથ ઇન્ડિયન, ચાઇનીઝ અને જૈન વાનગીઓ પીરસે છે, જે ઇનડોર ફેમિલી રેસ્ટોરન્ટ અને ઓપન-એર ગાર્ડન ડાઇનિંગ બંનેમાં ઉપલબ્ધ છે.',
+        },
+        {
+          id: 'faq-events',
+          question: 'શું અહીં લગ્ન, બેન્ક્વેટ અથવા કોર્પોરેટ મીટિંગનું આયોજન થઈ શકે છે?',
+          answer:
+            'હા, અમૃત હોટેલમાં લગ્ન અને પારિવારિક ઉજવણીઓ માટે બેન્ક્વેટ સુવિધા તેમજ બિઝનેસ મીટિંગ્સ માટે કોન્ફરન્સ હોલ ઉપલબ્ધ છે.',
         },
         {
           id: 'faq-amenities',
-          question: 'રોકાણ દરમિયાન કઈ સુવિધાઓ ઉપલબ્ધ રહે છે?',
+          question: 'મહેમાનો માટે કઈ મુખ્ય સુવિધાઓ ઉપલબ્ધ છે?',
           answer:
-            'હોટેલમાં એર કન્ડીશનીંગ, ફ્રી Wi-Fi, રૂમ સર્વિસ, 24-કલાક રિસેપ્શન, ફેમિલી રૂમ્સ, દૈનિક હાઉસકીપિંગ અને ખુલ્લા ટેરેસની સુવિધા ઉપલબ્ધ છે.',
+            'મહેમાનો માટે Wi-Fi, પાર્કિંગ, રૂમ સર્વિસ, લોન્ડ્રી સેવા, AC/Non-AC રૂમ્સ, ઇનડોર અને ગાર્ડન ડાઇનિંગ, બેન્ક્વેટ અને કોન્ફરન્સ સુવિધાઓ ઉપલબ્ધ છે.',
         },
         {
-          id: 'faq-booking',
-          question: 'રૂમનું ભાડું, ઉપલબ્ધતા અથવા ડાયરેક્ટ બુકિંગ વિશે કેવી રીતે પૂછપરછ કરવી?',
+          id: 'faq-contact',
+          question: 'વ્યવસાયનો સમય અને સીધા ફોન નંબરો શું છે?',
           answer:
-            'તમે અમારા ફ્રન્ટ ડેસ્કને +91 9712810429 પર સીધું WhatsApp કે કૉલ કરી શકો છો, hotel.aaram.kalupur@gmail.com પર ઇમેઇલ મોકલી શકો છો અથવા આ પેજ પરનું બુકિંગ ફોર્મ ભરીને તમારી તારીખો અને રૂમની પસંદગી WhatsApp પર મોકલી શકો છો.',
-        },
-        {
-          id: 'faq-reception',
-          question: 'શું મોડી રાત્રે કે વહેલી સવારે આગમન માટે રિસેપ્શન ખુલ્લું રહે છે?',
-          answer:
-            'હા, Hotel Aaram Kalupur માં 24-કલાક રિસેપ્શન સેવા ઉપલબ્ધ છે. જો તમારી ટ્રેન વહેલી સવારે કે મોડી રાત્રે આવતી હોય, તો કૃપા કરીને મેસેજ કે કૉલ કરતી વખતે તમારા આગમનનો સમય જણાવો જેથી અમારી ટીમ તમને સહાય કરી શકે.',
-        },
-        {
-          id: 'faq-family-group',
-          question: 'શું પરિવારો અને ગ્રુપ મુસાફરો માટે યોગ્ય વ્યવસ્થા ઉપલબ્ધ છે?',
-          answer:
-            'હા, અમારા ફેમિલી રૂમ્સ અને સુવ્યવસ્થિત ડોર્મિટરી ખાસ પરિવારો અને ગ્રુપ રોકાણ માટે અનુકૂળ છે. તમારા ગ્રુપ મુજબ બેડ વ્યવસ્થા અને ઉપલબ્ધતા જાણવા માટે WhatsApp અથવા ફોન દ્વારા સીધો સંપર્ક કરો.',
+            'વ્યવસાયનો સમય 9:00 AM – 10:00 PM છે. તમે મોબાઇલ / WhatsApp +91 98793 00270 અથવા લેન્ડલાઇન 02764 233844 પર સંપર્ક કરી શકો છો.',
         },
       ],
     },
@@ -1051,16 +1446,18 @@ export const translations: Record<LanguageCode, TranslationSchema> = {
     nav: {
       home: 'होम',
       rooms: 'रूम्स',
+      dining: 'डाइनिंग',
+      events: 'इवेंट्स',
       amenities: 'सुविधाएँ',
       gallery: 'गैलरी',
       location: 'लोकेशन',
       contact: 'संपर्क',
+      brandSubline: 'स्टे · वेज डाइनिंग · बैंक्वेट',
       whatsappShort: 'WhatsApp',
       whatsappBooking: 'बुकिंग के लिए WhatsApp',
-      callHotel: 'होटल को कॉल करें',
-      emailUs: 'ईमेल करें',
-      directions: 'दिशा-निर्देश',
-      instagram: 'Instagram',
+      callMobile: 'मोबाइल कॉल',
+      callLandline: 'लैंडलाइन कॉल',
+      directions: 'Google Maps दिशा',
       selectLanguage: 'भाषा चुनें',
       openMenu: 'मेनू खोलें',
       closeMenu: 'मेनू बंद करें',
@@ -1072,54 +1469,55 @@ export const translations: Record<LanguageCode, TranslationSchema> = {
       lightMode: 'लाइट मोड',
     },
     hero: {
-      cityLine: 'कालूपुर · अहमदाबाद, गुजरात',
-      tagline: 'आरामदायक ठहराव. आत्मीय आतिथ्य. सुकून से विश्राम करने की जगह.',
-      subtitle: 'अहमदाबाद के केंद्र में सुविधाजनक और आरामदायक ठहराव का अनुभव करें।',
-      exploreRooms: 'हमारे कमरे देखें',
-      contactBook: 'संपर्क और बुकिंग',
+      cityLine: 'अहमदाबाद–मेहसाणा हाईवे · छत्राल, गुजरात',
+      tagline: 'GJ SH 41 पर आत्मीय आतिथ्य, आरामदायक ठहराव और शुभ आयोजन।',
+      subtitle:
+        'छत्राल में आरामदायक कमरे, शुद्ध शाकाहारी मल्टी-क्विज़ीन रेस्टोरेंट, गार्डन डाइनिंग, वेडिंग बैंक्वेट और कॉर्पोरेट कॉन्फ्रेंस सुविधाएँ।',
+      exploreRooms: 'कमरे और ठहराव देखें',
+      contactBook: 'पूछताछ और बुकिंग',
       scroll: 'नीचे स्क्रॉल करें',
       scrollAria: 'होटल के बारे में अनुभाग पर जाएँ',
-      imageAlt: 'Hotel Aaram Kalupur, अहमदाबाद में स्वच्छ डबल गेस्ट बेडरूम',
+      imageAlt: 'छत्राल, गुजरात में अहमदाबाद–मेहसाणा हाईवे पर अमृत होटल का बाहरी दृश्य',
       defaultWhatsAppMsg:
-        'नमस्ते Hotel Aaram Kalupur, मैं कमरे की उपलब्धता और बुकिंग के बारे में जानकारी लेना चाहता/चाहती हूँ।',
+        'नमस्ते Amrit Hotel, मैं कमरे, डाइनिंग या इवेंट उपलब्धता के बारे में जानकारी लेना चाहता/चाहती हूँ।',
     },
     about: {
-      kicker: 'Hotel Aaram के बारे में',
-      heading: 'अहमदाबाद में आपका आरामदायक ठहराव',
+      kicker: 'अमृत होटल के बारे में',
+      heading: 'अहमदाबाद–मेहसाणा हाईवे पर स्वागतपूर्ण गंतव्य',
       para1:
-        'चाहे आप पारिवारिक समारोह के लिए ट्रेन से आ रहे हों, व्यापारिक कार्य से अहमदाबाद आए हों, या यात्रा के बीच थोड़े समय के लिए ठहरना चाहते हों — Hotel Aaram Kalupur शहर के केंद्र में स्वच्छ, भरोसेमंद और स्वागतपूर्ण ठहराव प्रदान करता है।',
+        'छत्राल में GJ SH 41 पर ओवर ब्रिज के पास सर्वे नं. 788 स्थित AMRIT HOTEL एक ही छत के नीचे आरामदायक आवास, शुद्ध शाकाहारी मल्टी-क्विज़ीन रेस्टोरेंट, खुले गार्डन डाइनिंग और विशाल बैंक्वेट व कॉन्फ्रेंस सुविधाएँ प्रदान करता है।',
       para2:
-        'कालूपुर रेलवे स्टेशन, रिलीफ रोड बाज़ार और अहमदाबाद के ऐतिहासिक क्षेत्रों के निकट स्थित हमारा होटल दैनिक सुविधा और शांत आतिथ्य का संतुलन बनाए रखता है ताकि हर अतिथि को अपनापन महसूस हो।',
-      imageAlt: 'अहमदाबाद में Hotel Aaram Kalupur भवन का बाहरी दृश्य',
-      imageCaption: 'कालूपुर और रिलीफ रोड · अहमदाबाद का केंद्र',
+        'चाहे आप परिवार के साथ हाईवे यात्रा पर हों, छत्राल के व्यावसायिक क्षेत्र में आए हों या किसी समारोह का आयोजन कर रहे हों — हमारी टीम विनम्र और तत्पर सेवा के साथ आपका स्वागत करती है।',
+      imageAlt: 'अमृत होटल, छत्राल का शांत और सुंदर रिसेप्शन लाउंज',
+      imageCaption: 'गेस्ट रिसेप्शन लाउंज · सर्वे नं. 788, छत्राल',
       pillars: [
         {
-          title: 'आत्मीय और विनम्र आतिथ्य',
-          text: 'आपके आगमन और ठहराव को सहज बनाने के लिए तत्पर 24-घंटे रिसेप्शन सेवा।',
+          title: 'आत्मीय अतिथि सत्कार',
+          text: 'हाईवे यात्रियों, परिवारों और कॉर्पोरेट मेहमानों के लिए सहज और विनम्र सेवा।',
         },
         {
-          title: 'रेलवे स्टेशन और शहर की आसान पहुँच',
-          text: 'यात्रा और दर्शनीय स्थलों के लिए कालूपुर और रिलीफ रोड के पास सुविधाजनक स्थान।',
+          title: 'GJ SH 41 पर प्रमुख स्थान',
+          text: 'अहमदाबाद–मेहसाणा हाईवे पर छत्राल ओवर ब्रिज के बिल्कुल पास आसान पहुँच।',
         },
         {
-          title: 'परिवार, एकल यात्रियों और समूहों के लिए',
-          text: 'पारिवारिक यात्राओं, व्यावसायिक कार्यों और छोटे ठहराव के लिए उपयुक्त कमरे।',
+          title: 'इनडोर और गार्डन वेज डाइनिंग',
+          text: 'पंजाबी, गुजराती, साउथ इंडियन, चाइनीज़ और जैन शाकाहारी व्यंजनों का स्वाद।',
         },
         {
-          title: 'पुराने अहमदाबाद में शांत विश्राम स्थल',
-          text: 'जीवंत बाज़ारों और विरासत गलियों की सैर के बाद शांत, स्वच्छ कमरों में आराम करें।',
+          title: 'बैंक्वेट और बिज़नेस कॉन्फ्रेंस',
+          text: 'शादियों, पारिवारिक समारोहों और कॉर्पोरेट बैठकों के लिए समर्पित हॉल।',
         },
       ],
     },
     rooms: {
-      kicker: 'आवास विकल्प',
-      heading: 'हर यात्रा के लिए सुविचारित कमरे',
+      kicker: 'कमरे और ठहराव',
+      heading: 'हर आवश्यकता के लिए आरामदायक कमरे',
       intro:
-        'नीचे हमारी आवास श्रेणियाँ देखें। वर्तमान दरों, उपलब्धता और पसंदीदा बेड व्यवस्था के लिए सीधे हमारे रिसेप्शन से संपर्क करें।',
+        'Non-AC, AC, Deluxe, Super Deluxe और Suite श्रेणियों में से चुनें। वर्तमान उपलब्धता और दरों के लिए सीधे संपर्क करें।',
       viewRoom: 'कमरा देखें',
-      contactForPrice: 'दरों के लिए संपर्क करें',
+      contactForPrice: 'बुकिंग पूछताछ',
       stayHighlights: 'ठहराव की विशेषताएँ',
-      enquireWhatsApp: 'WhatsApp पर पूछताछ करें',
+      enquireWhatsApp: 'WhatsApp पर पूछताछ',
       fillInquiryForm: 'पूछताछ फ़ॉर्म भरें',
       closeModalAria: 'कमरे का विवरण बंद करें',
       viewDetailsAria: 'विवरण देखें:',
@@ -1127,121 +1525,226 @@ export const translations: Record<LanguageCode, TranslationSchema> = {
         bed: 'आरामदायक बिस्तर',
         ac: 'एयर कंडीशनिंग',
         wifi: 'मुफ़्त Wi-Fi',
-        housekeeping: 'दैनिक हाउसकीपिंग',
-        family: 'परिवार के अनुकूल',
-        reception: '24-घंटे रिसेप्शन',
+        housekeeping: 'रूम केयर',
+        family: 'विशाल सुइट',
+        reception: 'अतिथि सहायता',
+        laundry: 'लॉन्ड्री सुविधा',
+        parking: 'पार्किंग',
       },
       items: {
-        'standard-room': {
-          name: 'स्टैंडर्ड रूम',
-          subtitle: 'व्यावहारिक और आरामदायक ठहराव',
+        'non-ac-room': {
+          name: 'Non-AC रूम',
+          subtitle: 'हवादार और व्यावहारिक ठहराव',
           shortDescription:
-            'एकल यात्रियों और संक्षिप्त शहर यात्राओं के लिए आरामदायक बिस्तर, फ्लैट-स्क्रीन टीवी और आवश्यक सुविधाओं वाला स्वच्छ, शांत कमरा।',
+            'ताज़ा बिस्तर, सीलिंग फैन, Wi-Fi और रूम सर्विस के साथ हाईवे और बिज़नेस यात्रियों के लिए स्वच्छ, हवादार कमरा।',
           fullDescription:
-            'कालूपुर और रिलीफ रोड के पास स्वच्छ और शांत ठहराव चाहने वाले मेहमानों के लिए उपयुक्त। ताज़ा सफ़ेद लिनन, पैडेड हेडबोर्ड, फ्लैट-स्क्रीन टीवी और मार्बल फ्लोरिंग की सुविधा। कमरों की विस्तृत जानकारी और दरों की पुष्टि हमारे रिसेप्शन डेस्क से की जा सकती है।',
+            'अहमदाबाद–मेहसाणा हाईवे पर स्वच्छ और आरामदायक विश्राम चाहने वाले मेहमानों के लिए उपयुक्त। ताज़ा लिनन, Wi-Fi, लॉन्ड्री सहायता और नियमित देखभाल की सुविधा। उपलब्धता के लिए सीधे संपर्क करें।',
           highlights: [
-            'ताज़ा लिनन और दैनिक हाउसकीपिंग सेवा',
-            'फ्लैट-स्क्रीन टीवी और वुडन कंसोल शेल्फ़',
-            'चेक-इन के लिए 24-घंटे रिसेप्शन सहायता',
-            'कमरे के विवरण और दरें पूछताछ पर उपलब्ध',
+            'ताज़ा लिनन और आरामदायक बिस्तर',
+            'मुफ़्त Wi-Fi कनेक्टिविटी',
+            'रूम सर्विस और लॉन्ड्री सहायता',
+            'उपलब्धता और दर पूछताछ पर निश्चित',
+          ],
+        },
+        'ac-room': {
+          name: 'AC रूम',
+          subtitle: 'शीतल और शांत आराम',
+          shortDescription:
+            'एयर कंडीशनिंग, फ्लैट-स्क्रीन टीवी, वॉर्डरोब और पार्किंग सुविधा से सुसज्जित AC कमरा।',
+          fullDescription:
+            'छत्राल आने वाले बिज़नेस यात्रियों और परिवारों के लिए अनुकूल एयर-कंडीशन्ड कमरा। Wi-Fi, रूम सर्विस और स्वच्छ आंतरिक सज्जा के साथ सुकूनभरा ठहराव।',
+          highlights: [
+            'प्रभावी स्प्लिट एयर कंडीशनिंग',
+            'वर्क डेस्क, वॉर्डरोब और टीवी',
+            'मुफ़्त Wi-Fi और रूम सर्विस',
+            'मेहमानों के लिए ऑन-साइट पार्किंग',
           ],
         },
         'deluxe-room': {
           name: 'डीलक्स रूम',
-          subtitle: 'शांत गेस्ट विंग और सुकून',
+          subtitle: 'परिष्कृत और आत्मीय ठहराव',
           shortDescription:
-            'रोशन मार्बल कॉरिडोर, आकर्षक आंतरिक सज्जा और समर्पित सेवा के साथ आरामदायक निजी कमरा।',
+            'वुडन फ़र्निशिंग, AC और इनडोर व गार्डन डाइनिंग की आसान पहुँच के साथ आरामदायक डीलक्स रूम।',
           fullDescription:
-            'अहमदाबाद के केंद्र में शांत और स्वागतपूर्ण वातावरण पसंद करने वाले व्यावसायिक और अवकाश यात्रियों के लिए सुविचारित व्यवस्था। आरामदायक बिस्तर, स्वच्छ आधुनिक फ़िनिश और तत्पर रूम सर्विस। उपलब्धता और सीधी बुकिंग दरों के लिए संपर्क करें।',
+            'हाईवे यात्रा या बिज़नेस मीटिंग्स के बाद अतिरिक्त स्थान और शांत आराम चाहने वाले मेहमानों के लिए सुविचारित डीलक्स कमरा। डबल बेड, AC, Wi-Fi, लॉन्ड्री और रूम सर्विस सहित।',
           highlights: [
-            'सुंदर रोशनी वाला शांत गेस्ट विंग',
-            'वॉर्म वुड फ़िनिश और मार्बल फ्लोरिंग',
-            'रूम सर्विस और Wi-Fi सुविधा',
-            'कमरे के विवरण और दरें पूछताछ पर उपलब्ध',
+            'आरामदायक डबल बेड व्यवस्था',
+            'AC और सॉफ्ट बेडसाइड लाइटिंग',
+            'Wi-Fi, लॉन्ड्री और रूम सर्विस',
+            'दरों और उपलब्धता के लिए सीधा संपर्क',
           ],
         },
-        'family-room': {
-          name: 'फैमिली रूम',
-          subtitle: 'परिवार के साथ एक छत के नीचे',
+        'super-deluxe-room': {
+          name: 'सुपर डीलक्स रूम',
+          subtitle: 'उन्नत सज्जा और विशेष आराम',
           shortDescription:
-            'अहमदाबाद आने वाले परिवारों और छोटे समूहों के लिए पर्याप्त जगह वाला कमरा, जहाँ सब साथ आराम से रह सकें।',
+            'अपग्रेडेड इंटीरियर, आरामदायक सीटिंग कॉर्नर और वॉर्म लाइटिंग के साथ लंबे या पारिवारिक ठहराव के लिए उपयुक्त।',
           fullDescription:
-            'आरामदायक डबल बेड के साथ अतिरिक्त सिंगल बेड, फ्लैट-स्क्रीन टीवी और विशाल मार्बल फ्लोर स्पेस वाला फैमिली रूम ताकि माता-पिता और बच्चे सहजता से ठहर सकें। अपने परिवार के लिए बेड व्यवस्था की पुष्टि हेतु WhatsApp या फ़ोन पर संपर्क करें।',
+            'छत्राल में बेहतर आतिथ्य अनुभव के लिए तैयार सुपर डीलक्स रूम। आर्मचेयर सीटिंग नूक, स्टडी कंसोल, AC, Wi-Fi और समर्पित रूम सर्विस से सुसज्जित।',
           highlights: [
-            'परिवार के अनुकूल मल्टी-बेड लेआउट',
-            'फ्लैट-स्क्रीन टीवी और विशाल कमरा',
-            'दैनिक हाउसकीपिंग और विनम्र रिसेप्शन',
-            'बेड व्यवस्था और दर पूछताछ पर निश्चित',
+            'उन्नत फ़र्निशिंग और सीटिंग कॉर्नर',
+            'AC और समर्पित वर्क डेस्क',
+            'रूम सर्विस, Wi-Fi और लॉन्ड्री सहायता',
+            'फ़ोन या WhatsApp से सीधा आरक्षण',
           ],
         },
-        dormitory: {
-          name: 'डॉर्मिटरी',
-          subtitle: 'स्वच्छ और सुव्यवस्थित साझा ठहराव',
+        'suite-room': {
+          name: 'सुइट (Suite)',
+          subtitle: 'अलग लाउंज सहित सिग्नेचर सुइट',
           shortDescription:
-            'बजट यात्रियों, ट्रांज़िट स्टॉप और समूह यात्राओं के लिए स्वच्छ एवं व्यवस्थित मल्टी-बेड आवास।',
+            'किंग बेडरूम और अलग सोफा लाउंज सीटिंग के साथ अमृत होटल का सबसे विशाल और आरामदायक आवास।',
           fullDescription:
-            'कालूपुर के पास स्वच्छ और भरोसेमंद विश्राम स्थल की तलाश कर रहे रेल यात्रियों, एकल यात्रियों और समूहों के लिए आदर्श। व्यवस्थित व्यक्तिगत बेड, ताज़ा सफ़ेद चादरें, रज़ाई और बेड के पास चार्जिंग सॉकेट से सुसज्जित। उपलब्धता और समूह बुकिंग के लिए सीधे संपर्क करें।',
+            'परिवारों, विवाह आयोजकों और कॉर्पोरेट अधिकारियों के लिए पर्याप्त स्थान और आराम प्रदान करने वाला सुइट। किंग बेड, अलग सोफा लाउंज, AC, Wi-Fi, लॉन्ड्री और रूम सर्विस के साथ।',
           highlights: [
-            'स्वच्छ और सुव्यवस्थित मल्टी-बेड व्यवस्था',
-            'बेड के पास सुविधाजनक चार्जिंग सॉकेट',
-            '24-घंटे फ्रंट डेस्क सहायता',
-            'उपलब्धता और बेड दर सीधी पूछताछ पर',
+            'अलग सोफा लाउंज के साथ किंग बेडरूम',
+            'विवाह मेहमानों और एग्ज़ीक्यूटिव स्टे के लिए आदर्श',
+            'AC, Wi-Fi, रूम सर्विस और लॉन्ड्री',
+            'फ़ोन या WhatsApp द्वारा सीधी पूछताछ',
+          ],
+        },
+      },
+    },
+    dining: {
+      kicker: 'रेस्टोरेंट और डाइनिंग अनुभव',
+      heading: 'शुद्ध शाकाहारी मल्टी-क्विज़ीन डाइनिंग',
+      intro:
+        'हमारे इनडोर फैमिली रेस्टोरेंट में आराम से बैठकर या खुले गार्डन डाइनिंग लॉन में परिवार के साथ ताज़ा शाकाहारी व्यंजनों का आनंद लें।',
+      indoorTitle: 'इनडोर फैमिली रेस्टोरेंट',
+      indoorBadge: 'इनडोर डाइनिंग',
+      indoorDescription:
+        'पारिवारिक लंच, कॉर्पोरेट भोजन और सुकूनभरे डिनर के लिए विनम्र टेबल सर्विस वाला आरामदायक इनडोर डाइनिंग हॉल।',
+      pureVegLabel: '100% शुद्ध शाकाहारी रसोई',
+      gardenTitle: 'ओपन-एयर गार्डन डाइनिंग',
+      gardenBadge: 'गार्डन डाइनिंग',
+      gardenDescription:
+        'हरी-भरी लॉन और शाम की मधुर रोशनी के बीच परिवारों और समूहों के रात्रिभोज के लिए ताज़गीभरा खुला गार्डन डाइनिंग वातावरण।',
+      familyFriendlyLabel: 'शांत संध्या वातावरण',
+      cuisineKicker: 'व्यंजन विविधता',
+      cuisineHeading: 'पाँच लोकप्रिय शाकाहारी व्यंजन शैलियाँ',
+      kitchenShowcaseKicker: 'हमारी शुद्ध शाकाहारी रसोई से',
+      kitchenShowcaseHeading: 'सिग्नेचर व्यंजन, थाली और रिफ्रेशमेंट्स',
+      reserveWhatsApp: 'डाइनिंग के लिए WhatsApp',
+      tableInquiryBtn: 'टेबल / ग्रुप डिनर पूछताछ',
+      whatsappMsg: 'नमस्ते Amrit Hotel, मैं रेस्टोरेंट डाइनिंग / टेबल बुकिंग के बारे में पूछताछ करना चाहता/चाहती हूँ।',
+      cuisines: {
+        punjabi: {
+          name: 'पंजाबी',
+          description: 'पनीर विशेष व्यंजन, दाल और ताज़ा तंदूरी रोटी-नान के साथ स्वादिष्ट उत्तर भारतीय शाकाहारी भोजन।',
+        },
+        gujarati: {
+          name: 'गुजराती',
+          description: 'पारंपरिक स्वाद और घर जैसे संतुलन के साथ तैयार संपूर्ण गुजराती भोजन।',
+        },
+        'south-indian': {
+          name: 'साउथ इंडियन',
+          description: 'कुरकुरे डोसा, उत्तपम, इडली, सुगंधित सांभर और ताज़ी चटनियाँ।',
+        },
+        chinese: {
+          name: 'चाइनीज़',
+          description: 'नूडल्स, फ्राइड राइस और मंचूरियन जैसे लोकप्रिय शाकाहारी इंडो-चाइनीज़ व्यंजन।',
+        },
+        jain: {
+          name: 'जैन शाकाहारी',
+          description: 'प्याज़ और लहसुन के बिना विशेष रूप से तैयार शुद्ध जैन शाकाहारी व्यंजन।',
+        },
+      },
+    },
+    events: {
+      kicker: 'बैंक्वेट, इवेंट्स और कॉन्फ्रेंस',
+      heading: 'यादगार समारोह और व्यावसायिक बैठकें',
+      intro:
+        'विवाह समारोह और पारिवारिक उत्सवों से लेकर छत्राल क्षेत्र की कॉर्पोरेट बैठकों तक — अमृत होटल हर आयोजन के लिए समर्पित स्थल और सेवाएँ प्रदान करता है।',
+      enquireWhatsApp: 'WhatsApp पर पूछताछ',
+      bookInquiryBtn: 'इवेंट विवरण पूछें',
+      whatsappSuffix: 'मैं हॉल की उपलब्धता और व्यवस्था के बारे में जानकारी लेना चाहता/चाहती हूँ।',
+      spaces: {
+        banquet: {
+          title: 'बैंक्वेट और इवेंट्स',
+          subtitle: 'विवाह और शुभ समारोह',
+          description:
+            'विवाह कार्यक्रम, सगाई, रिसेप्शन और पारिवारिक समारोहों के लिए शुद्ध शाकाहारी कैटरिंग और अतिथि कमरों के सहयोग सहित सुंदर बैंक्वेट हॉल।',
+          features: [
+            'विवाह समारोह, रिसेप्शन और पारिवारिक उत्सव',
+            'मल्टी-क्विज़ीन शुद्ध शाकाहारी कैटरिंग व्यवस्था',
+            'बाहरी मेहमानों के लिए आरामदायक ठहराव कमरे',
+            'हाईवे पर आसान पहुँच और ऑन-साइट पार्किंग',
+          ],
+        },
+        celebration: {
+          title: 'सेलिब्रेशन और पार्टी हॉल',
+          subtitle: 'जन्मदिन, सालगिरह और पारिवारिक उत्सव',
+          description:
+            'जन्मदिन, सालगिरह, बेबी शॉवर और पारिवारिक मिलन समारोहों के लिए आरामदायक राउंड-टेबल व्यवस्था वाला वातानुकूलित पार्टी हॉल।',
+          features: [
+            'जन्मदिन, सालगिरह और पारिवारिक समारोहों के लिए उपयुक्त',
+            'अनुकूलित स्टेज बैकड्रॉप व सजावट सुविधा',
+            'समूह भोजन और स्नैक्स के ताज़ा मेनू',
+            'पूरे कार्यक्रम के दौरान समर्पित सेवा टीम',
+          ],
+        },
+        conference: {
+          title: 'कॉन्फ्रेंस और मीटिंग्स',
+          subtitle: 'कॉर्पोरेट और बिज़नेस आयोजन',
+          description:
+            'छत्राल और मेहसाणा हाईवे के औद्योगिक व कॉर्पोरेट समुदाय की बैठकों, सेमिनारों और बिज़नेस लंच के लिए उपयुक्त कॉन्फ्रेंस हॉल।',
+          features: [
+            'कॉर्पोरेट मीटिंग्स और सेमिनार के लिए व्यवस्थित बैठक',
+            'Wi-Fi कनेक्टिविटी और प्रेजेंटेशन सेटअप',
+            'जलपान और वर्किंग लंच की व्यवस्था',
+            'छत्राल ओवर ब्रिज के पास सुगम आगमन',
           ],
         },
       },
     },
     amenities: {
       kicker: 'होटल सुविधाएँ',
-      heading: 'आवश्यक सुविधाएँ, सुविचारित व्यवस्था',
+      heading: 'हर अतिथि के लिए व्यावहारिक सुविधाएँ',
       subtitle:
-        'Hotel Aaram Kalupur में हर ठहराव को विश्राम, कनेक्टिविटी और निश्चिंतता के लिए व्यावहारिक सुविधाओं का सहयोग मिलता है।',
+        'अमृत होटल में हर ठहराव, भोजन और आयोजन को सुविधाजनक बनाने के लिए आवश्यक सेवाएँ उपलब्ध हैं।',
       items: {
-        'air-conditioning': {
-          title: 'एयर कंडीशनिंग',
-          description:
-            'अहमदाबाद के गर्म दिनों में भी आरामदायक विश्राम के लिए ठंडा और नियंत्रित वातावरण।',
-        },
         'free-wifi': {
           title: 'मुफ़्त Wi-Fi',
-          description:
-            'परिवार और यात्रा योजनाओं से जुड़े रहने के लिए निःशुल्क वायरलेस इंटरनेट सुविधा।',
+          description: 'कमरों, डाइनिंग हॉल और कॉन्फ्रेंस क्षेत्र में वायरलेस इंटरनेट कनेक्टिविटी।',
+        },
+        parking: {
+          title: 'विशाल पार्किंग',
+          description: 'अहमदाबाद–मेहसाणा हाईवे से सीधे जुड़ी सुविधाजनक ऑन-साइट वाहन पार्किंग।',
         },
         'room-service': {
           title: 'रूम सर्विस',
-          description:
-            'सुविधाजनक और सहज ठहराव के लिए कमरे में विनम्र और त्वरित सहायता उपलब्ध है।',
+          description: 'कमरे में विनम्र सहायता और ताज़ा शाकाहारी भोजन सेवा।',
         },
-        'reception-24h': {
-          title: '24-घंटे रिसेप्शन',
-          description:
-            'सुबह की शुरुआती ट्रेन हो या देर रात का आगमन — 24 घंटे स्वागत के लिए तत्पर फ्रंट डेस्क।',
+        laundry: {
+          title: 'लॉन्ड्री सेवा',
+          description: 'व्यावसायिक या पारिवारिक ठहराव के दौरान कपड़ों की देखभाल के लिए लॉन्ड्री सहायता।',
         },
-        'family-rooms': {
-          title: 'फैमिली रूम्स',
-          description:
-            'साथ यात्रा करने वाले परिवारों के आराम के लिए उपयुक्त और विशाल आवास विकल्प।',
+        'air-conditioning': {
+          title: 'AC और Non-AC कमरे',
+          description: 'आपकी आवश्यकता के अनुसार AC कमरे, सुइट और Non-AC आवास विकल्प।',
         },
-        'daily-housekeeping': {
-          title: 'दैनिक हाउसकीपिंग',
-          description:
-            'आपके पूरे ठहराव के दौरान कमरे को ताज़ा, स्वच्छ और सुव्यवस्थित रखने के लिए नियमित देखभाल।',
+        'veg-dining': {
+          title: 'इनडोर और गार्डन डाइनिंग',
+          description: 'इनडोर रेस्टोरेंट और खुले गार्डन लॉन में शुद्ध शाकाहारी भोजन।',
         },
-        terrace: {
-          title: 'टेरेस',
-          description:
-            'जीवंत शहर के ऊपर शाम की ताज़ी हवा और शांत पलों का आनंद लेने के लिए खुली छत।',
+        'banquet-events': {
+          title: 'बैंक्वेट और इवेंट्स',
+          description: 'विवाह, रिसेप्शन और पारिवारिक समारोहों के लिए विशाल बैंक्वेट सुविधा।',
+        },
+        'conference-meetings': {
+          title: 'कॉन्फ्रेंस सुविधाएँ',
+          description: 'कॉर्पोरेट मीटिंग्स, प्रशिक्षण सत्र और बिज़नेस कॉन्फ्रेंस के लिए समर्पित स्थल।',
         },
       },
     },
     gallery: {
       kicker: 'फ़ोटो गैलरी',
-      heading: 'Hotel Aaram Kalupur की झलक',
+      heading: 'अमृत होटल की झलक',
       filterAria: 'फ़ोटो गैलरी फ़िल्टर करें',
       filters: {
         All: 'सभी',
-        Rooms: 'रूम्स',
-        Interiors: 'आंतरिक दृश्य',
-        'Bath & Facilities': 'वॉशरूम और सुविधाएँ',
+        'Hotel & Rooms': 'होटल और कमरे',
+        'Dining & Cuisine': 'डाइनिंग और भोजन',
+        'Events & Garden': 'इवेंट्स और गार्डन',
       },
       openPhotoAria: 'फ़ुलस्क्रीन गैलरी में खोलें:',
       prevPhoto: 'पिछली तस्वीर',
@@ -1250,212 +1753,280 @@ export const translations: Record<LanguageCode, TranslationSchema> = {
       nextShort: 'अगला',
       closeLightboxAria: 'फ़ोटो गैलरी बंद करें',
       items: {
-        'gal-double': {
-          title: 'डबल गेस्ट रूम',
-          caption:
-            'उज्ज्वल मार्बल फ्लोर वाले कमरे में ताज़ा सफ़ेद कॉटन बिस्तर, पैडेड हेडबोर्ड और फ्लैट-स्क्रीन टीवी।',
+        'gal-main-exterior': {
+          title: 'अमृत होटल मुख्य प्रांगण',
+          caption: 'प्रवेश पोर्टिको, हरियाली और विशाल पार्किंग सहित अमृत होटल का बाहरी दृश्य।',
+        },
+        'gal-grand-facade': {
+          title: 'द ग्रैंड अमृत ग्लास फ़साड',
+          caption: 'आधुनिक ब्लू-ग्लास बाहरी वास्तुकला और स्वागतपूर्ण ड्राइव-वे।',
+        },
+        'gal-night-facade': {
+          title: 'रात्रि रोशनी में होटल दृश्य',
+          caption: 'शाम की सजावटी रोशनी में चमकता अमृत होटल का बाहरी स्वरूप।',
+        },
+        'gal-grand-entrance': {
+          title: 'द ग्रैंड अमृत मुख्य प्रवेश',
+          caption: 'समारोहों और अतिथियों के स्वागत के लिए भव्य ग्लास प्रवेश द्वार।',
+        },
+        'gal-reception-lounge': {
+          title: 'गेस्ट रिसेप्शन लाउंज',
+          caption: 'क्रिस्टल झूमर और आरामदायक सोफा सीटिंग वाला स्वागत लाउंज।',
         },
         'gal-corridor': {
-          title: 'गेस्ट विंग और रूम 101',
-          caption:
-            'वॉलनट-फ़िनिश कमरे के दरवाज़े और बैकलिट Hotel Aaram जाली पैनल।',
+          title: 'स्टारलाइट गेस्ट कॉरिडोर',
+          caption: 'पॉलिश किए गए मार्बल और रोशनीयुक्त छत वाला अतिथि तल गलियारा।',
         },
-        'gal-exterior': {
-          title: 'Hotel Aaram बाहरी दृश्य',
-          caption:
-            'अहमदाबाद के कालूपुर क्षेत्र में मुख्य सड़क पर स्पष्ट दिखाई देने वाला Hotel Aaram साइनबोर्ड।',
+        'gal-ac-room': {
+          title: 'AC गेस्ट रूम',
+          caption: 'वुडन टीवी पैनल, स्प्लिट AC और टी-केटल सुविधा वाला आरामदायक कमरा।',
         },
-        'gal-family': {
-          title: 'विशाल फैमिली रूम',
-          caption:
-            'परिवारों और साथियों के लिए डबल और सिंगल बेड की पर्याप्त जगह वाली व्यवस्था।',
+        'gal-deluxe-room': {
+          title: 'डीलक्स किंग रूम',
+          caption: 'सोफा सीटिंग, वर्क डेस्क और पैडेड हेडबोर्ड के साथ विशाल कमरा।',
         },
-        'gal-washrooms': {
-          title: 'स्वच्छ वॉशरूम सुविधाएँ',
-          caption:
-            'सुव्यवस्थित मार्बल-टाइल शॉवर, इंडियन और वेस्टर्न टॉयलेट तथा वॉशबेसिन क्षेत्र।',
+        'gal-suite-bright': {
+          title: 'सिग्नेचर राउंड-बेड सुइट',
+          caption: 'स्टारी डोम सीलिंग और अलग लाउंज सोफा वाला लक्ज़री सुइट।',
         },
-        'gal-dorm': {
-          title: 'मल्टी-बेड डॉर्मिटरी विंग',
-          caption:
-            'ताज़ा चादरों, साइड टेबल और बेड के पास चार्जिंग पॉइंट्स के साथ सुव्यवस्थित सिंगल एवं साझा बेड।',
+        'gal-suite-evening': {
+          title: 'रॉयल सुइट — संध्या सज्जा',
+          caption: 'राउंड-बेड थीम सुइट में मधुर संध्याकालीन प्रकाश व्यवस्था।',
+        },
+        'gal-restaurant': {
+          title: 'शुद्ध शाकाहारी फैमिली रेस्टोरेंट',
+          caption: 'पंजाबी, गुजराती, साउथ इंडियन, चाइनीज़ और जैन भोजन परोसने वाला विशाल डाइनिंग हॉल।',
+        },
+        'gal-food-thali': {
+          title: 'स्पेशल प्योर वेज थाली',
+          caption: 'रोटी, सब्ज़ी, दाल, मिठाई, चावल, पापड़, रायता और छाछ से सजी संपूर्ण थाली।',
+        },
+        'gal-food-kulcha': {
+          title: 'पंजाबी कुल्चा और पनीर',
+          caption: 'तंदूरी तिल कुल्चा, स्वादिष्ट पनीर ग्रेवी और ठंडी छाछ।',
+        },
+        'gal-food-paneer': {
+          title: 'सिग्नेचर पनीर मसाला',
+          caption: 'कद्दूकस किए पनीर और ताज़ा धनिये से सजा स्वादिष्ट पनीर व्यंजन।',
+        },
+        'gal-food-palak': {
+          title: 'हरा भरा पालक कड़ाही',
+          caption: 'गरमागरम कड़ाही में परोसा गया मसालेदार पालक और सब्ज़ी व्यंजन।',
+        },
+        'gal-food-tiranga': {
+          title: 'ड्युअल-ग्रेवी स्पेशल पनीर',
+          caption: 'क्रीमी टच के साथ लाल और हरी दो ग्रेवी वाली खास पनीर डिश।',
+        },
+        'gal-food-pulao': {
+          title: 'सुगंधित वेज पुलाव',
+          caption: 'ताज़ी सब्ज़ियों और पनीर से सजा खिले हुए बासमती चावल का पुलाव।',
+        },
+        'gal-food-papad': {
+          title: 'क्रिस्पी मसाला पापड़',
+          caption: 'ताज़ा कटे टमाटर, खीरा और प्याज़ से सजा चटपटा मसाला पापड़।',
+        },
+        'gal-food-sandwich': {
+          title: 'ग्रिल्ड वेज क्लब सैंडविच',
+          caption: 'सुनहरा टोस्टेड वेजिटेबल और चीज़ ग्रिल्ड सैंडविच।',
+        },
+        'gal-food-lassi': {
+          title: 'ड्राई-फ्रूट रोज़ लस्सी',
+          caption: 'काजू, किशमिश और गुलाब सिरप से सजी मलाईदार मीठी लस्सी।',
+        },
+        'gal-food-mocktail': {
+          title: 'ब्लू लगून मॉकटेल',
+          caption: 'नींबू और चेरी गार्निश के साथ ताज़गीभरा ठंडा ब्लू लगून पेय।',
+        },
+        'gal-garden-sign': {
+          title: 'I ❤️ Gujarat गार्डन लॉन',
+          caption: 'शाम की रोशनी और फूलों से सजी हरियाली वाला खूबसूरत गार्डन लॉन।',
+        },
+        'gal-wedding-entrance': {
+          title: 'विवाह एवं मंडप प्रवेश द्वार',
+          caption: 'विवाह, मंडप और मेहंदी समारोहों के लिए फूलों व लाल पर्दों से सजा भव्य द्वार।',
+        },
+        'gal-banquet': {
+          title: 'ग्रैंड बैंक्वेट और वेडिंग हॉल',
+          caption: 'झूमर प्रकाश, मंच और राउंड-टेबल व्यवस्था वाला विशाल बैंक्वेट हॉल।',
+        },
+        'gal-celebration-hall': {
+          title: 'सेलिब्रेशन और पार्टी हॉल',
+          caption: 'जन्मदिन, सालगिरह और पारिवारिक समारोहों के लिए सुसज्जित पार्टी हॉल।',
         },
       },
     },
     location: {
       kicker: 'लोकेशन और कनेक्टिविटी',
-      heading: 'शहर के क़रीब ठहरें',
+      heading: 'GJ SH 41, छत्राल पर सुविधाजनक स्थान',
       subtitle:
-        'कालूपुर और रिलीफ रोड के सुगम क्षेत्र में स्थित Hotel Aaram Kalupur अहमदाबाद के मुख्य रेलवे स्टेशन और ऐतिहासिक केंद्रों के बेहद क़रीब है।',
-      mapBadge: 'कालूपुर · रिलीफ रोड क्षेत्र, अहमदाबाद',
+        'सर्वे नं. 788, ओवर ब्रिज के पास, अहमदाबाद–मेहसाणा हाईवे (GJ SH 41) — हाईवे यात्रियों, कॉर्पोरेट मेहमानों और समारोहों के लिए आसान पहुँच।',
+      mapBadge: 'सर्वे नं. 788 · GJ SH 41, छत्राल',
       zoomInAria: 'मैप ज़ूम इन करें',
       zoomOutAria: 'मैप ज़ूम आउट करें',
       resetMapAria: 'मैप रीसेट करें',
-      interactivePinLabel: 'इंटरैक्टिव स्थान पिन',
+      interactivePinLabel: 'हाईवे कॉरिडोर पिन',
       openMaps: 'Maps खोलें',
-      nearbyTitle: 'नज़दीकी स्टेशन और शहर के आकर्षण',
+      nearbyTitle: 'हाईवे और प्रमुख स्थल',
       getDirectionsMaps: 'Google Maps पर दिशा पाएँ',
-      hotelPinShort: 'Hotel Aaram',
+      hotelPinShort: 'अमृत होटल',
       categories: {
         Hotel: 'होटल',
-        Transit: 'यातायात',
-        'Heritage & Market': 'विरासत और बाज़ार',
+        'Highway & Transit': 'हाईवे और मार्ग',
+        'Regional Hub': 'औद्योगिक क्षेत्र',
       },
       landmarks: {
-        'hotel-aaram': {
-          name: 'Hotel Aaram Kalupur',
-          note: 'कालूपुर / रिलीफ रोड क्षेत्र, अहमदाबाद में स्थित।',
+        'amrit-hotel': {
+          name: 'अमृत होटल (Amrit Hotel)',
+          note: 'सर्वे नं. 788, ओवर ब्रिज के पास, अहमदाबाद–मेहसाणा हाईवे, GJ SH 41, छत्राल 382740।',
         },
-        'kalupur-station': {
-          name: 'अहमदाबाद जंक्शन (कालूपुर रेलवे स्टेशन)',
-          note: 'अहमदाबाद को गुजरात और पूरे भारत से जोड़ने वाला प्रमुख रेलवे जंक्शन।',
+        'over-bridge': {
+          name: 'छत्राल ओवर ब्रिज (GJ SH 41)',
+          note: 'अहमदाबाद–मेहसाणा स्टेट हाईवे पर होटल के ठीक पास स्थित प्रमुख लैंडमार्क।',
         },
-        'relief-road': {
-          name: 'रिलीफ रोड कमर्शियल कॉरिडोर',
-          note: 'पास ही स्थित प्रसिद्ध शॉपिंग, इलेक्ट्रॉनिक्स और स्थानीय खान-पान का बाज़ार।',
+        'chhatral-gidc': {
+          name: 'छत्राल औद्योगिक एवं व्यावसायिक क्षेत्र',
+          note: 'कॉर्पोरेट और व्यापारिक आगंतुकों के लिए प्रमुख क्षेत्रीय केंद्र।',
         },
-        'jhulta-minar': {
-          name: 'सीदी बशीर मस्जिद (झूलता मीनार)',
-          note: 'कालूपुर क्षेत्र की ऐतिहासिक स्थापत्य धरोहर।',
+        'mehsana-corridor': {
+          name: 'मेहसाणा हाईवे कॉरिडोर (उत्तर)',
+          note: 'कलोल, मेहसाणा और उत्तर गुजरात की ओर सीधा राज्य मार्ग।',
         },
-        'teen-darwaza': {
-          name: 'तीन दरवाज़ा और मानेक चौक',
-          note: 'पुराने शहर का ऐतिहासिक प्रवेश द्वार और शाम के स्ट्रीट फूड के लिए प्रसिद्ध चौक।',
-        },
-        sabarmati: {
-          name: 'साबरमती रिवरफ्रंट',
-          note: 'शहर के मध्य में स्थित सुंदर सैरगाह और दर्शनीय स्थल।',
+        'ahmedabad-corridor': {
+          name: 'अहमदाबाद हाईवे मार्ग (दक्षिण)',
+          note: 'अडालज और अहमदाबाद की ओर दक्षिण दिशा में सुगम संपर्क।',
         },
       },
     },
     contact: {
-      kicker: 'संपर्क और सीधी बुकिंग',
-      heading: 'आपका ठहराव यहीं से शुरू होता है',
+      kicker: 'लोकेशन और संपर्क',
+      heading: 'अपने ठहराव, भोजन या समारोह की योजना बनाएँ',
       subtitle:
-        'कमरे की उपलब्धता, पारिवारिक बुकिंग या मार्ग की जानकारी के लिए सीधे हमारे फ्रंट डेस्क से जुड़ें। बिना किसी अतिरिक्त शुल्क के सीधे WhatsApp पर अपनी पूछताछ भेजें।',
-      whatsappBookingBtn: 'बुकिंग के लिए WhatsApp करें',
-      callHotelBtn: 'होटल को कॉल करें',
-      emailHotelBtn: 'होटल को ईमेल करें',
-      getDirectionsBtn: 'दिशा-निर्देश पाएँ',
-      instagramBtn: 'Instagram',
-      phoneWhatsappLabel: 'फ़ोन और WhatsApp',
-      emailLabel: 'ईमेल',
-      frontDeskHoursLabel: 'फ्रंट डेस्क समय',
-      frontDeskHoursValue: '24 घंटे खुला',
-      locationLabel: 'स्थान',
-      locationValue: 'कालूपुर / रिलीफ रोड, अहमदाबाद',
-      formHeading: 'बुकिंग पूछताछ भेजें',
+        'कमरा बुकिंग, रेस्टोरेंट टेबल, विवाह बैंक्वेट या कॉन्फ्रेंस पूछताछ के लिए मोबाइल, लैंडलाइन या WhatsApp द्वारा सीधे अमृत होटल से जुड़ें।',
+      whatsappBookingBtn: 'WhatsApp +91 98793 00270',
+      callMobileBtn: 'मोबाइल: +91 98793 00270',
+      callLandlineBtn: 'लैंडलाइन: 02764 233844',
+      getDirectionsBtn: 'Google Maps पर दिशा पाएँ',
+      phoneWhatsappLabel: 'मोबाइल और WhatsApp',
+      landlineLabel: 'लैंडलाइन',
+      frontDeskHoursLabel: 'कार्य समय',
+      frontDeskHoursValue: '9:00 AM – 10:00 PM',
+      locationLabel: 'पता',
+      locationValue: 'सर्वे नं. 788, ओवर ब्रिज के पास, GJ SH 41, छत्राल, गुजरात 382740',
+      formHeading: 'पूछताछ भेजें',
       formSubtitle:
-        'फ़ॉर्मेट किया गया WhatsApp बुकिंग संदेश तैयार करने के लिए नीचे अपने ठहराव का विवरण भरें।',
-      guestNameLabel: 'अतिथि का नाम *',
+        'अमृत होटल के लिए फ़ॉर्मेट किया गया WhatsApp संदेश तैयार करने हेतु नीचे विवरण भरें।',
+      guestNameLabel: 'अतिथि / आयोजक का नाम *',
       guestNamePlaceholder: 'आपका पूरा नाम',
       phoneLabel: 'फ़ोन नंबर *',
       phonePlaceholder: '+91 98XXX XXXXX',
-      checkInLabel: 'चेक-इन तिथि *',
-      checkOutLabel: 'चेक-आउट तिथि *',
+      checkInLabel: 'चेक-इन / कार्यक्रम तिथि *',
+      checkOutLabel: 'चेक-आउट / समाप्ति तिथि *',
       guestsLabel: 'अतिथियों की संख्या',
       guestOptions: [
         { value: '1 अतिथि', label: '1 अतिथि' },
         { value: '2 अतिथि', label: '2 अतिथि' },
-        { value: '3 अतिथि', label: '3 अतिथि' },
-        { value: '4 अतिथि', label: '4 अतिथि' },
-        { value: '5+ अतिथि (परिवार / समूह)', label: '5+ अतिथि (परिवार / समूह)' },
+        { value: '3–4 अतिथि (परिवार)', label: '3–4 अतिथि (परिवार)' },
+        { value: '5–10 अतिथि (समूह / डाइनिंग)', label: '5–10 अतिथि (समूह / डाइनिंग)' },
+        { value: 'बैंक्वेट / कॉन्फ्रेंस इवेंट', label: 'बैंक्वेट / कॉन्फ्रेंस इवेंट' },
       ],
-      roomPreferenceLabel: 'कमरे की पसंद',
-      messageLabel: 'संदेश / विशेष अनुरोध',
-      messagePlaceholder: 'आगमन का समय, अतिरिक्त बेड की आवश्यकता या अन्य प्रश्न...',
+      roomPreferenceLabel: 'कमरा / स्थल की पसंद',
+      specialPreferences: {
+        dining: 'रेस्टोरेंट / गार्डन डाइनिंग टेबल',
+        banquet: 'बैंक्वेट और विवाह समारोह',
+        conference: 'कॉन्फ्रेंस और कॉर्पोरेट मीटिंग',
+      },
+      messageLabel: 'संदेश / विवरण',
+      messagePlaceholder: 'कमरे की पसंद, भोजन या कार्यक्रम का विवरण लिखें...',
       submitBtn: 'WhatsApp पूछताछ तैयार करें',
       errors: {
         nameRequired: 'कृपया अपना पूरा नाम दर्ज करें।',
         phoneInvalid: 'कृपया एक मान्य संपर्क फ़ोन नंबर दर्ज करें।',
-        datesRequired: 'कृपया चेक-इन और चेक-आउट दोनों तिथियाँ चुनें।',
-        checkOutBeforeCheckIn: 'चेक-आउट तिथि चेक-इन तिथि से पहले नहीं हो सकती।',
+        datesRequired: 'कृपया प्रारंभ और समाप्ति दोनों तिथियाँ चुनें।',
+        checkOutBeforeCheckIn: 'समाप्ति तिथि प्रारंभ तिथि से पहले नहीं हो सकती।',
       },
-      inquiryReadyTitle: 'आपका WhatsApp बुकिंग संदेश तैयार है',
+      inquiryReadyTitle: 'आपका Amrit Hotel WhatsApp संदेश तैयार है',
       sendViaWhatsApp: 'WhatsApp से भेजें',
-      sendViaEmail: 'ईमेल से भेजें',
       copyText: 'टेक्स्ट कॉपी करें',
       copiedText: 'कॉपी हो गया',
-      inquiryGreeting: 'नमस्ते Hotel Aaram Kalupur,',
-      inquiryIntro: 'मैं कमरा बुकिंग के बारे में पूछताछ करना चाहता/चाहती हूँ:',
+      inquiryGreeting: 'नमस्ते Amrit Hotel (छत्राल),',
+      inquiryIntro: 'मैं निम्नलिखित विषय में पूछताछ करना चाहता/चाहती हूँ:',
       inquiryFields: {
-        guestName: 'अतिथि का नाम',
+        guestName: 'नाम',
         phone: 'फ़ोन नंबर',
-        checkIn: 'चेक-इन तिथि',
-        checkOut: 'चेक-आउट तिथि',
-        guests: 'अतिथियों की संख्या',
-        roomPreference: 'कमरे की पसंद',
-        message: 'संदेश',
+        checkIn: 'प्रारंभ / चेक-इन तिथि',
+        checkOut: 'समाप्ति / चेक-आउट तिथि',
+        guests: 'अतिथि',
+        roomPreference: 'पसंद',
+        message: 'विवरण',
       },
-      inquiryClosing: 'कृपया उपलब्धता और कमरे की दर की पुष्टि करें। धन्यवाद।',
-      emailSubjectPrefix: 'कमरा बुकिंग पूछताछ',
+      inquiryClosing: 'कृपया उपलब्धता और विवरण की पुष्टि करें। धन्यवाद।',
       quickWhatsAppMsg:
-        'नमस्ते Hotel Aaram Kalupur, मैं कमरा बुक करने के बारे में पूछताछ करना चाहता/चाहती हूँ।',
+        'नमस्ते Amrit Hotel, मैं कमरे, डाइनिंग या इवेंट उपलब्धता के बारे में जानकारी लेना चाहता/चाहती हूँ।',
     },
     footer: {
       tagline:
-        'आरामदायक ठहराव. आत्मीय आतिथ्य. अहमदाबाद के कालूपुर में सुकून से विश्राम करने की जगह।',
-      address: 'कालूपुर / रिलीफ रोड क्षेत्र के पास · कालूपुर, अहमदाबाद, गुजरात, भारत',
+        'अहमदाबाद–मेहसाणा हाईवे पर आरामदायक ठहराव, शुद्ध शाकाहारी मल्टी-क्विज़ीन डाइनिंग, गार्डन संध्या और बैंक्वेट व कॉन्फ्रेंस सुविधाएँ।',
+      address:
+        'सर्वे नं. 788, ओवर ब्रिज के पास, अहमदाबाद–मेहसाणा हाईवे, GJ SH 41, छत्राल, गुजरात 382740, भारत',
       quickLinksTitle: 'त्वरित लिंक',
       connectTitle: 'संपर्क और पता',
-      whatsappContact: 'WhatsApp संपर्क',
-      callAction: 'कॉल',
-      emailAction: 'ईमेल',
+      whatsappContact: 'WhatsApp +91 98793 00270',
+      callMobileAction: 'मोबाइल कॉल',
+      callLandlineAction: 'लैंडलाइन कॉल',
       googleMapsLocation: 'Google Maps लोकेशन',
-      instagramLabel: 'Instagram',
       rightsReserved: 'सर्वाधिकार सुरक्षित।',
-      countryLine: 'अहमदाबाद, गुजरात, भारत',
+      countryLine: 'छत्राल, गुजरात 382740, भारत',
     },
     floatingWhatsApp: {
       label: 'WhatsApp करें',
-      ariaLabel: 'Hotel Aaram Kalupur से WhatsApp पर चैट करें',
+      ariaLabel: 'Amrit Hotel से WhatsApp पर चैट करें',
     },
     faq: {
       kicker: 'अक्सर पूछे जाने वाले प्रश्न',
-      heading: 'ठहराव से पहले उपयोगी जानकारी',
+      heading: 'आगमन से पहले उपयोगी जानकारी',
       subtitle:
-        'कालूपुर में हमारे स्थान, कमरे की श्रेणियों, सुविधाओं और फ्रंट डेस्क से सीधे संपर्क करने से जुड़े सामान्य प्रश्नों के उत्तर यहाँ देखें।',
+        'अमृत होटल का स्थान, कमरों के प्रकार, शुद्ध शाकाहारी भोजन, बैंक्वेट व कॉन्फ्रेंस सुविधाएँ और संपर्क नंबरों से जुड़े त्वरित उत्तर।',
       expandAll: 'सभी खोलें',
       collapseAll: 'सभी बंद करें',
       quickNavLabel: 'सवाल-जवाब (FAQ)',
-      stillHaveQuestions: 'यात्रा से जुड़ा कोई अन्य प्रश्न है?',
+      stillHaveQuestions: 'ठहराव, भोजन या समारोह के बारे में कुछ पूछना चाहते हैं?',
       chatWhatsAppBtn: 'WhatsApp पर पूछें',
       items: [
         {
           id: 'faq-location',
-          question: 'अहमदाबाद में Hotel Aaram Kalupur कहाँ स्थित है?',
+          question: 'अमृत होटल कहाँ स्थित है?',
           answer:
-            'Hotel Aaram Kalupur गुजरात के अहमदाबाद में कालूपुर / रिलीफ रोड क्षेत्र में स्थित है, जो अहमदाबाद जंक्शन (कालूपुर रेलवे स्टेशन), स्थानीय बाज़ारों और ऐतिहासिक स्थलों के निकट है। आप लोकेशन अनुभाग से Google Maps के माध्यम से सटीक दिशा-निर्देश देख सकते हैं।',
+            'अमृत होटल सर्वे नं. 788, ओवर ब्रिज के पास, अहमदाबाद–मेहसाणा हाईवे, GJ SH 41, छत्राल, गुजरात 382740, भारत में स्थित है। आप लोकेशन या संपर्क अनुभाग से सीधे Google Maps दिशा देख सकते हैं।',
         },
         {
           id: 'faq-rooms',
-          question: 'Hotel Aaram Kalupur में किस प्रकार के कमरे उपलब्ध हैं?',
+          question: 'अमृत होटल में कौन-कौन से कमरे उपलब्ध हैं?',
           answer:
-            'यहाँ चार आवास श्रेणियाँ उपलब्ध हैं: स्टैंडर्ड रूम, डीलक्स रूम, फैमिली रूम और डॉर्मिटरी। आप अकेले यात्रा कर रहे हों, व्यावसायिक दौरे पर हों, या परिवार व समूह के साथ ठहरना चाहते हों — उपयुक्त विकल्प की पुष्टि के लिए रिसेप्शन से संपर्क कर सकते हैं।',
+            'होटल में पाँच श्रेणियाँ उपलब्ध हैं: Non-AC रूम, AC रूम, डीलक्स रूम, सुपर डीलक्स रूम और सुइट। उपलब्धता और दरों के लिए +91 98793 00270 या 02764 233844 पर संपर्क करें।',
+        },
+        {
+          id: 'faq-dining',
+          question: 'रेस्टोरेंट में किस प्रकार का भोजन उपलब्ध है?',
+          answer:
+            'हमारा शुद्ध शाकाहारी रेस्टोरेंट पंजाबी, गुजराती, साउथ इंडियन, चाइनीज़ और जैन शाकाहारी भोजन परोसता है, जो इनडोर फैमिली रेस्टोरेंट और ओपन-एयर गार्डन डाइनिंग दोनों में उपलब्ध है।',
+        },
+        {
+          id: 'faq-events',
+          question: 'क्या यहाँ विवाह, बैंक्वेट या कॉर्पोरेट मीटिंग का आयोजन किया जा सकता है?',
+          answer:
+            'जी हाँ, अमृत होटल में शादियों और उत्सवों के लिए बैंक्वेट एवं इवेंट्स हॉल तथा व्यावसायिक बैठकों के लिए कॉन्फ्रेंस सुविधा उपलब्ध है।',
         },
         {
           id: 'faq-amenities',
-          question: 'ठहराव के दौरान कौन-सी सुविधाएँ मिलती हैं?',
+          question: 'अतिथियों के लिए कौन-सी मुख्य सुविधाएँ मिलती हैं?',
           answer:
-            'होटल में एयर कंडीशनिंग, मुफ़्त Wi-Fi, रूम सर्विस, 24-घंटे रिसेप्शन, फैमिली रूम्स, दैनिक हाउसकीपिंग और खुली टेरेस की सुविधा उपलब्ध है।',
+            'अमृत होटल में मुफ़्त Wi-Fi, पार्किंग, रूम सर्विस, लॉन्ड्री सेवा, AC/Non-AC कमरे, इनडोर व गार्डन डाइनिंग, बैंक्वेट और कॉन्फ्रेंस सुविधाएँ उपलब्ध हैं।',
         },
         {
-          id: 'faq-booking',
-          question: 'कमरे की दर, उपलब्धता या सीधी बुकिंग के लिए संपर्क कैसे करें?',
+          id: 'faq-contact',
+          question: 'व्यावसायिक समय और सीधे संपर्क नंबर क्या हैं?',
           answer:
-            'आप हमारे फ्रंट डेस्क से सीधे +91 9712810429 पर WhatsApp या फ़ोन कॉल द्वारा संपर्क कर सकते हैं, hotel.aaram.kalupur@gmail.com पर ईमेल भेज सकते हैं, या इसी पेज पर दिया गया बुकिंग पूछताछ फ़ॉर्म भरकर अपनी तिथियाँ सीधे WhatsApp पर भेज सकते हैं।',
-        },
-        {
-          id: 'faq-reception',
-          question: 'क्या देर रात या सुबह जल्दी आने पर रिसेप्शन उपलब्ध रहता है?',
-          answer:
-            'जी हाँ, Hotel Aaram Kalupur में 24-घंटे रिसेप्शन सेवा संचालित होती है। यदि आपकी ट्रेन सुबह जल्दी या देर रात पहुँचती है, तो कृपया संदेश या कॉल करते समय अपना संभावित आगमन समय साझा करें ताकि हमारी टीम आपकी सहायता कर सके।',
-        },
-        {
-          id: 'faq-family-group',
-          question: 'क्या परिवारों और समूह यात्रियों के लिए उपयुक्त कमरे उपलब्ध हैं?',
-          answer:
-            'जी हाँ, हमारे फैमिली रूम्स और सुव्यवस्थित डॉर्मिटरी विकल्प परिवारों और समूह ठहराव के लिए उपयुक्त हैं। अपने समूह के अनुसार बेड व्यवस्था और वर्तमान उपलब्धता की पुष्टि करने के लिए कृपया WhatsApp या फ़ोन पर सीधे संपर्क करें।',
+            'कार्य समय 9:00 AM – 10:00 PM है। आप मोबाइल / WhatsApp +91 98793 00270 या लैंडलाइन 02764 233844 पर संपर्क कर सकते हैं।',
         },
       ],
     },

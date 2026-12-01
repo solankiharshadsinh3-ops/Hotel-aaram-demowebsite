@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Instagram, Mail, MapPin, Menu, MessageCircle, PhoneCall, X } from 'lucide-react';
+import { MapPin, Menu, MessageCircle, Phone, PhoneCall, X } from 'lucide-react';
 import { AnimatePresence, motion } from 'motion/react';
 import { buildWhatsAppUrl, hotelConfig } from '../config/hotelConfig';
 import { useLanguage } from '../context/LanguageContext';
@@ -14,6 +14,17 @@ export function Navbar() {
   const navLinks = [
     { label: t.nav.home, href: '#home' },
     { label: t.nav.rooms, href: '#rooms' },
+    { label: t.nav.dining, href: '#dining' },
+    { label: t.nav.events, href: '#events' },
+    { label: t.nav.gallery, href: '#gallery' },
+    { label: t.nav.contact, href: '#contact' },
+  ];
+
+  const mobileLinks = [
+    { label: t.nav.home, href: '#home' },
+    { label: t.nav.rooms, href: '#rooms' },
+    { label: t.nav.dining, href: '#dining' },
+    { label: t.nav.events, href: '#events' },
     { label: t.nav.amenities, href: '#amenities' },
     { label: t.nav.gallery, href: '#gallery' },
     { label: t.nav.location, href: '#location' },
@@ -82,7 +93,7 @@ export function Navbar() {
           onClick={() => setMobileOpen(false)}
           className="inline-flex items-center gap-2 sm:gap-3 text-[#FAF8F4] hover:text-[#D6BA82] transition-colors min-w-0 md:shrink-0"
         >
-          <span className="h-9 w-9 sm:h-11 sm:w-11 rounded-md bg-white p-1 flex items-center justify-center border border-[#C6A464]/45 shadow-sm shrink-0 overflow-hidden">
+          <span className="h-9 w-9 sm:h-11 sm:w-11 rounded-md bg-[#0B1628] flex items-center justify-center border border-[#C6A464]/50 shadow-sm shrink-0 overflow-hidden">
             <img
               src={hotelConfig.logoImage}
               alt={`${hotelConfig.hotelName} logo`}
@@ -91,10 +102,10 @@ export function Navbar() {
           </span>
           <span className="flex flex-col leading-none min-w-0">
             <span className="font-serif text-[12px] min-[375px]:text-[13.5px] sm:text-base lg:text-lg font-semibold tracking-[0.1em] sm:tracking-[0.12em] leading-tight whitespace-nowrap truncate">
-              HOTEL AARAM
+              AMRIT HOTEL
             </span>
             <span className="font-sans text-[8.5px] min-[375px]:text-[9.5px] sm:text-[10px] lg:text-[11px] font-medium tracking-[0.04em] sm:tracking-[0.05em] text-[#D6BA82] leading-tight mt-0.5 whitespace-nowrap truncate">
-              Guest House &amp; Dormitory
+              {t.nav.brandSubline}
             </span>
           </span>
         </a>
@@ -176,12 +187,12 @@ export function Navbar() {
               className="md:hidden relative z-40 bg-[#0B1628] border-t border-[#C6A464]/25 px-5 pt-4 pb-7 shadow-2xl max-h-[calc(100svh-64px)] overflow-y-auto"
             >
               <nav aria-label={t.nav.mobileNavAria} className="flex flex-col divide-y divide-[#FAF8F4]/10">
-                {navLinks.map((item) => (
+                {mobileLinks.map((item) => (
                   <a
                     key={item.href}
                     href={item.href}
                     onClick={(e) => handleMobileLinkClick(e, item.href)}
-                    className="py-3.5 text-base font-medium text-[#FAF8F4] hover:text-[#D6BA82] transition-colors flex items-center justify-between"
+                    className="py-3 text-base font-medium text-[#FAF8F4] hover:text-[#D6BA82] transition-colors flex items-center justify-between"
                   >
                     <span>{item.label}</span>
                     <span className="text-[#C6A464] text-sm" aria-hidden="true">
@@ -204,23 +215,25 @@ export function Navbar() {
                   <span>{t.nav.whatsappBooking}</span>
                 </a>
 
-                <div className="grid grid-cols-2 gap-2.5">
-                  <a
-                    href={hotelConfig.callPhoneHref}
-                    onClick={() => setMobileOpen(false)}
-                    className="group min-h-[42px] inline-flex items-center justify-center gap-2 px-3 py-2.5 rounded-md border border-[#FAF8F4]/20 text-[#FAF8F4] hover:bg-[#C6A464] hover:text-[#0B1628] hover:border-[#C6A464] text-xs font-medium transition-colors duration-200"
-                  >
-                    <PhoneCall className="w-3.5 h-3.5 text-[#D6BA82] group-hover:text-[#0B1628] transition-colors shrink-0" />
-                    <span className="truncate">{t.nav.callHotel}</span>
-                  </a>
-                  <a
-                    href={hotelConfig.emailHref}
-                    onClick={() => setMobileOpen(false)}
-                    className="group min-h-[42px] inline-flex items-center justify-center gap-2 px-3 py-2.5 rounded-md border border-[#FAF8F4]/20 text-[#FAF8F4] hover:bg-[#C6A464] hover:text-[#0B1628] hover:border-[#C6A464] text-xs font-medium transition-colors duration-200"
-                  >
-                    <Mail className="w-3.5 h-3.5 text-[#D6BA82] group-hover:text-[#0B1628] transition-colors shrink-0" />
-                    <span className="truncate">{t.nav.emailUs}</span>
-                  </a>
+                <div className="grid grid-cols-1 gap-2.5">
+                  <div className="grid grid-cols-2 gap-2.5">
+                    <a
+                      href={hotelConfig.callMobileHref}
+                      onClick={() => setMobileOpen(false)}
+                      className="group min-h-[42px] inline-flex items-center justify-center gap-2 px-3 py-2.5 rounded-md border border-[#FAF8F4]/20 text-[#FAF8F4] hover:bg-[#C6A464] hover:text-[#0B1628] hover:border-[#C6A464] text-xs font-medium transition-colors duration-200"
+                    >
+                      <PhoneCall className="w-3.5 h-3.5 text-[#D6BA82] group-hover:text-[#0B1628] transition-colors shrink-0" />
+                      <span className="truncate">{t.nav.callMobile}</span>
+                    </a>
+                    <a
+                      href={hotelConfig.callLandlineHref}
+                      onClick={() => setMobileOpen(false)}
+                      className="group min-h-[42px] inline-flex items-center justify-center gap-2 px-3 py-2.5 rounded-md border border-[#FAF8F4]/20 text-[#FAF8F4] hover:bg-[#C6A464] hover:text-[#0B1628] hover:border-[#C6A464] text-xs font-medium transition-colors duration-200"
+                    >
+                      <Phone className="w-3.5 h-3.5 text-[#D6BA82] group-hover:text-[#0B1628] transition-colors shrink-0" />
+                      <span className="truncate">{t.nav.callLandline}</span>
+                    </a>
+                  </div>
                   <a
                     href={hotelConfig.googleMapsUrl}
                     target="_blank"
@@ -230,16 +243,6 @@ export function Navbar() {
                   >
                     <MapPin className="w-3.5 h-3.5 text-[#D6BA82] group-hover:text-[#0B1628] transition-colors shrink-0" />
                     <span className="truncate">{t.nav.directions}</span>
-                  </a>
-                  <a
-                    href={hotelConfig.instagramUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    onClick={() => setMobileOpen(false)}
-                    className="group min-h-[42px] inline-flex items-center justify-center gap-2 px-3 py-2.5 rounded-md border border-[#FAF8F4]/20 text-[#FAF8F4] hover:bg-[#C6A464] hover:text-[#0B1628] hover:border-[#C6A464] text-xs font-medium transition-colors duration-200"
-                  >
-                    <Instagram className="w-3.5 h-3.5 text-[#D6BA82] group-hover:text-[#0B1628] transition-colors shrink-0" />
-                    <span className="truncate">{t.nav.instagram}</span>
                   </a>
                 </div>
 
