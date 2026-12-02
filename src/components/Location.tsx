@@ -1,5 +1,14 @@
 import { useState } from 'react';
-import { Building2, ExternalLink, MapPin, Minus, Navigation, Plus, RotateCcw } from 'lucide-react';
+import {
+  Building2,
+  ExternalLink,
+  MapPin,
+  Minus,
+  Navigation,
+  Plus,
+  RotateCcw,
+  Star,
+} from 'lucide-react';
 import { motion } from 'motion/react';
 import { hotelConfig } from '../config/hotelConfig';
 import { useLanguage } from '../context/LanguageContext';
@@ -41,7 +50,7 @@ export function Location() {
         </motion.div>
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
-          {/* Interactive Chhatral & GJ SH 41 Highway Map */}
+          {/* Interactive Sarkhej & NH 8C Highway Map */}
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -111,7 +120,7 @@ export function Location() {
                 <rect width="800" height="500" fill="#0B1628" />
                 <rect width="800" height="500" fill="url(#cityGrid)" />
 
-                {/* Industrial & Green Belt Subtle Zone */}
+                {/* Milan Complex & Sarkhej Commercial Zone */}
                 <path
                   d="M 40 160 L 290 160 L 290 365 L 40 365 Z"
                   fill="#13233C"
@@ -121,7 +130,7 @@ export function Location() {
                   strokeWidth="1.2"
                 />
 
-                {/* Ahmedabad-Mehsana Highway (GJ SH 41) Corridor */}
+                {/* NH 8C Sarkhej Highway Corridor */}
                 <path
                   d="M 220 480 C 310 350, 440 230, 625 45"
                   fill="none"
@@ -138,7 +147,7 @@ export function Location() {
                   strokeOpacity="0.35"
                 />
 
-                {/* Chhatral Over Bridge Cross Corridor */}
+                {/* Sarkhej Cross Corridors */}
                 <path
                   d="M 110 190 Q 430 185 730 165"
                   fill="none"
@@ -153,31 +162,31 @@ export function Location() {
                 />
 
                 <text
-                  x="440"
-                  y="292"
+                  x="445"
+                  y="286"
                   fill="#E5DDD0"
                   fillOpacity="0.52"
                   fontSize="11"
                   letterSpacing="1.8"
-                  transform="rotate(-38 440 292)"
+                  transform="rotate(-38 445 286)"
                 >
-                  AHMEDABAD–MEHSANA HIGHWAY (GJ SH 41)
+                  NH 8C · SARKHEJ HIGHWAY CORRIDOR
                 </text>
                 <text
-                  x="105"
+                  x="95"
                   y="272"
                   fill="#D6BA82"
                   fillOpacity="0.48"
                   fontSize="10"
                   letterSpacing="1.5"
                 >
-                  CHHATRAL, GUJARAT 382740
+                  SARKHEJ, AHMEDABAD 382210
                 </text>
               </svg>
 
               {/* Clickable Landmark Pins */}
               {hotelConfig.landmarks.map((pin) => {
-                const isHotel = pin.category === 'Hotel';
+                const isGuesthouse = pin.category === 'Guesthouse';
                 const isSelected = selectedPin.id === pin.id;
                 const pinLocalized = t.location.landmarks[pin.id];
                 const pinName = pinLocalized?.name ?? pin.name;
@@ -192,14 +201,14 @@ export function Location() {
                   >
                     <span
                       className={`flex items-center gap-1.5 px-2.5 py-1.5 rounded-md text-[11px] font-semibold transition-colors duration-200 whitespace-nowrap shadow-md border ${
-                        isHotel
+                        isGuesthouse
                           ? 'bg-[#C6A464] hover:bg-[#FAF8F4] text-[#0B1628] border-[#FAF8F4]'
                           : isSelected
                           ? 'bg-[#FAF8F4] hover:bg-[#C6A464] text-[#0B1628] border-[#C6A464]'
                           : 'bg-[#13233C]/95 hover:bg-[#C6A464] text-[#FAF8F4] hover:text-[#0B1628] border-[#C6A464]/35 hover:border-[#C6A464]'
                       }`}
                     >
-                      {isHotel ? (
+                      {isGuesthouse ? (
                         <MapPin className="w-3.5 h-3.5 shrink-0" />
                       ) : pin.category === 'Highway & Transit' ? (
                         <Navigation
@@ -214,7 +223,7 @@ export function Location() {
                           }`}
                         />
                       )}
-                      <span>{isHotel ? t.location.hotelPinShort : pinName.split(' (')[0]}</span>
+                      <span>{isGuesthouse ? t.location.hotelPinShort : pinName.split(' (')[0]}</span>
                     </span>
                   </button>
                 );
@@ -267,6 +276,10 @@ export function Location() {
                   <p className="mt-1 text-sm text-[#13233C]/80 dark:text-[#E5DDD0]/80 leading-relaxed">
                     {t.footer.address}
                   </p>
+                  <p className="mt-2 inline-flex items-center gap-1.5 text-xs font-semibold text-[#A88647] dark:text-[#D6BA82] tabular-nums">
+                    <Star className="w-3.5 h-3.5 fill-current shrink-0" />
+                    <span>{t.location.googleRatingLabel}</span>
+                  </p>
                 </div>
               </div>
 
@@ -277,7 +290,7 @@ export function Location() {
 
                 <ul className="space-y-3.5">
                   {hotelConfig.landmarks
-                    .filter((item) => item.category !== 'Hotel')
+                    .filter((item) => item.category !== 'Guesthouse')
                     .map((item) => {
                       const itemLocalized = t.location.landmarks[item.id];
                       const itemName = itemLocalized?.name ?? item.name;

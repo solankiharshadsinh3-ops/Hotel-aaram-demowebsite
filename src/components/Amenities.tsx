@@ -1,11 +1,10 @@
 import {
-  Bell,
-  Briefcase,
-  Car,
-  Shirt,
+  BedDouble,
+  Fan,
+  Home,
+  Phone,
   Sparkles,
-  UtensilsCrossed,
-  Wifi,
+  Tv,
   Wind,
 } from 'lucide-react';
 import { motion } from 'motion/react';
@@ -13,14 +12,13 @@ import { AmenityItem, hotelConfig } from '../config/hotelConfig';
 import { useLanguage } from '../context/LanguageContext';
 
 const amenityIconMap: Record<AmenityItem['iconKey'], typeof Wind> = {
-  wifi: Wifi,
-  parking: Car,
-  roomService: Bell,
-  laundry: Shirt,
   ac: Wind,
-  dining: UtensilsCrossed,
-  banquet: Sparkles,
-  conference: Briefcase,
+  nonAc: Fan,
+  tv: Tv,
+  phone: Phone,
+  bedding: BedDouble,
+  towels: Sparkles,
+  accommodation: Home,
 };
 
 export function Amenities() {
@@ -54,6 +52,8 @@ export function Amenities() {
           {hotelConfig.amenities.map((amenity, idx) => {
             const Icon = amenityIconMap[amenity.iconKey];
             const localized = t.amenities.items[amenity.id];
+            const isLastOdd =
+              hotelConfig.amenities.length === 7 && idx === hotelConfig.amenities.length - 1;
             return (
               <motion.div
                 key={amenity.id}
@@ -62,7 +62,9 @@ export function Amenities() {
                 viewport={{ once: true, amount: 0.15 }}
                 transition={{ duration: 0.5, delay: idx * 0.05, ease: [0.16, 1, 0.3, 1] }}
                 whileHover={{ y: -4 }}
-                className="group p-6 rounded-xl bg-[#13233C]/70 border border-[#C6A464]/20 hover:border-[#C6A464]/55 hover:bg-[#13233C] transition-all duration-200 shadow-sm hover:shadow-xl hover:shadow-black/25"
+                className={`group p-6 rounded-xl bg-[#13233C]/70 border border-[#C6A464]/20 hover:border-[#C6A464]/55 hover:bg-[#13233C] transition-all duration-200 shadow-sm hover:shadow-xl hover:shadow-black/25 ${
+                  isLastOdd ? 'sm:col-span-2 lg:col-span-2' : ''
+                }`}
               >
                 <div className="flex items-center justify-between mb-5">
                   <div className="w-11 h-11 rounded-lg bg-[#0B1628] border border-[#C6A464]/30 flex items-center justify-center text-[#D6BA82] group-hover:bg-[#C6A464] group-hover:text-[#0B1628] transition-colors duration-200">

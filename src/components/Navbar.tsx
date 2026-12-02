@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { MapPin, Menu, MessageCircle, Phone, PhoneCall, X } from 'lucide-react';
+import { MapPin, Menu, MessageCircle, PhoneCall, X } from 'lucide-react';
 import { AnimatePresence, motion } from 'motion/react';
 import { buildWhatsAppUrl, hotelConfig } from '../config/hotelConfig';
 import { useLanguage } from '../context/LanguageContext';
@@ -13,18 +13,17 @@ export function Navbar() {
 
   const navLinks = [
     { label: t.nav.home, href: '#home' },
+    { label: t.nav.about, href: '#about' },
     { label: t.nav.rooms, href: '#rooms' },
-    { label: t.nav.dining, href: '#dining' },
-    { label: t.nav.events, href: '#events' },
+    { label: t.nav.amenities, href: '#amenities' },
     { label: t.nav.gallery, href: '#gallery' },
     { label: t.nav.contact, href: '#contact' },
   ];
 
   const mobileLinks = [
     { label: t.nav.home, href: '#home' },
+    { label: t.nav.about, href: '#about' },
     { label: t.nav.rooms, href: '#rooms' },
-    { label: t.nav.dining, href: '#dining' },
-    { label: t.nav.events, href: '#events' },
     { label: t.nav.amenities, href: '#amenities' },
     { label: t.nav.gallery, href: '#gallery' },
     { label: t.nav.location, href: '#location' },
@@ -110,7 +109,7 @@ export function Navbar() {
           </span>
           <span className="flex flex-col leading-none min-w-0">
             <span className="font-serif text-[12px] min-[375px]:text-[13.5px] sm:text-base lg:text-lg font-semibold tracking-[0.1em] sm:tracking-[0.12em] leading-tight whitespace-nowrap truncate">
-              AMRIT HOTEL
+              {hotelConfig.hotelName}
             </span>
             <span className="font-sans text-[8.5px] min-[375px]:text-[9.5px] sm:text-[10px] lg:text-[11px] font-medium tracking-[0.04em] sm:tracking-[0.05em] text-[#D6BA82] leading-tight mt-0.5 whitespace-nowrap truncate">
               {t.nav.brandSubline}
@@ -223,25 +222,15 @@ export function Navbar() {
                   <span>{t.nav.whatsappBooking}</span>
                 </a>
 
-                <div className="grid grid-cols-1 gap-2.5">
-                  <div className="grid grid-cols-2 gap-2.5">
-                    <a
-                      href={hotelConfig.callMobileHref}
-                      onClick={() => setMobileOpen(false)}
-                      className="group min-h-[42px] inline-flex items-center justify-center gap-2 px-3 py-2.5 rounded-md border border-[#FAF8F4]/20 text-[#FAF8F4] hover:bg-[#C6A464] hover:text-[#0B1628] hover:border-[#C6A464] text-xs font-medium transition-colors duration-200"
-                    >
-                      <PhoneCall className="w-3.5 h-3.5 text-[#D6BA82] group-hover:text-[#0B1628] transition-colors shrink-0" />
-                      <span className="truncate">{t.nav.callMobile}</span>
-                    </a>
-                    <a
-                      href={hotelConfig.callLandlineHref}
-                      onClick={() => setMobileOpen(false)}
-                      className="group min-h-[42px] inline-flex items-center justify-center gap-2 px-3 py-2.5 rounded-md border border-[#FAF8F4]/20 text-[#FAF8F4] hover:bg-[#C6A464] hover:text-[#0B1628] hover:border-[#C6A464] text-xs font-medium transition-colors duration-200"
-                    >
-                      <Phone className="w-3.5 h-3.5 text-[#D6BA82] group-hover:text-[#0B1628] transition-colors shrink-0" />
-                      <span className="truncate">{t.nav.callLandline}</span>
-                    </a>
-                  </div>
+                <div className="grid grid-cols-2 gap-2.5">
+                  <a
+                    href={hotelConfig.callMobileHref}
+                    onClick={() => setMobileOpen(false)}
+                    className="group min-h-[42px] inline-flex items-center justify-center gap-2 px-3 py-2.5 rounded-md border border-[#FAF8F4]/20 text-[#FAF8F4] hover:bg-[#C6A464] hover:text-[#0B1628] hover:border-[#C6A464] text-xs font-medium transition-colors duration-200"
+                  >
+                    <PhoneCall className="w-3.5 h-3.5 text-[#D6BA82] group-hover:text-[#0B1628] transition-colors shrink-0" />
+                    <span className="truncate">{t.nav.callNow}</span>
+                  </a>
                   <a
                     href={hotelConfig.googleMapsUrl}
                     target="_blank"

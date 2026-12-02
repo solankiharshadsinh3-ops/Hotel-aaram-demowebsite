@@ -1,10 +1,10 @@
-import { Building2, HeartHandshake, MapPin, UtensilsCrossed } from 'lucide-react';
+import { BedDouble, MapPin, Star, Tv } from 'lucide-react';
 import { motion } from 'motion/react';
 import { hotelConfig } from '../config/hotelConfig';
 import { useLanguage } from '../context/LanguageContext';
 import { ResilientImage } from './ResilientImage';
 
-const pillarIcons = [HeartHandshake, MapPin, UtensilsCrossed, Building2];
+const pillarIcons = [BedDouble, MapPin, Tv, Star];
 
 export function About() {
   const { t } = useLanguage();
@@ -24,12 +24,12 @@ export function About() {
             transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
             className="lg:col-span-6 relative"
           >
-            <div className="relative aspect-[3/4] sm:aspect-[4/4] lg:aspect-auto lg:h-full lg:min-h-[480px] rounded-xl overflow-hidden border border-[#E5DDD0] dark:border-[#C6A464]/30 shadow-md">
+            <div className="relative aspect-[4/3] lg:aspect-auto lg:h-full lg:min-h-[460px] rounded-xl overflow-hidden border border-[#E5DDD0] dark:border-[#C6A464]/30 shadow-md">
               <ResilientImage
                 src={hotelConfig.aboutImage}
                 alt={t.about.imageAlt}
                 title={hotelConfig.hotelName}
-                className="w-full h-full lg:h-full object-cover object-center transition-transform duration-700 hover:scale-[1.03]"
+                className="w-full h-full lg:h-full object-cover object-[58%_50%] transition-transform duration-700 hover:scale-[1.03]"
               />
               <div
                 aria-hidden="true"

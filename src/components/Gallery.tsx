@@ -11,7 +11,7 @@ const Lightbox = lazy(() =>
 
 type GalleryFilter = 'All' | GalleryItem['category'];
 
-const filters: GalleryFilter[] = ['All', 'Hotel & Rooms', 'Dining & Cuisine', 'Events & Garden'];
+const filters: GalleryFilter[] = ['All', 'Rooms', 'Interiors & Exterior'];
 
 export function Gallery() {
   const [activeFilter, setActiveFilter] = useState<GalleryFilter>('All');
@@ -126,7 +126,7 @@ export function Gallery() {
                       src={item.image}
                       alt={itemTitle}
                       title={itemTitle}
-                      className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                      className={`w-full h-full object-cover ${item.objectPosition ?? 'object-center'} transition-transform duration-500 group-hover:scale-105`}
                     />
                   </div>
 

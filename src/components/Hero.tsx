@@ -1,5 +1,5 @@
 import type { CSSProperties } from 'react';
-import { ArrowDown, ArrowRight } from 'lucide-react';
+import { ArrowDown, ArrowRight, PhoneCall, Star } from 'lucide-react';
 import { motion, useScroll, useTransform } from 'motion/react';
 import { hotelConfig } from '../config/hotelConfig';
 import { useLanguage } from '../context/LanguageContext';
@@ -27,7 +27,7 @@ export function Hero() {
           loading="eager"
           decoding="async"
           fetchPriority="high"
-          className="w-full h-full object-cover animate-hero-zoom"
+          className="w-full h-full object-cover object-[50%_24%] animate-hero-zoom"
         />
       </motion.div>
 
@@ -64,7 +64,7 @@ export function Hero() {
           initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-          className="text-xs sm:text-sm tracking-[0.22em] text-[#D6BA82] font-medium mb-5"
+          className="text-xs sm:text-sm tracking-[0.22em] text-[#D6BA82] font-medium mb-4"
         >
           {t.hero.cityLine}
         </motion.p>
@@ -104,10 +104,27 @@ export function Hero() {
         </motion.p>
 
         <motion.div
+          initial={{ opacity: 0, y: 12 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.65, delay: 0.32, ease: [0.16, 1, 0.3, 1] }}
+          className="mt-5 flex justify-center"
+        >
+          <a
+            href={hotelConfig.googleMapsUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-md bg-[#0B1628]/80 border border-[#C6A464]/40 hover:border-[#C6A464] text-xs sm:text-[13px] font-medium text-[#E5D2A7] hover:text-[#FAF8F4] transition-colors"
+          >
+            <Star className="w-3.5 h-3.5 text-[#D6BA82] fill-[#D6BA82] shrink-0" />
+            <span className="tabular-nums">{t.hero.ratingBadge}</span>
+          </a>
+        </motion.div>
+
+        <motion.div
           initial={{ opacity: 0, y: 14 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7, delay: 0.36, ease: [0.16, 1, 0.3, 1] }}
-          className="mt-9 flex flex-col sm:flex-row items-center justify-center gap-4"
+          className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-4"
         >
           <a
             href="#rooms"
@@ -117,10 +134,11 @@ export function Hero() {
             <ArrowRight className="w-4 h-4" />
           </a>
           <a
-            href="#contact"
-            className="w-full sm:w-auto min-h-[46px] inline-flex items-center justify-center gap-2.5 px-7 py-3 rounded-md border border-[#FAF8F4]/45 bg-[#0B1628]/75 hover:bg-[#C6A464] hover:text-[#0B1628] hover:border-[#C6A464] text-[#FAF8F4] text-sm font-medium transition-colors duration-200 whitespace-nowrap shrink-0"
+            href={hotelConfig.callMobileHref}
+            className="w-full sm:w-auto min-h-[46px] inline-flex items-center justify-center gap-2.5 px-7 py-3 rounded-md border border-[#FAF8F4]/45 bg-[#0B1628]/75 hover:bg-[#C6A464] hover:text-[#0B1628] hover:border-[#C6A464] text-[#FAF8F4] text-sm font-medium transition-colors duration-200 whitespace-nowrap shrink-0 tabular-nums"
           >
-            <span>{t.hero.contactBook}</span>
+            <PhoneCall className="w-4 h-4 shrink-0" />
+            <span>{t.hero.callNowBtn}</span>
           </a>
         </motion.div>
       </div>

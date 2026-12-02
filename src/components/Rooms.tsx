@@ -2,12 +2,10 @@ import { lazy, Suspense, useState } from 'react';
 import {
   ArrowUpRight,
   BedDouble,
-  Car,
-  Clock,
-  Shirt,
+  Fan,
+  Phone,
   Sparkles,
-  Users,
-  Wifi,
+  Tv,
   Wind,
 } from 'lucide-react';
 import { motion } from 'motion/react';
@@ -24,14 +22,12 @@ interface RoomsProps {
 }
 
 const iconComponentMap: Record<RoomCategory['iconKeys'][number], typeof BedDouble> = {
-  bed: BedDouble,
   ac: Wind,
-  wifi: Wifi,
-  housekeeping: Sparkles,
-  family: Users,
-  reception: Clock,
-  laundry: Shirt,
-  parking: Car,
+  fan: Fan,
+  tv: Tv,
+  phone: Phone,
+  bed: BedDouble,
+  towels: Sparkles,
 };
 
 export function Rooms({ onSelectRoomInquiry }: RoomsProps) {

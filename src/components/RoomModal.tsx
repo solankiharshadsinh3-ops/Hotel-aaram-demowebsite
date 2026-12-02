@@ -114,17 +114,25 @@ export function RoomModal({ room, onClose, onContactForRoom }: RoomModalProps) {
                 </ul>
               </div>
 
-              <div className="mt-7 pt-5 border-t border-[#E5DDD0] dark:border-[#C6A464]/20 flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+              <div className="mt-7 pt-5 border-t border-[#E5DDD0] dark:border-[#C6A464]/20 flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-3">
                 <a
                   href={buildWhatsAppUrl(
                     `${t.contact.inquiryGreeting} (${roomName}) - ${t.contact.quickWhatsAppMsg}`
                   )}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group inline-flex items-center justify-center gap-2 px-5 py-3 min-h-[44px] rounded-md bg-[#0B1628] dark:bg-[#13233C] dark:border dark:border-[#C6A464]/35 hover:bg-[#C6A464] text-[#FAF8F4] hover:text-[#0B1628] text-sm font-semibold transition-colors duration-200 whitespace-nowrap"
+                  className="group flex-1 inline-flex items-center justify-center gap-2 px-5 py-3 min-h-[44px] rounded-md bg-[#0B1628] dark:bg-[#13233C] dark:border dark:border-[#C6A464]/35 hover:bg-[#C6A464] text-[#FAF8F4] hover:text-[#0B1628] text-sm font-semibold transition-colors duration-200 whitespace-nowrap"
                 >
                   <MessageCircle className="w-4 h-4 text-[#D6BA82] group-hover:text-[#0B1628] transition-colors" />
                   <span>{t.rooms.enquireWhatsApp}</span>
+                </a>
+
+                <a
+                  href={hotelConfig.callMobileHref}
+                  className="flex-1 inline-flex items-center justify-center gap-2 px-5 py-3 min-h-[44px] rounded-md border border-[#0B1628]/25 dark:border-[#C6A464]/45 hover:bg-[#0B1628] dark:hover:bg-[#FAF8F4] text-[#0B1628] dark:text-[#FAF8F4] hover:text-[#FAF8F4] dark:hover:text-[#0B1628] text-sm font-semibold transition-colors duration-200 whitespace-nowrap tabular-nums"
+                >
+                  <PhoneCall className="w-4 h-4 shrink-0" />
+                  <span>{t.rooms.callNowBtn}</span>
                 </a>
 
                 <button
@@ -134,9 +142,8 @@ export function RoomModal({ room, onClose, onContactForRoom }: RoomModalProps) {
                     onClose();
                     onContactForRoom(id);
                   }}
-                  className="inline-flex items-center justify-center gap-2 px-5 py-3 min-h-[44px] rounded-md bg-[#C6A464] hover:bg-[#0B1628] dark:hover:bg-[#FAF8F4] text-[#0B1628] hover:text-[#FAF8F4] dark:hover:text-[#0B1628] text-sm font-semibold transition-colors duration-200 whitespace-nowrap"
+                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3 min-h-[44px] rounded-md bg-[#C6A464] hover:bg-[#0B1628] dark:hover:bg-[#FAF8F4] text-[#0B1628] hover:text-[#FAF8F4] dark:hover:text-[#0B1628] text-sm font-semibold transition-colors duration-200 whitespace-nowrap"
                 >
-                  <PhoneCall className="w-4 h-4" />
                   <span>{t.rooms.fillInquiryForm}</span>
                 </button>
               </div>

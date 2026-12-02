@@ -11,12 +11,6 @@ import { ThemeProvider } from './context/ThemeContext';
 
 const ThreeBackground = lazy(() => import('./components/ThreeBackground'));
 const Rooms = lazy(() => import('./components/Rooms').then((m) => ({ default: m.Rooms })));
-const DiningSection = lazy(() =>
-  import('./components/DiningSection').then((m) => ({ default: m.DiningSection }))
-);
-const EventsSection = lazy(() =>
-  import('./components/EventsSection').then((m) => ({ default: m.EventsSection }))
-);
 const Amenities = lazy(() =>
   import('./components/Amenities').then((m) => ({ default: m.Amenities }))
 );
@@ -48,8 +42,6 @@ export default function App() {
   useEffect(() => {
     const preloadSections = () => {
       void import('./components/Rooms');
-      void import('./components/DiningSection');
-      void import('./components/EventsSection');
       void import('./components/Amenities');
       void import('./components/Gallery');
       void import('./components/Location');
@@ -100,12 +92,6 @@ export default function App() {
               <About />
               <Suspense fallback={<SectionFallback />}>
                 <Rooms onSelectRoomInquiry={handleSelectInquiry} />
-              </Suspense>
-              <Suspense fallback={<SectionFallback />}>
-                <DiningSection onSelectDiningInquiry={handleSelectInquiry} />
-              </Suspense>
-              <Suspense fallback={<SectionFallback />}>
-                <EventsSection onSelectEventInquiry={handleSelectInquiry} />
               </Suspense>
               <Suspense fallback={<SectionFallback />}>
                 <Amenities />

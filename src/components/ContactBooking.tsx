@@ -1,13 +1,12 @@
 import { FormEvent, useEffect, useState } from 'react';
 import {
   CheckCircle2,
-  Clock,
   Copy,
   ExternalLink,
   MapPin,
   MessageCircle,
-  Phone,
   PhoneCall,
+  Star,
 } from 'lucide-react';
 import { motion } from 'motion/react';
 import { buildWhatsAppUrl, hotelConfig } from '../config/hotelConfig';
@@ -52,14 +51,7 @@ export function ContactBooking({ preselectedRoomId }: ContactBookingProps) {
     }
   }, [preselectedRoomId]);
 
-  const specialInquiryLabels: Record<string, string> = {
-    'dining-reservation': t.contact.specialPreferences.dining,
-    'banquet-event': t.contact.specialPreferences.banquet,
-    'conference-meeting': t.contact.specialPreferences.conference,
-  };
-
   const selectedPreferenceLabel =
-    specialInquiryLabels[form.roomId] ??
     t.rooms.items[form.roomId]?.name ??
     hotelConfig.rooms.find((r) => r.id === form.roomId)?.name ??
     hotelConfig.rooms[0].name;
@@ -177,42 +169,32 @@ export function ContactBooking({ preselectedRoomId }: ContactBookingProps) {
                 href={quickWhatsAppUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-full min-h-[48px] inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-md bg-[#C6A464] hover:bg-[#0B1628] dark:hover:bg-[#FAF8F4] text-[#0B1628] hover:text-[#FAF8F4] dark:hover:text-[#0B1628] text-sm font-semibold transition-colors duration-200 shadow-sm"
+                className="w-full min-h-[48px] inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-md bg-[#C6A464] hover:bg-[#0B1628] dark:hover:bg-[#FAF8F4] text-[#0B1628] hover:text-[#FAF8F4] dark:hover:text-[#0B1628] text-sm font-semibold transition-colors duration-200 shadow-sm tabular-nums"
               >
                 <MessageCircle className="w-4 h-4 shrink-0" />
                 <span>{t.contact.whatsappBookingBtn}</span>
               </a>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-                <a
-                  href={hotelConfig.callMobileHref}
-                  className="min-h-[46px] inline-flex items-center justify-center gap-2 px-4 py-3 rounded-md border border-[#0B1628]/25 dark:border-[#C6A464]/35 bg-[#F1ECE2] dark:bg-[#13233C] hover:bg-[#0B1628] dark:hover:bg-[#C6A464] hover:text-[#FAF8F4] dark:hover:text-[#0B1628] text-[#0B1628] dark:text-[#FAF8F4] text-xs sm:text-sm font-semibold transition-colors"
-                >
-                  <PhoneCall className="w-4 h-4 shrink-0" />
-                  <span>{t.contact.callMobileBtn}</span>
-                </a>
+              <a
+                href={hotelConfig.callMobileHref}
+                className="w-full min-h-[46px] inline-flex items-center justify-center gap-2 px-4 py-3 rounded-md border border-[#0B1628]/25 dark:border-[#C6A464]/35 bg-[#F1ECE2] dark:bg-[#13233C] hover:bg-[#0B1628] dark:hover:bg-[#C6A464] hover:text-[#FAF8F4] dark:hover:text-[#0B1628] text-[#0B1628] dark:text-[#FAF8F4] text-sm font-semibold transition-colors tabular-nums"
+              >
+                <PhoneCall className="w-4 h-4 shrink-0" />
+                <span>{t.contact.callNowBtn}</span>
+              </a>
 
-                <a
-                  href={hotelConfig.callLandlineHref}
-                  className="min-h-[46px] inline-flex items-center justify-center gap-2 px-4 py-3 rounded-md border border-[#0B1628]/25 dark:border-[#C6A464]/35 bg-[#F1ECE2] dark:bg-[#13233C] hover:bg-[#0B1628] dark:hover:bg-[#C6A464] hover:text-[#FAF8F4] dark:hover:text-[#0B1628] text-[#0B1628] dark:text-[#FAF8F4] text-xs sm:text-sm font-semibold transition-colors"
-                >
-                  <Phone className="w-4 h-4 shrink-0" />
-                  <span>{t.contact.callLandlineBtn}</span>
-                </a>
-
-                <a
-                  href={hotelConfig.googleMapsUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="sm:col-span-2 min-h-[46px] inline-flex items-center justify-center gap-2 px-4 py-3 rounded-md border border-[#0B1628]/25 dark:border-[#C6A464]/35 bg-transparent dark:bg-[#13233C]/60 hover:bg-[#0B1628] dark:hover:bg-[#C6A464] hover:text-[#FAF8F4] dark:hover:text-[#0B1628] text-[#0B1628] dark:text-[#FAF8F4] text-xs sm:text-sm font-semibold transition-colors"
-                >
-                  <MapPin className="w-4 h-4 shrink-0" />
-                  <span>{t.contact.getDirectionsBtn}</span>
-                </a>
-              </div>
+              <a
+                href={hotelConfig.googleMapsUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="w-full min-h-[46px] inline-flex items-center justify-center gap-2 px-4 py-3 rounded-md border border-[#0B1628]/25 dark:border-[#C6A464]/35 bg-transparent dark:bg-[#13233C]/60 hover:bg-[#0B1628] dark:hover:bg-[#C6A464] hover:text-[#FAF8F4] dark:hover:text-[#0B1628] text-[#0B1628] dark:text-[#FAF8F4] text-xs sm:text-sm font-semibold transition-colors"
+              >
+                <MapPin className="w-4 h-4 shrink-0" />
+                <span>{t.contact.getDirectionsBtn}</span>
+              </a>
             </div>
 
-            {/* Reception Contact Summary */}
+            {/* Guesthouse Contact Summary */}
             <div className="mt-8 p-5 rounded-xl bg-[#F1ECE2] dark:bg-[#13233C] border border-[#E5DDD0] dark:border-[#C6A464]/25 space-y-2.5 text-sm">
               <div className="flex items-center justify-between gap-4">
                 <span className="text-[#13233C]/70 dark:text-[#E5DDD0]/75">
@@ -226,24 +208,18 @@ export function ContactBooking({ preselectedRoomId }: ContactBookingProps) {
                 </a>
               </div>
               <div className="flex items-center justify-between gap-4 pt-2.5 border-t border-[#E5DDD0] dark:border-[#C6A464]/20">
-                <span className="text-[#13233C]/70 dark:text-[#E5DDD0]/75">
-                  {t.contact.landlineLabel}
+                <span className="text-[#13233C]/70 dark:text-[#E5DDD0]/75 inline-flex items-center gap-1.5">
+                  <Star className="w-3.5 h-3.5 text-[#A88647] dark:text-[#D6BA82] fill-current" />
+                  <span>{t.contact.googleRatingLabel}</span>
                 </span>
                 <a
-                  href={hotelConfig.callLandlineHref}
+                  href={hotelConfig.googleMapsUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="font-medium text-[#0B1628] dark:text-[#FAF8F4] hover:text-[#A88647] dark:hover:text-[#D6BA82] transition-colors tabular-nums"
                 >
-                  {hotelConfig.displayLandline}
+                  {t.contact.googleRatingValue}
                 </a>
-              </div>
-              <div className="flex items-center justify-between gap-4 pt-2.5 border-t border-[#E5DDD0] dark:border-[#C6A464]/20">
-                <span className="text-[#13233C]/70 dark:text-[#E5DDD0]/75 inline-flex items-center gap-1.5">
-                  <Clock className="w-3.5 h-3.5 text-[#A88647] dark:text-[#D6BA82]" />
-                  <span>{t.contact.frontDeskHoursLabel}</span>
-                </span>
-                <span className="font-medium text-[#0B1628] dark:text-[#FAF8F4] tabular-nums">
-                  {t.contact.frontDeskHoursValue}
-                </span>
               </div>
               <div className="flex items-start justify-between gap-4 pt-2.5 border-t border-[#E5DDD0] dark:border-[#C6A464]/20">
                 <span className="text-[#13233C]/70 dark:text-[#E5DDD0]/75 shrink-0">
@@ -400,9 +376,6 @@ export function ContactBooking({ preselectedRoomId }: ContactBookingProps) {
                         {t.rooms.items[room.id]?.name ?? room.name}
                       </option>
                     ))}
-                    <option value="dining-reservation">{t.contact.specialPreferences.dining}</option>
-                    <option value="banquet-event">{t.contact.specialPreferences.banquet}</option>
-                    <option value="conference-meeting">{t.contact.specialPreferences.conference}</option>
                   </select>
                 </div>
               </div>
