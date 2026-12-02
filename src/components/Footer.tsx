@@ -35,6 +35,10 @@ export function Footer() {
                 <img
                   src={hotelConfig.logoImage}
                   alt={`${hotelConfig.hotelName} emblem`}
+                  width={96}
+                  height={96}
+                  loading="lazy"
+                  decoding="async"
                   className="w-full h-full object-cover scale-[1.08]"
                 />
               </span>

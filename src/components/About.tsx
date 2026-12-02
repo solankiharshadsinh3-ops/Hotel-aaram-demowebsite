@@ -1,4 +1,3 @@
-import type { CSSProperties } from 'react';
 import { Building2, HeartHandshake, MapPin, UtensilsCrossed } from 'lucide-react';
 import { motion } from 'motion/react';
 import { hotelConfig } from '../config/hotelConfig';
@@ -25,16 +24,7 @@ export function About() {
             transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
             className="lg:col-span-6 relative"
           >
-            <div
-              className="relative aspect-[3/4] sm:aspect-[4/4] lg:aspect-auto lg:h-full lg:min-h-[480px] rounded-xl overflow-hidden border border-[#E5DDD0] dark:border-[#C6A464]/30 shadow-md animate-float"
-              style={
-                {
-                  '--float-distance': '-12px',
-                  '--float-duration': '4.4s',
-                  '--float-delay': '1.2s',
-                } as CSSProperties
-              }
-            >
+            <div className="relative aspect-[3/4] sm:aspect-[4/4] lg:aspect-auto lg:h-full lg:min-h-[480px] rounded-xl overflow-hidden border border-[#E5DDD0] dark:border-[#C6A464]/30 shadow-md">
               <ResilientImage
                 src={hotelConfig.aboutImage}
                 alt={t.about.imageAlt}

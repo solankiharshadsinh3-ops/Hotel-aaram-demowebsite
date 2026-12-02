@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { lazy, Suspense, useState } from 'react';
 import {
   ArrowUpRight,
   BedDouble,
@@ -14,7 +14,10 @@ import { motion } from 'motion/react';
 import { hotelConfig, RoomCategory } from '../config/hotelConfig';
 import { useLanguage } from '../context/LanguageContext';
 import { ResilientImage } from './ResilientImage';
-import { RoomModal } from './RoomModal';
+
+const RoomModal = lazy(() =>
+  import('./RoomModal').then((m) => ({ default: m.RoomModal }))
+);
 
 interface RoomsProps {
   onSelectRoomInquiry: (roomId: string) => void;
@@ -176,11 +179,15 @@ export function Rooms({ onSelectRoomInquiry }: RoomsProps) {
         </div>
       </div>
 
-      <RoomModal
-        room={selectedRoom}
-        onClose={() => setSelectedRoom(null)}
-        onContactForRoom={onSelectRoomInquiry}
-      />
+      {selectedRoom && (
+        <Suspense fallback={null}>
+          <RoomModal
+            room={selectedRoom}
+            onClose={() => setSelectedRoom(null)}
+            onContactForRoom={onSelectRoomInquiry}
+          />
+        </Suspense>
+      )}
     </section>
   );
 }

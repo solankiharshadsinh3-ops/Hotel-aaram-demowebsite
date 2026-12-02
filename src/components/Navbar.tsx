@@ -32,10 +32,15 @@ export function Navbar() {
   ];
 
   useEffect(() => {
+    let prevScrolled = window.scrollY > 36;
+    setIsScrolled(prevScrolled);
     const onScroll = () => {
-      setIsScrolled(window.scrollY > 36);
+      const next = window.scrollY > 36;
+      if (next !== prevScrolled) {
+        prevScrolled = next;
+        setIsScrolled(next);
+      }
     };
-    onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
@@ -97,6 +102,9 @@ export function Navbar() {
             <img
               src={hotelConfig.logoImage}
               alt={`${hotelConfig.hotelName} logo`}
+              width={44}
+              height={44}
+              decoding="async"
               className="w-full h-full object-cover scale-[1.08]"
             />
           </span>

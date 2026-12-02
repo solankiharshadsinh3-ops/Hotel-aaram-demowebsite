@@ -15,29 +15,20 @@ export function Hero() {
       id="home"
       className="relative min-h-[100svh] flex items-center justify-center overflow-hidden bg-[#0B1628] text-[#FAF8F4]"
     >
-      {/* Parallax Background Photograph with Subtle Zoom & Gentle Float */}
+      {/* Parallax Background Photograph with Smooth Subtle Zoom */}
       <motion.div
         style={{ y: bgY }}
         className="absolute inset-0 -top-8 -bottom-8 will-change-transform"
       >
-        <div
-          className="w-full h-full animate-float"
-          style={
-            {
-              '--float-distance': '-12px',
-              '--float-duration': '4.8s',
-              '--float-delay': '0s',
-            } as CSSProperties
-          }
-        >
-          <ResilientImage
-            src={hotelConfig.heroImage}
-            alt={t.hero.imageAlt}
-            title={hotelConfig.hotelName}
-            loading="eager"
-            className="w-full h-full object-cover animate-hero-zoom"
-          />
-        </div>
+        <ResilientImage
+          src={hotelConfig.heroImage}
+          alt={t.hero.imageAlt}
+          title={hotelConfig.hotelName}
+          loading="eager"
+          decoding="async"
+          fetchPriority="high"
+          className="w-full h-full object-cover animate-hero-zoom"
+        />
       </motion.div>
 
       {/* Measured Dark Navy Contrast Scrim */}

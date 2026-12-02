@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { lazy, Suspense, useMemo, useState } from 'react';
 import {
   ArrowRight,
   Expand,
@@ -11,8 +11,11 @@ import {
 import { motion } from 'motion/react';
 import { buildWhatsAppUrl, hotelConfig } from '../config/hotelConfig';
 import { useLanguage } from '../context/LanguageContext';
-import { Lightbox } from './Lightbox';
 import { ResilientImage } from './ResilientImage';
+
+const Lightbox = lazy(() =>
+  import('./Lightbox').then((m) => ({ default: m.Lightbox }))
+);
 
 interface DiningSectionProps {
   onSelectDiningInquiry: (preference: string) => void;
@@ -265,19 +268,23 @@ export function DiningSection({ onSelectDiningInquiry }: DiningSectionProps) {
         </motion.div>
       </div>
 
-      <Lightbox
-        items={dishItems}
-        activeIndex={dishLightboxIdx}
-        onClose={() => setDishLightboxIdx(null)}
-        onPrev={() =>
-          setDishLightboxIdx((prev) =>
-            prev === null ? null : (prev - 1 + dishItems.length) % dishItems.length
-          )
-        }
-        onNext={() =>
-          setDishLightboxIdx((prev) => (prev === null ? null : (prev + 1) % dishItems.length))
-        }
-      />
+      {dishLightboxIdx !== null && (
+        <Suspense fallback={null}>
+          <Lightbox
+            items={dishItems}
+            activeIndex={dishLightboxIdx}
+            onClose={() => setDishLightboxIdx(null)}
+            onPrev={() =>
+              setDishLightboxIdx((prev) =>
+                prev === null ? null : (prev - 1 + dishItems.length) % dishItems.length
+              )
+            }
+            onNext={() =>
+              setDishLightboxIdx((prev) => (prev === null ? null : (prev + 1) % dishItems.length))
+            }
+          />
+        </Suspense>
+      )}
     </section>
   );
 }

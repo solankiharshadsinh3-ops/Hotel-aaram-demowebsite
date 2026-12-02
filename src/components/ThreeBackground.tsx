@@ -64,15 +64,17 @@ export function ThreeBackground() {
       return;
     }
 
+    const width = window.innerWidth;
+    const height = window.innerHeight;
+    const getOptimalDpr = (vpW: number) =>
+      isSoftwareGl ? 1 : vpW < 768 ? 1 : Math.min(window.devicePixelRatio || 1, 1.5);
+
     renderer.outputColorSpace = THREE.SRGBColorSpace;
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
     renderer.toneMappingExposure = 1.15;
-    renderer.setPixelRatio(isSoftwareGl ? 1 : Math.min(window.devicePixelRatio || 1, 2));
+    renderer.setPixelRatio(getOptimalDpr(width));
     renderer.setClearColor(0x000000, 0);
     renderer.shadowMap.enabled = false;
-
-    const width = window.innerWidth;
-    const height = window.innerHeight;
     renderer.setSize(width, height);
     renderer.domElement.style.display = 'block';
     renderer.domElement.style.width = '100%';
@@ -249,14 +251,12 @@ export function ThreeBackground() {
     scene.add(prismGroup);
 
     // --- Layered Floating Particle Systems ---
-    const goldParticleCount = 165;
+    const goldParticleCount = width < 768 ? 95 : 150;
     const goldPositions = new Float32Array(goldParticleCount * 3);
-    const goldSeeds = new Float32Array(goldParticleCount);
     for (let i = 0; i < goldParticleCount; i++) {
       goldPositions[i * 3] = (Math.random() - 0.5) * 24;
       goldPositions[i * 3 + 1] = -18 + Math.random() * 28;
       goldPositions[i * 3 + 2] = -7 + Math.random() * 8;
-      goldSeeds[i] = Math.random() * Math.PI * 2;
     }
     const goldParticlesGeo = trackGeo(new THREE.BufferGeometry());
     goldParticlesGeo.setAttribute('position', new THREE.BufferAttribute(goldPositions, 3));
@@ -325,12 +325,20 @@ export function ThreeBackground() {
     let smoothPointerX = 0;
     let smoothPointerY = 0;
 
-    const computeScrollProgress = () => {
-      const maxScroll = Math.max(
+    let cachedMaxScroll = Math.max(
+      1,
+      document.documentElement.scrollHeight - window.innerHeight
+    );
+
+    const updateMaxScroll = () => {
+      cachedMaxScroll = Math.max(
         1,
         document.documentElement.scrollHeight - window.innerHeight
       );
-      targetScroll = THREE.MathUtils.clamp(window.scrollY / maxScroll, 0, 1);
+    };
+
+    const computeScrollProgress = () => {
+      targetScroll = THREE.MathUtils.clamp(window.scrollY / cachedMaxScroll, 0, 1);
     };
     computeScrollProgress();
     smoothScroll = targetScroll;
@@ -358,13 +366,23 @@ export function ThreeBackground() {
       camera.aspect = w / h;
       camera.updateProjectionMatrix();
       renderer.setSize(w, h);
-      renderer.setPixelRatio(isSoftwareGl ? 1 : Math.min(window.devicePixelRatio || 1, 2));
+      renderer.setPixelRatio(getOptimalDpr(w));
       updateResponsiveLayout(w);
+      updateMaxScroll();
       computeScrollProgress();
       if (prefersReducedMotion) {
         renderer.render(scene, camera);
       }
     };
+
+    const resizeObserver =
+      typeof ResizeObserver !== 'undefined'
+        ? new ResizeObserver(() => {
+            updateMaxScroll();
+            computeScrollProgress();
+          })
+        : null;
+    resizeObserver?.observe(document.documentElement);
 
     window.addEventListener('scroll', onScroll, { passive: true });
     window.addEventListener('pointermove', onPointerMove, { passive: true });
@@ -404,19 +422,11 @@ export function ThreeBackground() {
       prismGroup.rotation.x = Math.sin(elapsed * 0.19) * 0.16;
       octFrame.rotation.z = -elapsed * 0.15;
 
-      // Subtle floating particle drift
-      const posAttr = goldParticlesGeo.attributes.position as THREE.BufferAttribute;
-      for (let i = 0; i < goldParticleCount; i++) {
-        const seed = goldSeeds[i];
-        const baseY = posAttr.getY(i);
-        let nextY = baseY + delta * 0.085 + Math.sin(elapsed * 0.6 + seed) * delta * 0.04;
-        if (nextY > 10) nextY = -18;
-        posAttr.setY(i, nextY);
-      }
-      posAttr.needsUpdate = true;
-
-      goldParticles.rotation.y = elapsed * 0.015 + smoothPointerX * 0.04;
-      navyParticles.rotation.y = -elapsed * 0.012 - smoothPointerX * 0.03;
+      // GPU-friendly subtle floating particle drift (zero per-frame buffer re-uploads)
+      goldParticles.position.y = Math.sin(elapsed * 0.28) * 0.45;
+      goldParticles.rotation.y = elapsed * 0.018 + smoothPointerX * 0.04;
+      navyParticles.position.y = Math.cos(elapsed * 0.22) * 0.35;
+      navyParticles.rotation.y = -elapsed * 0.014 - smoothPointerX * 0.03;
     };
 
     const afterDraw = (cb: () => void) => {
@@ -497,6 +507,7 @@ export function ThreeBackground() {
       cancelAnimationFrame(frameId);
       clearTimeout(frameId);
 
+      resizeObserver?.disconnect();
       window.removeEventListener('scroll', onScroll);
       window.removeEventListener('pointermove', onPointerMove);
       window.removeEventListener('resize', onResize);

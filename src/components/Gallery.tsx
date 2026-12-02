@@ -1,10 +1,13 @@
-import { useMemo, useState } from 'react';
+import { lazy, Suspense, useMemo, useState } from 'react';
 import { Expand } from 'lucide-react';
 import { motion } from 'motion/react';
 import { GalleryItem, hotelConfig } from '../config/hotelConfig';
 import { useLanguage } from '../context/LanguageContext';
-import { Lightbox } from './Lightbox';
 import { ResilientImage } from './ResilientImage';
+
+const Lightbox = lazy(() =>
+  import('./Lightbox').then((m) => ({ default: m.Lightbox }))
+);
 
 type GalleryFilter = 'All' | GalleryItem['category'];
 
@@ -152,13 +155,17 @@ export function Gallery() {
         </div>
       </div>
 
-      <Lightbox
-        items={visibleItems}
-        activeIndex={lightboxIndex}
-        onClose={() => setLightboxIndex(null)}
-        onPrev={handlePrev}
-        onNext={handleNext}
-      />
+      {lightboxIndex !== null && (
+        <Suspense fallback={null}>
+          <Lightbox
+            items={visibleItems}
+            activeIndex={lightboxIndex}
+            onClose={() => setLightboxIndex(null)}
+            onPrev={handlePrev}
+            onNext={handleNext}
+          />
+        </Suspense>
+      )}
     </section>
   );
 }
